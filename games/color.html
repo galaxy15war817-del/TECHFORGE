@@ -1,0 +1,4543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050b18">
+    <meta name="description" content="Play Scatter NG PILIPINO, the TECHFORGE color-difference challenge.">
+
+    <script id="techforge-theme-boot">
+        (function () {
+            "use strict";
+
+            var savedTheme = "dark";
+
+            try {
+                savedTheme = localStorage.getItem("techforgeTheme") === "light"
+                    ? "light"
+                    : "dark";
+            } catch (error) {
+                // Keep the default dark theme if storage is unavailable.
+            }
+
+            document.documentElement.classList.toggle(
+                "tf-light-theme",
+                savedTheme === "light"
+            );
+            document.documentElement.setAttribute("data-tf-theme", savedTheme);
+        })();
+    </script>
+
+    <title>Scatter NG PILIPINO | TECHFORGE</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        /* =========================================================
+           1. COLOR GAME — THEME AND PAGE FOUNDATION
+        ========================================================= */
+
+        :root {
+            --cg-bg: #050b18;
+            --cg-surface: rgba(5, 15, 31, 0.88);
+            --cg-panel: rgba(7, 19, 38, 0.93);
+            --cg-panel-strong: #071427;
+            --cg-text: #f4f9ff;
+            --cg-muted: #a9bdd6;
+            --cg-soft: #7289a8;
+            --cg-cyan: #00dcff;
+            --cg-blue: #087cff;
+            --cg-border: rgba(0, 201, 255, 0.27);
+            --cg-border-strong: rgba(0, 220, 255, 0.62);
+            --cg-shadow: rgba(0, 0, 0, 0.38);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body.tf-color-game {
+            display: flex;
+            min-height: 100vh;
+            min-height: 100svh;
+            flex-direction: column;
+            margin: 0;
+            overflow-x: hidden;
+            isolation: isolate;
+            color: var(--cg-text);
+            background: var(--cg-bg);
+            font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+            line-height: 1.5;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        body.tf-color-game,
+        body.tf-color-game *,
+        body.tf-color-game *::before,
+        body.tf-color-game *::after {
+            box-sizing: border-box;
+        }
+
+        body.tf-color-game::before {
+            position: fixed;
+            z-index: -2;
+            inset: 0;
+            content: "";
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 50% 38%, rgba(0, 104, 255, 0.15), transparent 34%),
+                radial-gradient(ellipse at 8% 48%, rgba(0, 220, 255, 0.10), transparent 24%),
+                radial-gradient(ellipse at 95% 60%, rgba(0, 101, 255, 0.12), transparent 26%),
+                linear-gradient(135deg, transparent 0 28%, rgba(0, 105, 255, 0.055) 28.2%, transparent 29.1% 72%, rgba(0, 105, 255, 0.04) 72.2%, transparent 73%),
+                repeating-linear-gradient(0deg, transparent 0 79px, rgba(0, 221, 255, 0.025) 80px, transparent 81px),
+                repeating-linear-gradient(90deg, transparent 0 79px, rgba(0, 221, 255, 0.025) 80px, transparent 81px),
+                #050b18;
+        }
+
+        body.tf-color-game::after {
+            position: fixed;
+            z-index: -1;
+            inset: 0;
+            content: "";
+            pointer-events: none;
+            opacity: 0.5;
+            background: linear-gradient(180deg, rgba(1, 5, 13, 0.12), rgba(1, 5, 13, 0.7));
+        }
+
+        body.tf-color-game a {
+            color: inherit;
+        }
+
+        body.tf-color-game button,
+        body.tf-color-game input {
+            font: inherit;
+        }
+
+        body.tf-color-game a:focus-visible,
+        body.tf-color-game button:focus-visible {
+            outline: 2px solid var(--cg-cyan);
+            outline-offset: 4px;
+        }
+
+        /* =========================================================
+           2. SHARED TECHFORGE NAVIGATION
+        ========================================================= */
+
+        .cg-header {
+            position: sticky;
+            z-index: 1000;
+            top: 0;
+            width: 100%;
+            flex: 0 0 auto;
+            border-bottom: 1px solid rgba(0, 220, 255, 0.22);
+            color: var(--cg-text);
+            background: rgba(5, 11, 24, 0.94);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+            animation: cg-header-enter 0.55s ease both;
+        }
+
+        .cg-header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            width: min(1500px, 100%);
+            min-height: 74px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .cg-brand {
+            flex: 0 0 auto;
+            color: #ffffff !important;
+            font-size: clamp(20px, 1.65vw, 25px);
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            line-height: 1.2;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .cg-brand span {
+            color: var(--cg-cyan);
+        }
+
+        .cg-header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: clamp(14px, 1.6vw, 28px);
+            min-width: 0;
+        }
+
+        .cg-nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: clamp(14px, 1.8vw, 26px);
+            min-width: 0;
+        }
+
+        .cg-nav a {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            min-height: 74px;
+            padding: 0 0 2px;
+            color: #a3b3c9;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.55px;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: color 0.2s ease;
+        }
+
+        .cg-nav a::after {
+            position: absolute;
+            right: 0;
+            bottom: 17px;
+            left: 0;
+            height: 2px;
+            content: "";
+            background: var(--cg-cyan);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.22s ease;
+        }
+
+        .cg-nav a:hover,
+        .cg-nav a:focus-visible,
+        .cg-nav a[aria-current="page"] {
+            color: var(--cg-cyan);
+        }
+
+        .cg-nav a[aria-current="page"]::after {
+            transform: scaleX(1);
+        }
+
+        .cg-nav a:not([aria-current="page"]):hover::after,
+        .cg-nav a:not([aria-current="page"]):focus-visible::after {
+            transform: scaleX(0.45);
+        }
+
+        .cg-header-tools {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cg-theme-toggle,
+        .cg-menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 40px;
+            padding: 0 12px;
+            text-decoration: none;
+            border: 1px solid rgba(0, 220, 255, 0.32);
+            border-radius: 999px;
+            color: #effaff;
+            background: rgba(0, 220, 255, 0.055);
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 750;
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+
+        .cg-theme-toggle:hover,
+        .cg-menu-toggle:hover {
+            color: var(--cg-cyan);
+            border-color: var(--cg-cyan);
+            background: rgba(0, 220, 255, 0.09);
+            transform: translateY(-1px);
+        }
+
+        .cg-theme-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 18px;
+            height: 18px;
+            color: var(--cg-cyan);
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .cg-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            border-radius: 10px;
+        }
+
+        .cg-menu-toggle span {
+            display: block;
+            width: 17px;
+            height: 2px;
+            border-radius: 2px;
+            background: currentColor;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .cg-menu-toggle[aria-expanded="true"] span:first-child {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .cg-menu-toggle[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .cg-menu-toggle[aria-expanded="true"] span:last-child {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* =========================================================
+           3. GAME PAGE INTRODUCTION
+        ========================================================= */
+
+        .cg-main {
+            position: relative;
+            z-index: 1;
+            flex: 1 0 auto;
+            width: 100%;
+        }
+
+        .cg-page-shell {
+            width: min(1500px, calc(100% - 56px));
+            margin: 0 auto;
+        }
+
+        .cg-game-intro {
+            padding: 34px 0 27px;
+            text-align: center;
+            animation: cg-fade-up 0.7s 0.08s ease both;
+        }
+
+        .cg-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 0 10px;
+            color: var(--cg-cyan);
+            font-size: 10px;
+            font-weight: 850;
+            letter-spacing: 3px;
+            line-height: 1.5;
+        }
+
+        .cg-eyebrow::before,
+        .cg-eyebrow::after {
+            width: clamp(22px, 4vw, 55px);
+            height: 1px;
+            content: "";
+            background: linear-gradient(90deg, transparent, var(--cg-cyan));
+        }
+
+        .cg-eyebrow::after {
+            transform: rotate(180deg);
+        }
+
+        .cg-game-intro h1 {
+            margin: 0;
+            color: var(--cg-text);
+            font-size: clamp(34px, 4.3vw, 62px);
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(0, 124, 255, 0.12);
+        }
+
+        .cg-game-intro h1 span {
+            color: var(--cg-cyan);
+        }
+
+        .cg-game-subtitle {
+            margin: 12px 0 0;
+            color: var(--cg-muted);
+            font-size: clamp(13px, 1.2vw, 16px);
+            line-height: 1.7;
+        }
+
+        /* =========================================================
+           4. THREE-COLUMN GAME STAGE
+        ========================================================= */
+
+        .cg-game-stage {
+            display: grid;
+            grid-template-columns: minmax(175px, 0.68fr) minmax(0, 1.75fr) minmax(205px, 0.82fr);
+            align-items: center;
+            gap: clamp(16px, 2.1vw, 32px);
+            padding: 8px 0 38px;
+        }
+
+        .cg-side-panel {
+            position: relative;
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid var(--cg-border);
+            border-radius: 12px;
+            background:
+                radial-gradient(ellipse at 100% 0%, rgba(0, 172, 255, 0.10), transparent 53%),
+                var(--cg-surface);
+            box-shadow: 0 18px 50px var(--cg-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+        }
+
+        .cg-thinking-panel {
+            padding: 24px 20px 18px;
+            animation: cg-fade-left 0.7s 0.22s ease both;
+        }
+
+        .cg-side-kicker {
+            margin: 0;
+            color: var(--cg-cyan);
+            font-size: 9px;
+            font-weight: 850;
+            letter-spacing: 2px;
+        }
+
+        .cg-thinking-words {
+            display: grid;
+            gap: 5px;
+            margin-top: 19px;
+            color: var(--cg-text);
+            font-size: clamp(16px, 1.5vw, 21px);
+            font-weight: 800;
+            letter-spacing: 3.5px;
+            line-height: 1.45;
+        }
+
+        .cg-short-rule {
+            width: 46px;
+            height: 2px;
+            margin: 17px 0 13px;
+            background: var(--cg-cyan);
+            box-shadow: 0 0 13px rgba(0, 220, 255, 0.38);
+        }
+
+        .cg-thinking-panel > p:last-of-type {
+            margin: 0;
+            color: var(--cg-muted);
+            font-size: 11px;
+            line-height: 1.75;
+        }
+
+        .cg-orbit-visual {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 100%;
+            max-width: 190px;
+            aspect-ratio: 1;
+            margin: 17px auto -8px;
+            color: var(--cg-cyan);
+        }
+
+        .cg-orbit-ring {
+            position: absolute;
+            width: 79%;
+            height: 58%;
+            border: 1px solid rgba(0, 220, 255, 0.55);
+            border-radius: 50%;
+            transform: rotate(-32deg);
+            animation: cg-orbit-turn 18s linear infinite;
+        }
+
+        .cg-orbit-ring:nth-child(2) {
+            width: 92%;
+            height: 68%;
+            border-color: rgba(0, 126, 255, 0.5);
+            border-style: dashed;
+            transform: rotate(40deg);
+            animation-duration: 24s;
+            animation-direction: reverse;
+        }
+
+        .cg-orbit-core {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 45px;
+            height: 45px;
+            border: 1px solid rgba(0, 220, 255, 0.75);
+            border-radius: 13px;
+            color: #ffffff;
+            background: linear-gradient(145deg, rgba(0, 220, 255, 0.20), rgba(7, 20, 39, 0.95));
+            font-size: 19px;
+            box-shadow: 0 0 0 8px rgba(0, 220, 255, 0.035), 0 0 30px rgba(0, 147, 255, 0.18);
+            transform: rotate(-8deg);
+        }
+
+        .cg-verse-panel {
+            padding: 24px 21px 22px;
+            animation: cg-fade-right 0.7s 0.28s ease both;
+        }
+
+        .cg-verse-icon {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            margin: 0 auto 15px;
+            border: 1px solid var(--cg-border-strong);
+            border-radius: 10px;
+            color: var(--cg-cyan);
+            background: rgba(0, 220, 255, 0.055);
+            font-family: Georgia, serif;
+            font-size: 25px;
+        }
+
+        .cg-verse-label {
+            margin: 0 0 11px;
+            color: var(--cg-cyan);
+            font-size: 8px;
+            font-weight: 850;
+            letter-spacing: 1.7px;
+            text-align: center;
+        }
+
+        .cg-verse-panel blockquote {
+            margin: 0;
+            color: var(--cg-text);
+            font-size: clamp(13px, 1.05vw, 15px);
+            font-style: italic;
+            line-height: 1.85;
+            text-align: center;
+            text-wrap: pretty;
+        }
+
+        .cg-verse-divider {
+            width: 48px;
+            height: 2px;
+            margin: 17px auto 14px;
+            background: var(--cg-cyan);
+            box-shadow: 0 0 14px rgba(0, 220, 255, 0.4);
+            animation: cg-line-pulse 3s ease-in-out infinite;
+        }
+
+        .cg-verse-panel cite {
+            display: block;
+            color: var(--cg-cyan);
+            font-size: 9px;
+            font-style: normal;
+            font-weight: 850;
+            letter-spacing: 1.7px;
+            text-align: center;
+        }
+
+        /* =========================================================
+           5. CENTRAL GAME CONSOLE AND SCOREBOARD
+        ========================================================= */
+
+        .cg-game-console {
+            position: relative;
+            min-width: 0;
+            padding: clamp(13px, 1.6vw, 22px);
+            border: 1px solid rgba(0, 194, 255, 0.46);
+            border-radius: 16px;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(0, 137, 255, 0.12), transparent 46%),
+                linear-gradient(145deg, rgba(5, 17, 35, 0.97), rgba(3, 10, 22, 0.97));
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.36),
+                0 0 0 5px rgba(0, 133, 255, 0.025),
+                0 0 33px rgba(0, 136, 255, 0.075),
+                inset 0 1px 0 rgba(255, 255, 255, 0.045);
+            animation: cg-console-enter 0.8s 0.12s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+        }
+
+        .cg-game-console::before,
+        .cg-game-console::after {
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            content: "";
+            pointer-events: none;
+        }
+
+        .cg-game-console::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid var(--cg-cyan);
+            border-left: 2px solid var(--cg-cyan);
+            border-top-left-radius: 16px;
+        }
+
+        .cg-game-console::after {
+            right: -1px;
+            bottom: -1px;
+            border-right: 2px solid var(--cg-cyan);
+            border-bottom: 2px solid var(--cg-cyan);
+            border-bottom-right-radius: 16px;
+        }
+
+        .cg-scoreboard {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 17px;
+        }
+
+        .cg-stat-card {
+            display: flex;
+            align-items: center;
+            gap: clamp(7px, 1vw, 13px);
+            min-width: 0;
+            min-height: 66px;
+            padding: 10px clamp(8px, 1vw, 15px);
+            border: 1px solid rgba(0, 176, 255, 0.23);
+            border-radius: 9px;
+            background: linear-gradient(140deg, rgba(0, 125, 255, 0.065), rgba(1, 9, 21, 0.55));
+        }
+
+        .cg-stat-icon {
+            display: grid;
+            flex: 0 0 28px;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            color: var(--cg-cyan);
+            font-size: 23px;
+            line-height: 1;
+        }
+
+        .cg-stat-copy {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .cg-stat-label {
+            color: var(--cg-cyan);
+            font-size: 8px;
+            font-weight: 850;
+            letter-spacing: 1.1px;
+            line-height: 1.4;
+        }
+
+        .cg-stat-value {
+            margin-top: 3px;
+            color: var(--cg-text);
+            font-size: clamp(19px, 2vw, 27px);
+            font-weight: 850;
+            letter-spacing: -0.5px;
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cg-stat-value.is-updated {
+            animation: cg-score-pop 0.35s ease;
+        }
+
+        .cg-board-frame {
+            position: relative;
+            width: min(100%, 535px);
+            margin: 0 auto;
+            padding: clamp(9px, 1.1vw, 14px);
+            border: 1px solid rgba(0, 163, 255, 0.58);
+            border-radius: 14px;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(0, 145, 255, 0.09), transparent 65%),
+                rgba(0, 6, 17, 0.88);
+            box-shadow:
+                0 0 0 4px rgba(0, 126, 255, 0.035),
+                0 0 25px rgba(0, 149, 255, 0.09),
+                inset 0 0 28px rgba(0, 91, 255, 0.05);
+        }
+
+        .cg-board-frame::before {
+            position: absolute;
+            z-index: 2;
+            inset: -1px;
+            border: 1px solid rgba(0, 220, 255, 0.0);
+            border-radius: inherit;
+            content: "";
+            pointer-events: none;
+            animation: cg-board-border-glow 4s ease-in-out infinite;
+        }
+
+        .cg-board {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: clamp(5px, 0.7vw, 9px);
+            width: 100%;
+            aspect-ratio: 1;
+            touch-action: manipulation;
+        }
+
+        .cg-tile {
+            position: relative;
+            display: block;
+            width: 100%;
+            min-width: 0;
+            min-height: 0;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: clamp(5px, 0.65vw, 9px);
+            background-color: var(--cg-tile-color, #087cff);
+            background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.12), transparent 48%, rgba(0, 0, 0, 0.16));
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                inset 0 -5px 9px rgba(0, 0, 0, 0.07),
+                0 5px 12px rgba(0, 0, 0, 0.19);
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.17s ease, filter 0.17s ease, box-shadow 0.17s ease, border-color 0.17s ease;
+            animation: cg-tile-enter 0.42s both cubic-bezier(0.2, 0.75, 0.2, 1);
+            animation-delay: var(--cg-delay, 0ms);
+        }
+
+        .cg-tile::after {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            content: "";
+            pointer-events: none;
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0.13), transparent 42% 75%, rgba(255, 255, 255, 0.025));
+            opacity: 0.75;
+            transition: opacity 0.17s ease;
+        }
+
+        .cg-tile:hover:not(:disabled) {
+            z-index: 1;
+            border-color: rgba(255, 255, 255, 0.8);
+            filter: brightness(1.08) saturate(1.05);
+            transform: translateY(-2px) scale(1.018);
+            box-shadow: 0 7px 17px rgba(0, 0, 0, 0.25), 0 0 13px rgba(0, 177, 255, 0.10);
+        }
+
+        .cg-tile:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        .cg-tile:disabled {
+            cursor: default;
+        }
+
+        .cg-tile.is-wrong {
+            border-color: #ff7890;
+            animation: cg-tile-wrong 0.25s ease;
+        }
+
+        .cg-tile.is-correct {
+            border-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28), 0 0 27px rgba(0, 229, 255, 0.4);
+        }
+
+        .cg-board.is-preview .cg-tile {
+            cursor: default;
+            filter: saturate(0.88);
+        }
+
+        .cg-board.is-preview .cg-tile:hover {
+            transform: none;
+        }
+
+        .cg-game-message {
+            min-height: 28px;
+            margin: 13px 0 8px;
+            color: var(--cg-muted);
+            font-size: 12px;
+            font-weight: 650;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .cg-game-message.is-correct {
+            color: #66f2c6;
+        }
+
+        .cg-game-message.is-wrong {
+            color: #ff9eae;
+        }
+
+        .cg-game-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .cg-start-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            min-width: 190px;
+            min-height: 46px;
+            padding: 0 24px;
+            border: 1px solid rgba(0, 220, 255, 0.9);
+            border-radius: 999px;
+            color: #f6fdff;
+            background: linear-gradient(135deg, rgba(0, 127, 255, 0.19), rgba(0, 220, 255, 0.07));
+            box-shadow: 0 0 0 4px rgba(0, 220, 255, 0.035), 0 7px 24px rgba(0, 129, 255, 0.12);
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 850;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cg-start-button:hover {
+            color: #03121b;
+            background: var(--cg-cyan);
+            box-shadow: 0 0 25px rgba(0, 220, 255, 0.21);
+            transform: translateY(-2px);
+        }
+
+        .cg-start-button:active {
+            transform: scale(0.98);
+        }
+
+        .cg-button-icon {
+            font-size: 17px;
+            line-height: 1;
+        }
+
+        .cg-progress-row {
+            display: grid;
+            grid-template-columns: auto minmax(80px, 1fr);
+            align-items: center;
+            gap: 13px;
+            width: min(100%, 460px);
+            margin: 18px auto 2px;
+        }
+
+        .cg-progress-label {
+            color: var(--cg-muted);
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .cg-progress-track {
+            height: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 155, 255, 0.30);
+            border-radius: 999px;
+            background: rgba(0, 107, 208, 0.17);
+        }
+
+        .cg-progress-fill {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #087cff, #00dcff);
+            box-shadow: 0 0 14px rgba(0, 220, 255, 0.45);
+            transition: width 0.35s ease;
+        }
+
+        /* =========================================================
+           6. PAGE FOOTER
+        ========================================================= */
+
+        .cg-footer {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 17px max(28px, calc((100% - 1500px) / 2));
+            border-top: 1px solid rgba(0, 220, 255, 0.19);
+            color: var(--cg-soft);
+            background: rgba(3, 8, 18, 0.86);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .cg-footer p {
+            margin: 0;
+        }
+
+        .cg-footer b {
+            color: var(--cg-cyan);
+            font-weight: 800;
+        }
+
+        .cg-back-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 0 8px 10px;
+            color: var(--cg-cyan) !important;
+            font-size: 9px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .cg-back-top span {
+            display: grid;
+            place-items: center;
+            width: 29px;
+            height: 29px;
+            border: 1px solid var(--cg-border-strong);
+            border-radius: 50%;
+            font-size: 17px;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .cg-back-top:hover span {
+            background: rgba(0, 220, 255, 0.09);
+            transform: translateY(-3px);
+        }
+
+        /* =========================================================
+           7. LIGHT THEME — SYNCHRONIZED WITH THE OTHER PAGES
+        ========================================================= */
+
+        html.tf-light-theme body.tf-color-game,
+        body.tf-color-game.light-theme {
+            --cg-bg: #eef4fb;
+            --cg-surface: rgba(255, 255, 255, 0.92);
+            --cg-panel: rgba(255, 255, 255, 0.97);
+            --cg-panel-strong: #ffffff;
+            --cg-text: #193149;
+            --cg-muted: #526b83;
+            --cg-soft: #72879a;
+            --cg-cyan: #007f9f;
+            --cg-blue: #087cff;
+            --cg-border: rgba(0, 112, 153, 0.22);
+            --cg-border-strong: rgba(0, 127, 159, 0.55);
+            --cg-shadow: rgba(26, 63, 93, 0.12);
+            background: var(--cg-bg);
+            color: var(--cg-text);
+        }
+
+        html.tf-light-theme body.tf-color-game::before,
+        body.tf-color-game.light-theme::before {
+            background:
+                radial-gradient(ellipse at 50% 38%, rgba(0, 141, 211, 0.10), transparent 34%),
+                radial-gradient(ellipse at 8% 48%, rgba(0, 181, 204, 0.07), transparent 24%),
+                radial-gradient(ellipse at 95% 60%, rgba(0, 101, 255, 0.08), transparent 26%),
+                repeating-linear-gradient(0deg, transparent 0 79px, rgba(0, 127, 159, 0.035) 80px, transparent 81px),
+                repeating-linear-gradient(90deg, transparent 0 79px, rgba(0, 127, 159, 0.035) 80px, transparent 81px),
+                #eef4fb;
+        }
+
+        html.tf-light-theme body.tf-color-game::after,
+        body.tf-color-game.light-theme::after {
+            opacity: 0.15;
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-header,
+        body.tf-color-game.light-theme .cg-header {
+            background: rgba(248, 251, 255, 0.95);
+            border-bottom-color: rgba(0, 112, 153, 0.24);
+            box-shadow: 0 8px 26px rgba(26, 63, 93, 0.08);
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-brand,
+        body.tf-color-game.light-theme .cg-brand {
+            color: #183149 !important;
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-nav a,
+        body.tf-color-game.light-theme .cg-nav a {
+            color: #526b83;
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-nav a:hover,
+        html.tf-light-theme body.tf-color-game .cg-nav a[aria-current="page"],
+        body.tf-color-game.light-theme .cg-nav a:hover,
+        body.tf-color-game.light-theme .cg-nav a[aria-current="page"] {
+            color: #007f9f;
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-theme-toggle,
+        html.tf-light-theme body.tf-color-game .cg-menu-toggle,
+        body.tf-color-game.light-theme .cg-theme-toggle,
+        body.tf-color-game.light-theme .cg-menu-toggle {
+            color: #24435c;
+            background: #ffffff;
+            border-color: rgba(0, 112, 153, 0.28);
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-game-console,
+        body.tf-color-game.light-theme .cg-game-console {
+            border-color: rgba(0, 127, 159, 0.35);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(235, 244, 252, 0.97));
+            box-shadow: 0 25px 60px rgba(26, 63, 93, 0.13), 0 0 0 5px rgba(0, 127, 159, 0.025);
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-stat-card,
+        body.tf-color-game.light-theme .cg-stat-card {
+            border-color: rgba(0, 127, 159, 0.19);
+            background: linear-gradient(140deg, rgba(222, 245, 251, 0.74), rgba(255, 255, 255, 0.86));
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-stat-value,
+        body.tf-color-game.light-theme .cg-stat-value {
+            color: #193149;
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-board-frame,
+        body.tf-color-game.light-theme .cg-board-frame {
+            background: linear-gradient(145deg, rgba(223, 239, 250, 0.93), rgba(248, 252, 255, 0.98));
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-side-panel,
+        body.tf-color-game.light-theme .cg-side-panel {
+            background: radial-gradient(ellipse at 100% 0%, rgba(0, 172, 255, 0.07), transparent 53%), rgba(255, 255, 255, 0.92);
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-verse-panel blockquote,
+        body.tf-color-game.light-theme .cg-verse-panel blockquote {
+            color: #193149;
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-game-message,
+        body.tf-color-game.light-theme .cg-game-message {
+            color: #526b83;
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-footer,
+        body.tf-color-game.light-theme .cg-footer {
+            background: rgba(244, 249, 254, 0.94);
+            border-top-color: rgba(0, 112, 153, 0.2);
+        }
+
+        /* =========================================================
+           8. ANIMATIONS
+        ========================================================= */
+
+        @keyframes cg-header-enter {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes cg-fade-up {
+            from { opacity: 0; transform: translateY(13px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes cg-fade-left {
+            from { opacity: 0; transform: translateX(-12px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes cg-fade-right {
+            from { opacity: 0; transform: translateX(12px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes cg-console-enter {
+            from { opacity: 0; transform: translateY(16px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes cg-tile-enter {
+            from { opacity: 0; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes cg-tile-wrong {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            75% { transform: translateX(3px); }
+        }
+
+        @keyframes cg-score-pop {
+            0% { transform: scale(1); }
+            45% { color: var(--cg-cyan); transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes cg-orbit-turn {
+            from { rotate: 0deg; }
+            to { rotate: 360deg; }
+        }
+
+        @keyframes cg-line-pulse {
+            0%, 100% { opacity: 0.55; transform: scaleX(0.86); }
+            50% { opacity: 1; transform: scaleX(1.12); }
+        }
+
+        @keyframes cg-board-border-glow {
+            0%, 100% { border-color: rgba(0, 220, 255, 0.05); box-shadow: 0 0 0 rgba(0, 220, 255, 0); }
+            50% { border-color: rgba(0, 220, 255, 0.45); box-shadow: 0 0 18px rgba(0, 220, 255, 0.08); }
+        }
+
+        /* =========================================================
+           9. RESPONSIVE LAYOUTS
+        ========================================================= */
+
+        @media (max-width: 1180px) {
+            .cg-header-inner {
+                gap: 16px;
+                padding-inline: 22px;
+            }
+
+            .cg-header-actions {
+                gap: 15px;
+            }
+
+            .cg-game-stage {
+                grid-template-columns: minmax(150px, 0.62fr) minmax(0, 1.75fr) minmax(180px, 0.75fr);
+                gap: 15px;
+            }
+
+            .cg-thinking-panel,
+            .cg-verse-panel {
+                padding: 19px 15px;
+            }
+
+            .cg-stat-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+                min-height: 82px;
+            }
+
+            .cg-stat-icon {
+                display: none;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .cg-header-inner {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto auto;
+                gap: 10px 12px;
+                padding: 11px 18px;
+            }
+
+            .cg-brand {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .cg-menu-toggle {
+                display: inline-flex;
+                grid-column: 3;
+                grid-row: 1;
+                justify-self: end;
+            }
+
+            .cg-header-tools {
+                grid-column: 2;
+                grid-row: 1;
+                justify-self: end;
+            }
+
+            .cg-theme-toggle {
+                min-height: 42px;
+            }
+
+            .cg-header-actions {
+                display: none;
+                grid-column: 1 / -1;
+                grid-row: 2;
+                align-items: stretch;
+                flex-direction: column;
+                gap: 8px;
+                width: 100%;
+                padding: 10px;
+                border: 1px solid var(--cg-border);
+                border-radius: 12px;
+                background: var(--cg-panel);
+            }
+
+            .cg-header.is-menu-open .cg-header-actions {
+                display: flex;
+                animation: cg-fade-up 0.18s ease both;
+            }
+
+            .cg-nav {
+                display: flex;
+                align-items: stretch;
+                flex-direction: column;
+                gap: 2px;
+                width: 100%;
+            }
+
+            .cg-nav a {
+                min-height: 42px;
+                padding: 10px 12px;
+                border-radius: 7px;
+                font-size: 11px;
+            }
+
+            .cg-nav a::after {
+                right: auto;
+                bottom: 5px;
+                left: 12px;
+                width: 28px;
+            }
+
+            .cg-game-stage {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+                align-items: stretch;
+                gap: 18px;
+            }
+
+            .cg-game-console {
+                grid-column: 1 / -1;
+                grid-row: 1;
+                width: min(100%, 720px);
+                justify-self: center;
+            }
+
+            .cg-thinking-panel,
+            .cg-verse-panel {
+                align-self: stretch;
+            }
+
+            .cg-thinking-panel {
+                grid-column: 1;
+                grid-row: 2;
+            }
+
+            .cg-verse-panel {
+                grid-column: 2;
+                grid-row: 2;
+            }
+
+            .cg-orbit-visual {
+                width: min(100%, 150px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            html {
+                scroll-padding-top: 90px;
+            }
+
+            .cg-page-shell {
+                width: calc(100% - 28px);
+            }
+
+            .cg-header-inner {
+                padding: 10px 13px;
+                gap: 9px;
+            }
+
+            .cg-brand {
+                font-size: clamp(18px, 5.5vw, 21px);
+            }
+
+            .cg-menu-toggle {
+                width: 40px;
+                height: 40px;
+            }
+
+            .cg-theme-toggle {
+                width: 40px;
+                min-height: 40px;
+                padding: 0;
+            }
+
+            .cg-theme-label {
+                display: none;
+            }
+
+            .cg-game-intro {
+                padding: 28px 0 21px;
+            }
+
+            .cg-eyebrow {
+                margin-bottom: 9px;
+                font-size: 8px;
+                letter-spacing: 2px;
+            }
+
+            .cg-game-intro h1 {
+                font-size: clamp(31px, 8.5vw, 45px);
+                letter-spacing: -1.3px;
+            }
+
+            .cg-game-subtitle {
+                max-width: 330px;
+                margin: 10px auto 0;
+                font-size: 12px;
+            }
+
+            .cg-game-stage {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 15px;
+                padding: 4px 0 25px;
+            }
+
+            .cg-game-console {
+                grid-column: 1;
+                grid-row: 1;
+                padding: 12px;
+                border-radius: 12px;
+            }
+
+            .cg-scoreboard {
+                gap: 6px;
+                margin-bottom: 12px;
+            }
+
+            .cg-stat-card {
+                align-items: center;
+                justify-content: center;
+                min-height: 61px;
+                padding: 8px 5px;
+                text-align: center;
+            }
+
+            .cg-stat-label {
+                font-size: 7px;
+                letter-spacing: 0.8px;
+            }
+
+            .cg-stat-value {
+                font-size: clamp(17px, 5vw, 22px);
+            }
+
+            .cg-board-frame {
+                padding: 8px;
+                border-radius: 10px;
+            }
+
+            .cg-board {
+                gap: 5px;
+            }
+
+            .cg-tile {
+                border-radius: 5px;
+            }
+
+            .cg-game-message {
+                min-height: 35px;
+                margin: 11px 0 5px;
+                font-size: 11px;
+            }
+
+            .cg-start-button {
+                min-height: 44px;
+                width: min(100%, 260px);
+                font-size: 10px;
+            }
+
+            .cg-progress-row {
+                gap: 9px;
+                margin-top: 15px;
+            }
+
+            .cg-progress-label {
+                font-size: 9px;
+            }
+
+            .cg-thinking-panel,
+            .cg-verse-panel {
+                grid-column: 1;
+                grid-row: auto;
+                padding: 19px;
+            }
+
+            .cg-thinking-words {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px;
+                margin-top: 12px;
+                font-size: clamp(12px, 3.7vw, 16px);
+                letter-spacing: 1.5px;
+            }
+
+            .cg-short-rule {
+                margin: 13px 0 10px;
+            }
+
+            .cg-orbit-visual {
+                position: absolute;
+                right: 16px;
+                bottom: 13px;
+                width: 96px;
+                margin: 0;
+                opacity: 0.8;
+                pointer-events: none;
+            }
+
+            .cg-thinking-panel {
+                min-height: 140px;
+                padding-right: 110px;
+            }
+
+            .cg-verse-panel blockquote {
+                max-width: 360px;
+                margin-inline: auto;
+                font-size: 13px;
+            }
+
+            .cg-footer {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 7px;
+                padding: 15px;
+                font-size: 8px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .cg-page-shell {
+                width: calc(100% - 20px);
+            }
+
+            .cg-header-inner {
+                grid-template-columns: minmax(0, 1fr) 38px 38px;
+                padding-inline: 9px;
+            }
+
+            .cg-brand {
+                font-size: 18px;
+            }
+
+            .cg-menu-toggle,
+            .cg-theme-toggle {
+                width: 38px;
+                height: 38px;
+                min-height: 38px;
+            }
+
+            .cg-game-console {
+                padding: 9px;
+            }
+
+            .cg-stat-card {
+                min-height: 56px;
+            }
+
+            .cg-stat-value {
+                font-size: 16px;
+            }
+
+            .cg-board {
+                gap: 4px;
+            }
+
+            .cg-thinking-words {
+                letter-spacing: 1px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            body.tf-color-game *,
+            body.tf-color-game *::before,
+            body.tf-color-game *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+
+<style id="tf-shared-navigation-override">
+    /* Shared TECHFORGE header: keep this aligned with index.html and about.html. */
+    header.tf-header {
+        display: block;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        color: var(--cg-text);
+        background: rgba(7, 11, 20, 0.88);
+        border-bottom: 1px solid rgba(0, 229, 255, 0.13);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        line-height: 1.5;
+        overflow: visible;
+        animation: cg-header-enter 0.55s ease both;
+    }
+
+    header.tf-header,
+    header.tf-header *,
+    header.tf-header *::before,
+    header.tf-header *::after {
+        box-sizing: border-box;
+    }
+
+    header.tf-header .tf-header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        width: 100%;
+        max-width: 1500px;
+        min-height: 76px;
+        margin: 0 auto;
+        padding: 0 30px;
+    }
+
+    header.tf-header .tf-logo {
+        display: inline-block;
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        color: #ffffff !important;
+        background: transparent;
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: clamp(20px, 1.65vw, 25px);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+        text-decoration: none;
+        text-transform: none;
+        white-space: nowrap;
+    }
+
+    header.tf-header .tf-logo span {
+        color: #00E5FF;
+    }
+
+    header.tf-header .tf-header-right {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: clamp(14px, 1.6vw, 28px);
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    header.tf-header #mainNav.tf-nav {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: clamp(10px, 1.28vw, 21px);
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    header.tf-header #mainNav.tf-nav > a {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+        min-height: 76px;
+        margin: 0;
+        padding: 0 0 2px;
+        border: 0;
+        border-radius: 0;
+        color: #9AA9BD;
+        background: transparent;
+        box-shadow: none;
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: clamp(9px, 0.68vw, 11px);
+        font-weight: 750;
+        line-height: 1.2;
+        letter-spacing: 0.45px;
+        text-decoration: none;
+        text-transform: none;
+        white-space: nowrap;
+        transition: color 0.22s ease;
+    }
+
+    header.tf-header #mainNav.tf-nav > a::after {
+        position: absolute;
+        right: 0;
+        bottom: 18px;
+        left: 0;
+        width: auto;
+        height: 2px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        content: "";
+        background: #00E5FF;
+        opacity: 1;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.24s ease;
+    }
+
+    header.tf-header #mainNav.tf-nav > a:hover,
+    header.tf-header #mainNav.tf-nav > a:focus-visible,
+    header.tf-header #mainNav.tf-nav > a.active {
+        color: #00E5FF;
+    }
+
+    header.tf-header #mainNav.tf-nav > a.active::after {
+        transform: scaleX(1);
+    }
+
+    header.tf-header #mainNav.tf-nav > a:not(.active)::after {
+        transform: scaleX(0) !important;
+    }
+
+    header.tf-header .tf-account-link {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 9px;
+        max-width: 190px;
+        min-height: 42px;
+        margin: 0;
+        padding: 5px 12px 5px 5px;
+        border: 1px solid rgba(0, 229, 255, 0.23);
+        border-radius: 999px;
+        color: #ffffff !important;
+        background: rgba(8, 18, 32, 0.55);
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 1.3;
+        letter-spacing: 0;
+        text-decoration: none;
+        text-transform: none;
+        white-space: nowrap;
+        transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+    }
+
+    header.tf-header .tf-account-link:hover {
+        border-color: rgba(0, 229, 255, 0.72);
+        background: rgba(0, 229, 255, 0.06);
+        transform: translateY(-1px);
+    }
+
+    header.tf-header .tf-nav-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        color: #06111E;
+        background: #00E5FF;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    /* Keep the closed-navigation avatar visually identical to the account photo. */
+    header.tf-header .tf-nav-avatar > img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        border-radius: inherit;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    header.tf-header #navAccountText {
+        display: inline;
+        overflow: hidden;
+        max-width: 128px;
+        margin: 0;
+        padding: 0;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    header.tf-header .tf-theme-toggle {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 38px;
+        margin: 0;
+        padding: 0 11px;
+        border: 1px solid rgba(0, 229, 255, 0.38);
+        border-radius: 999px;
+        color: #ECFAFF;
+        background: rgba(5, 15, 30, 0.78);
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: 10px;
+        font-weight: 750;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+    }
+
+    header.tf-header .tf-theme-toggle:hover {
+        border-color: rgba(0, 229, 255, 0.9);
+        color: #00E5FF;
+        background: rgba(0, 229, 255, 0.09);
+        box-shadow: 0 0 16px rgba(0, 229, 255, 0.09);
+        transform: translateY(-1px);
+    }
+
+    header.tf-header .tf-theme-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 19px;
+        height: 19px;
+        color: #00E5FF;
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    header.tf-header .tf-theme-label {
+        display: inline-block;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle {
+        display: none;
+        appearance: none;
+        -webkit-appearance: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid rgba(0, 229, 255, 0.35);
+        border-radius: 12px;
+        color: #00E5FF;
+        background: rgba(0, 229, 255, 0.07);
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle > span {
+        display: block;
+        width: 19px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transform-origin: center;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle[aria-expanded="true"] > span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    header.tf-header .tf-mobile-nav-toggle[aria-expanded="true"] > span:nth-child(2) {
+        opacity: 0;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle[aria-expanded="true"] > span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    @media (max-width: 1180px) and (min-width: 1025px) {
+        header.tf-header .tf-header-inner {
+            gap: 16px;
+            padding-inline: 22px;
+        }
+
+        header.tf-header .tf-header-right {
+            gap: 14px;
+        }
+
+        header.tf-header #mainNav.tf-nav {
+            gap: 11px;
+        }
+
+        header.tf-header #mainNav.tf-nav > a {
+            font-size: 9px;
+            letter-spacing: 0.25px;
+        }
+
+        header.tf-header .tf-account-link {
+            gap: 7px;
+            padding-right: 9px;
+            font-size: 11px;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        header.tf-header {
+            overflow: visible;
+        }
+
+        body.tf-color-game header.tf-header .tf-header-inner {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) max-content 44px !important;
+            grid-template-areas: "brand theme toggle" "menu menu menu" !important;
+            align-items: center;
+            justify-content: initial;
+            gap: 10px 12px;
+            width: 100%;
+            min-width: 0;
+            min-height: 0;
+            padding: 12px 18px;
+        }
+
+        header.tf-header .tf-logo {
+            grid-area: brand;
+            justify-self: start;
+            min-width: 0;
+            max-width: 100%;
+            font-size: clamp(19px, 4.8vw, 23px);
+            line-height: 1.15;
+        }
+
+        header.tf-header .tf-mobile-nav-toggle {
+            display: flex !important;
+            grid-area: toggle;
+            justify-self: end;
+            flex: 0 0 44px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header.tf-header .tf-header-right {
+            display: none !important;
+            grid-area: menu;
+            flex: none;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: 12px;
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header.tf-header.is-mobile-nav-open .tf-header-right {
+            display: flex !important;
+            animation: tf-color-nav-in 0.16s ease-out both;
+        }
+
+        header.tf-header #mainNav.tf-nav {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            justify-content: flex-start !important;
+            flex-wrap: nowrap !important;
+            gap: 0 !important;
+            width: 100% !important;
+            min-width: 0;
+            max-height: calc(100vh - 170px);
+            max-height: calc(100dvh - 170px);
+            margin: 0;
+            padding: 7px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            border-radius: 14px;
+            background: rgba(11, 19, 33, 0.98);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        header.tf-header #mainNav.tf-nav > a {
+            display: flex !important;
+            position: relative;
+            align-items: center;
+            justify-content: flex-start;
+            flex: 0 0 auto;
+            width: 100%;
+            min-width: 0;
+            min-height: 44px;
+            margin: 0;
+            padding: 10px 13px 12px;
+            border: 0;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.25;
+            letter-spacing: 0.55px;
+            text-align: left;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            background: transparent;
+        }
+
+        header.tf-header #mainNav.tf-nav > a:hover,
+        header.tf-header #mainNav.tf-nav > a:focus-visible,
+        header.tf-header #mainNav.tf-nav > a.active {
+            color: #00E5FF;
+            background: rgba(0, 229, 255, 0.055);
+        }
+
+        header.tf-header #mainNav.tf-nav > a::after {
+            right: auto !important;
+            bottom: 4px !important;
+            left: 13px !important;
+            width: 30px !important;
+            transform-origin: left center;
+        }
+
+        header.tf-header #mainNav.tf-nav > a:not(.active)::after {
+            transform: scaleX(0) !important;
+        }
+
+        header.tf-header #mainNav.tf-nav > a.active::after {
+            transform: scaleX(1) !important;
+        }
+
+        header.tf-header .tf-account-link {
+            align-self: flex-start;
+            flex: 0 0 auto;
+            max-width: 100%;
+            min-height: 42px;
+            margin: 0 !important;
+            padding: 5px 13px 5px 5px;
+            font-size: 12px;
+        }
+
+        header.tf-header #navAccountText {
+            max-width: 150px;
+        }
+
+        header.tf-header .tf-theme-toggle {
+            grid-area: theme;
+            justify-self: center;
+            order: initial;
+            min-height: 42px;
+            margin: 0;
+            padding: 0 9px;
+            gap: 5px;
+            font-size: 10px;
+        }
+    }
+
+    @media (max-width: 420px) {
+        body.tf-color-game header.tf-header .tf-header-inner {
+            padding: 10px 12px;
+            gap: 9px 8px;
+        }
+
+        header.tf-header .tf-logo {
+            font-size: clamp(17px, 5.4vw, 20px);
+            letter-spacing: -0.6px;
+        }
+
+        header.tf-header .tf-theme-label {
+            display: none;
+        }
+
+        header.tf-header .tf-theme-toggle {
+            width: 40px;
+            min-height: 40px;
+            padding: 0;
+        }
+
+        header.tf-header .tf-theme-icon {
+            width: 16px;
+            height: 16px;
+            font-size: 17px;
+        }
+
+        header.tf-header .tf-mobile-nav-toggle {
+            width: 42px;
+            height: 42px;
+            flex-basis: 42px;
+        }
+    }
+
+    @keyframes tf-color-nav-in {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    html.tf-light-theme body.tf-color-game header.tf-header,
+    body.tf-color-game.light-theme header.tf-header {
+        background: rgba(248, 251, 255, 0.95);
+        border-bottom-color: rgba(0, 102, 145, 0.2);
+        box-shadow: 0 8px 26px rgba(18, 48, 76, 0.08);
+    }
+
+    html.tf-light-theme body.tf-color-game header.tf-header .tf-logo,
+    body.tf-color-game.light-theme header.tf-header .tf-logo {
+        color: #17314A !important;
+    }
+
+    html.tf-light-theme body.tf-color-game header.tf-header .tf-logo span,
+    body.tf-color-game.light-theme header.tf-header .tf-logo span {
+        color: #007F9F;
+    }
+
+    html.tf-light-theme body.tf-color-game header.tf-header #mainNav.tf-nav > a,
+    body.tf-color-game.light-theme header.tf-header #mainNav.tf-nav > a {
+        color: #526A82;
+    }
+
+    html.tf-light-theme body.tf-color-game header.tf-header #mainNav.tf-nav > a:hover,
+    html.tf-light-theme body.tf-color-game header.tf-header #mainNav.tf-nav > a:focus-visible,
+    html.tf-light-theme body.tf-color-game header.tf-header #mainNav.tf-nav > a.active,
+    body.tf-color-game.light-theme header.tf-header #mainNav.tf-nav > a:hover,
+    body.tf-color-game.light-theme header.tf-header #mainNav.tf-nav > a:focus-visible,
+    body.tf-color-game.light-theme header.tf-header #mainNav.tf-nav > a.active {
+        color: #007F9F;
+    }
+
+    html.tf-light-theme body.tf-color-game header.tf-header .tf-account-link,
+    body.tf-color-game.light-theme header.tf-header .tf-account-link {
+        color: #203B53 !important;
+        border-color: rgba(0, 104, 145, 0.24);
+        background: rgba(255, 255, 255, 0.9);
+    }
+
+    html.tf-light-theme body.tf-color-game header.tf-header .tf-theme-toggle,
+    body.tf-color-game.light-theme header.tf-header .tf-theme-toggle {
+        color: #203B53;
+        border-color: rgba(0, 104, 145, 0.3);
+        background: #FFFFFF;
+    }
+
+    html.tf-light-theme body.tf-color-game header.tf-header .tf-theme-icon,
+    body.tf-color-game.light-theme header.tf-header .tf-theme-icon {
+        color: #007F9F;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        header.tf-header,
+        header.tf-header *,
+        header.tf-header *::before,
+        header.tf-header *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+</style>
+
+
+
+    <style id="tf-color-difficulty-and-account">
+        /* Difficulty controls */
+        .cg-difficulty-picker {
+            margin: 0 auto 16px;
+            padding: 12px;
+            border: 1px solid rgba(0, 176, 255, 0.22);
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(0, 132, 255, 0.075), rgba(1, 9, 21, 0.42));
+        }
+
+        .cg-difficulty-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .cg-difficulty-title {
+            color: var(--cg-cyan);
+            font-size: 9px;
+            font-weight: 850;
+            letter-spacing: 1.25px;
+        }
+
+        .cg-difficulty-description {
+            color: var(--cg-muted);
+            font-size: 10px;
+            line-height: 1.5;
+            text-align: right;
+        }
+
+        .cg-difficulty-options {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .cg-difficulty-button {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 4px;
+            min-width: 0;
+            min-height: 52px;
+            padding: 9px 11px;
+            border: 1px solid rgba(0, 176, 255, 0.23);
+            border-radius: 7px;
+            color: var(--cg-text);
+            background: rgba(2, 11, 24, 0.52);
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .cg-difficulty-button strong {
+            font-size: 9px;
+            font-weight: 850;
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+
+        .cg-difficulty-button small {
+            color: var(--cg-soft);
+            font-size: 9px;
+            line-height: 1.35;
+        }
+
+        .cg-difficulty-button:hover {
+            border-color: rgba(0, 220, 255, 0.68);
+            transform: translateY(-1px);
+        }
+
+        .cg-difficulty-button.is-active,
+        .cg-difficulty-button[aria-pressed="true"] {
+            border-color: var(--cg-cyan);
+            background: linear-gradient(135deg, rgba(0, 220, 255, 0.16), rgba(0, 110, 255, 0.10));
+            box-shadow: inset 0 0 0 1px rgba(0, 220, 255, 0.08), 0 0 17px rgba(0, 220, 255, 0.07);
+        }
+
+        .cg-difficulty-button.is-active small,
+        .cg-difficulty-button[aria-pressed="true"] small {
+            color: var(--cg-muted);
+        }
+
+        /* Account dialog inherits the shared TECHFORGE account components. */
+        body.tf-color-game .account-modal {
+            border-radius: 10px;
+            color: #f4f9ff;
+        }
+
+        body.tf-color-game .account-modal .small-title {
+            color: var(--cg-cyan);
+            letter-spacing: 1.8px;
+        }
+
+        body.tf-color-game .account-modal .button {
+            border-radius: 5px;
+        }
+
+        body.tf-color-game .modal-overlay {
+            z-index: 6000;
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+        }
+
+        html.tf-light-theme body.tf-color-game .account-modal,
+        body.tf-color-game.light-theme .account-modal {
+            color: #193149;
+            background: #ffffff;
+            border-color: #007f9f;
+        }
+
+        html.tf-light-theme body.tf-color-game .account-modal .form-group label,
+        body.tf-color-game.light-theme .account-modal .form-group label {
+            color: #193149;
+        }
+
+        html.tf-light-theme body.tf-color-game .account-modal .form-group input,
+        body.tf-color-game.light-theme .account-modal .form-group input {
+            color: #193149;
+            background: #f4f8fc;
+            border-color: rgba(0, 127, 159, 0.25);
+        }
+
+        html.tf-light-theme body.tf-color-game .account-modal h2,
+        body.tf-color-game.light-theme .account-modal h2 {
+            color: #193149;
+        }
+
+        html.tf-light-theme body.tf-color-game .account-modal > p:not(.small-title),
+        html.tf-light-theme body.tf-color-game .account-modal .account-details span,
+        html.tf-light-theme body.tf-color-game .account-modal .auth-switch,
+        body.tf-color-game.light-theme .account-modal > p:not(.small-title),
+        body.tf-color-game.light-theme .account-modal .account-details span,
+        body.tf-color-game.light-theme .account-modal .auth-switch {
+            color: #5b7086;
+        }
+
+        html.tf-light-theme body.tf-color-game .account-modal .form-error,
+        body.tf-color-game.light-theme .account-modal .form-error {
+            color: #007f9f;
+        }
+
+        html.tf-light-theme body.tf-color-game .account-modal .modal-close,
+        body.tf-color-game.light-theme .account-modal .modal-close {
+            color: #5a7086;
+        }
+
+        html.tf-light-theme body.tf-color-game .account-modal .modal-close:hover,
+        body.tf-color-game.light-theme .account-modal .modal-close:hover {
+            color: #007f9f;
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-difficulty-picker,
+        body.tf-color-game.light-theme .cg-difficulty-picker {
+            border-color: rgba(0, 127, 159, 0.22);
+            background: linear-gradient(135deg, rgba(0, 160, 190, 0.065), rgba(255, 255, 255, 0.55));
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-difficulty-button,
+        body.tf-color-game.light-theme .cg-difficulty-button {
+            color: #193149;
+            background: rgba(255, 255, 255, 0.75);
+            border-color: rgba(0, 127, 159, 0.2);
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-difficulty-button small,
+        body.tf-color-game.light-theme .cg-difficulty-button small {
+            color: #617b92;
+        }
+
+        html.tf-light-theme body.tf-color-game .cg-difficulty-button.is-active,
+        html.tf-light-theme body.tf-color-game .cg-difficulty-button[aria-pressed="true"],
+        body.tf-color-game.light-theme .cg-difficulty-button.is-active,
+        body.tf-color-game.light-theme .cg-difficulty-button[aria-pressed="true"] {
+            border-color: #007f9f;
+            background: rgba(0, 166, 195, 0.09);
+        }
+
+        @media (max-width: 560px) {
+            .cg-difficulty-picker {
+                padding: 10px;
+                margin-bottom: 12px;
+            }
+
+            .cg-difficulty-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 3px;
+            }
+
+            .cg-difficulty-description {
+                text-align: left;
+            }
+
+            .cg-difficulty-options {
+                gap: 6px;
+            }
+
+            .cg-difficulty-button {
+                min-height: 48px;
+                padding: 8px;
+            }
+
+            .cg-difficulty-button strong {
+                font-size: 8px;
+            }
+
+            .cg-difficulty-button small {
+                font-size: 8px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .cg-difficulty-button {
+                padding: 7px 6px;
+            }
+
+            .cg-difficulty-button strong {
+                letter-spacing: 0.5px;
+            }
+        }
+    </style>
+
+
+
+<style id="techforge-color-account-redesign">
+/* Account overlay: isolated from the homepage and shared authentication dialogs. */
+  body.tf-color-game.tf-modal-open { overflow: hidden !important; }
+  body.tf-color-game .tf-account-overlay {
+    position: fixed !important;
+    z-index: 3000 !important;
+    inset: 0 !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 18px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    background: rgba(1, 7, 17, .84) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  body.tf-color-game .tf-account-shell {
+    position: relative !important;
+    isolation: isolate;
+    display: flex !important;
+    flex-direction: column;
+    width: min(1480px, calc(100vw - 36px)) !important;
+    max-width: 1480px !important;
+    max-height: min(940px, calc(100vh - 36px)) !important;
+    max-height: min(940px, calc(100dvh - 36px)) !important;
+    min-height: 0;
+    margin: auto !important;
+    padding: clamp(30px, 3.6vw, 54px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 210, 255, .48) rgba(2, 12, 25, .35);
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #F2F7FF !important;
+    background-color: #06101D !important;
+    background-image: linear-gradient(112deg, rgba(2, 10, 22, .12), rgba(2, 10, 22, .25)), url("../images/bgacc.png") !important;
+    background-position: center !important;
+    background-size: cover !important;
+    box-shadow: 0 28px 100px rgba(0, 0, 0, .58) !important;
+    font-family: "Outfit", "Segoe UI", Arial, sans-serif !important;
+  }
+  body.tf-color-game .tf-account-frame {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    border: 0;
+    background: url("../images/borderacc.png") center / 100% 100% no-repeat;
+    mix-blend-mode: screen;
+    opacity: .98;
+    pointer-events: none;
+  }
+  body.tf-color-game .tf-account-header {
+    position: relative;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    min-height: clamp(66px, 8vh, 88px);
+    padding: 0 clamp(8px, 1.6vw, 24px) 10px;
+  }
+  body.tf-color-game .tf-account-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    color: #F7FBFF;
+    font-size: clamp(18px, 1.7vw, 26px);
+    font-weight: 850;
+    letter-spacing: -.7px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  body.tf-color-game .tf-account-brand > span:last-child > span { color: #00E5FF; }
+  body.tf-color-game .tf-account-brand-mark {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    clip-path: polygon(0 0, 100% 0, 72% 35%, 48% 35%, 48% 100%, 25% 72%, 25% 35%, 0 35%);
+    color: #04111F;
+    background: linear-gradient(145deg, #32F2FF, #008BFF);
+    font-size: 0;
+  }
+  body.tf-color-game .tf-account-close {
+    position: absolute !important;
+    z-index: 9 !important;
+    top: 2.4% !important;
+    right: 2.1% !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 54px !important;
+    height: 54px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #00E5FF !important;
+    background: rgba(2, 12, 25, .96) !important;
+    box-shadow: 0 0 18px rgba(0, 220, 255, .16) !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 35px !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    opacity: 1;
+  }
+  body.tf-color-game .tf-account-close:hover { color: #FFFFFF !important; background: rgba(0, 151, 201, .95) !important; }
+  body.tf-color-game .tf-account-close:focus-visible {
+    outline: 2px solid #00E5FF !important;
+    outline-offset: 3px !important;
+  }
+  body.tf-color-game .tf-account-layout {
+    position: relative;
+    z-index: 6;
+    display: grid;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    align-items: stretch;
+    gap: clamp(18px, 2.2vw, 32px);
+    min-width: 0;
+    flex: 1 0 auto;
+    padding-top: 8px;
+  }
+  body.tf-color-game .tf-account-summary,
+  body.tf-color-game .tf-account-editor { min-width: 0; }
+  body.tf-color-game .tf-account-summary { display: flex; flex-direction: column; gap: 18px; }
+  body.tf-color-game .tf-account-profile-card,
+  body.tf-color-game .tf-account-overview,
+  body.tf-color-game .tf-account-local-note,
+  body.tf-color-game .tf-account-photo-panel,
+  body.tf-color-game .tf-account-fields,
+  body.tf-color-game .tf-account-preferences {
+    border: 1px solid rgba(0, 208, 255, .38);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(2, 15, 31, .91), rgba(3, 13, 27, .78));
+    box-shadow: inset 0 1px 0 rgba(101, 222, 255, .06), 0 12px 30px rgba(0, 0, 0, .20);
+  }
+  body.tf-color-game .tf-account-profile-card {
+    display: grid;
+    grid-template-columns: clamp(112px, 15vw, 190px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(16px, 2.4vw, 38px);
+    min-height: clamp(220px, 28vh, 285px);
+    padding: clamp(20px, 2.5vw, 34px);
+    background-image: linear-gradient(140deg, rgba(0, 151, 255, .10), transparent 44%, rgba(0, 221, 255, .06));
+  }
+  body.tf-color-game .tf-account-avatar {
+    display: grid;
+    place-items: center;
+    width: clamp(112px, 14vw, 176px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 4px solid #00DDF7;
+    border-radius: 50%;
+    color: #00E5FF;
+    background: radial-gradient(circle at 50% 36%, rgba(0, 229, 255, .13), #020A16 70%);
+    box-shadow: 0 0 0 7px rgba(0, 229, 255, .055), 0 0 26px rgba(0, 214, 255, .20);
+    font-size: clamp(48px, 5.5vw, 78px);
+    font-weight: 800;
+    line-height: 1;
+  }
+  body.tf-color-game .tf-account-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  body.tf-color-game .tf-account-identity { min-width: 0; }
+  body.tf-color-game .tf-account-name {
+    margin: 0 0 12px !important;
+    overflow-wrap: anywhere;
+    color: #F6FAFF !important;
+    font-size: clamp(23px, 2.45vw, 36px) !important;
+    font-weight: 800 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.8px;
+  }
+  body.tf-color-game .tf-account-email {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 15px !important;
+    color: #A9BED8 !important;
+    font-size: clamp(12px, 1.15vw, 17px) !important;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  body.tf-color-game .tf-account-mail-icon { color: #A9CBEA; font-size: 22px; }
+  body.tf-color-game .tf-account-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border: 1px solid rgba(0, 220, 174, .34);
+    border-radius: 999px;
+    color: #14E5B5;
+    background: rgba(0, 181, 139, .09);
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+  body.tf-color-game .tf-account-status > span { width: 9px; height: 9px; border-radius: 50%; background: #00E5A8; box-shadow: 0 0 12px rgba(0, 229, 168, .75); }
+  body.tf-color-game .tf-account-overview { padding: 20px 22px 18px; }
+  body.tf-color-game .tf-account-section-title,
+  body.tf-color-game .tf-account-preferences-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 20px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(0, 205, 255, .22);
+    color: #F2F7FF;
+    font-size: clamp(16px, 1.45vw, 21px);
+    font-weight: 750;
+  }
+  body.tf-color-game .tf-account-title-icon { color: #00E5FF; font-size: 27px; line-height: 1; }
+  body.tf-color-game .tf-account-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.tf-color-game .tf-account-stat { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 4px 9px 2px; text-align: center; }
+  body.tf-color-game .tf-account-stat + .tf-account-stat { border-left: 1px solid rgba(0, 194, 255, .34); }
+  body.tf-color-game .tf-account-stat-icon { color: #00E5FF; font-size: 29px; line-height: 1.15; }
+  body.tf-color-game .tf-account-stat-label { color: #AFC3DC; font-size: 11px; }
+  body.tf-color-game .tf-account-stat strong { color: #F5F9FF; font-size: clamp(12px, 1vw, 15px); font-weight: 750; overflow-wrap: anywhere; }
+  body.tf-color-game .tf-account-local-note {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 92px;
+    padding: 18px 22px;
+    background: linear-gradient(110deg, rgba(0, 96, 174, .24), rgba(2, 16, 34, .86));
+  }
+  body.tf-color-game .tf-account-local-icon { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border: 1px solid rgba(0, 229, 255, .48); border-radius: 10px; color: #041522; background: linear-gradient(145deg, #36F0FF, #00A9E8); box-shadow: 0 0 18px rgba(0, 210, 255, .20); font-size: 18px; font-weight: 900; }
+  body.tf-color-game .tf-account-local-note strong,
+  body.tf-color-game .tf-account-local-note span { display: block; }
+  body.tf-color-game .tf-account-local-note strong { margin-bottom: 4px; color: #F4F8FF; font-size: 13px; }
+  body.tf-color-game .tf-account-local-note div > span { color: #B0C5DE; font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
+  body.tf-color-game .tf-account-logout { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; padding: 7px 3px; border: 0; color: #A9BCD3; background: transparent; font: 700 11px "Outfit", sans-serif; letter-spacing: .5px; cursor: pointer; }
+  body.tf-color-game .tf-account-logout:hover { color: #00E5FF; }
+  body.tf-color-game .tf-account-logout[hidden] { display: none !important; }
+  body.tf-color-game .tf-account-logout span { color: #00E5FF; font-size: 20px; }
+  body.tf-color-game .tf-account-editor { display: flex; flex-direction: column; gap: 14px; }
+  body.tf-color-game .tf-account-editor-heading { display: flex; align-items: flex-start; gap: 18px; margin: 0 0 2px; padding: 0 4px 6px; }
+  body.tf-color-game .tf-account-heading-rule { flex: 0 0 7px; width: 7px; height: 66px; border-radius: 5px; background: linear-gradient(180deg, #19F0FF, #008DFF); box-shadow: 0 0 18px rgba(0, 220, 255, .40); }
+  body.tf-color-game .tf-account-kicker { margin: 0 0 5px !important; color: #00DDF7 !important; font-size: 9px !important; font-weight: 800; letter-spacing: 2px; }
+  body.tf-color-game .tf-account-editor-heading h1 { margin: 0 0 4px !important; color: #F5F8FF !important; font-size: clamp(25px, 2.35vw, 34px) !important; font-weight: 800 !important; line-height: 1.1 !important; letter-spacing: -.7px; }
+  body.tf-color-game .tf-account-editor-heading p:last-child { margin: 0 !important; color: #B4C7DF !important; font-size: 12px !important; line-height: 1.5; }
+  body.tf-color-game .tf-account-form { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  body.tf-color-game .tf-account-form-main { display: grid; grid-template-columns: minmax(155px, .72fr) minmax(0, 1.28fr); gap: 14px; min-width: 0; }
+  body.tf-color-game .tf-account-photo-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 17px 12px; text-align: center; }
+  body.tf-color-game .tf-account-avatar-preview { width: clamp(102px, 11vw, 144px); margin: 0 auto 17px; font-size: 54px; }
+  body.tf-color-game .tf-account-photo-title { margin: 0 0 3px !important; color: #DCEBFA !important; font-size: 13px !important; }
+  body.tf-color-game .tf-account-photo-hint { margin: 0 0 14px !important; color: #9FB6D0 !important; font-size: 10px !important; }
+  body.tf-color-game .tf-account-file-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 1px solid #00CFF3; border-radius: 9px; color: #F3FAFF; background: linear-gradient(135deg, rgba(0, 183, 255, .22), rgba(0, 67, 122, .34)); font-size: 11px; font-weight: 750; cursor: pointer; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+  body.tf-color-game .tf-account-file-button:hover { border-color: #52F4FF; background: rgba(0, 203, 255, .18); transform: translateY(-1px); }
+  body.tf-color-game .tf-account-file-input { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+  body.tf-color-game .tf-account-file-input:focus-visible + .tf-account-file-button { outline: 2px solid #00E5FF; outline-offset: 4px; }
+  body.tf-color-game .tf-account-file-name { display: block; max-width: 100%; margin-top: 8px; overflow-wrap: anywhere; color: #91A9C4; font-size: 9px; }
+  body.tf-color-game .tf-account-fields { display: grid; align-content: center; gap: 12px; padding: 16px; }
+  body.tf-color-game .tf-account-field { min-width: 0; }
+  body.tf-color-game .tf-account-field label { display: block; margin: 0 0 6px; color: #E6F0FC; font-size: 11px; font-weight: 550; letter-spacing: .1px; }
+  body.tf-color-game .tf-account-input-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 43px; padding: 0 12px; border: 1px solid rgba(74, 155, 213, .48); border-radius: 10px; background: rgba(1, 10, 23, .78); transition: border-color .18s ease, box-shadow .18s ease; }
+  body.tf-color-game .tf-account-input-wrap:focus-within { border-color: #00DDF7; box-shadow: 0 0 0 3px rgba(0, 221, 247, .10); }
+  body.tf-color-game .tf-account-input-wrap > span { flex: 0 0 18px; color: #00DDF7; font-size: 17px; text-align: center; }
+  body.tf-color-game .tf-account-input-wrap input { width: 100%; min-width: 0; min-height: 40px; margin: 0 !important; padding: 7px 0 !important; border: 0 !important; outline: 0 !important; color: #F3F8FF !important; background: transparent !important; box-shadow: none !important; font: 12px "Outfit", "Segoe UI", Arial, sans-serif !important; }
+  body.tf-color-game .tf-account-input-wrap input::placeholder { color: #91A8C2 !important; opacity: 1; }
+  body.tf-color-game .tf-account-input-wrap input[readonly] { color: #AFC4DF !important; cursor: not-allowed; }
+  body.tf-color-game .tf-account-preferences { padding: 15px 19px 12px; }
+  body.tf-color-game .tf-account-preferences-title { margin-bottom: 10px; padding-bottom: 0; border: 0; font-size: 14px; }
+  body.tf-color-game .tf-account-preferences-title > span { color: #00E5FF; font-size: 21px; }
+  body.tf-color-game .tf-account-preference-row { display: grid; grid-template-columns: minmax(125px, .72fr) minmax(0, 1fr); align-items: center; gap: 10px 16px; padding: 5px 0; }
+  body.tf-color-game .tf-account-preference-row > label,
+  body.tf-color-game .tf-account-preference-label { display: flex; align-items: center; gap: 10px; color: #D7E6F7; font-size: 11px; }
+  body.tf-color-game .tf-account-preference-row > label > span,
+  body.tf-color-game .tf-account-preference-label > span { color: #9AB5D5; font-size: 17px; }
+  body.tf-color-game .tf-account-preference-row select { width: 100%; min-width: 0; min-height: 40px; padding: 0 12px; border: 1px solid rgba(74, 155, 213, .48); border-radius: 9px; color: #F2F7FF; background: rgba(1, 10, 23, .8); font: 12px "Outfit", sans-serif; }
+  body.tf-color-game .tf-account-privacy-row { grid-template-columns: minmax(125px, .72fr) auto; }
+  body.tf-color-game .tf-account-local-tag { justify-self: start; padding: 5px 8px; border: 1px solid rgba(0, 207, 243, .3); border-radius: 999px; color: #00DDF7; font-size: 8px; font-weight: 800; letter-spacing: .8px; }
+  body.tf-color-game .tf-account-privacy-row small { grid-column: 2; color: #91A9C4; font-size: 9px; line-height: 1.4; }
+  body.tf-color-game .tf-account-message { min-height: 16px; margin: 0 2px !important; color: #70F2C8 !important; font-size: 11px !important; line-height: 1.45; }
+  body.tf-color-game .tf-account-message:empty { display: none; }
+  body.tf-color-game .tf-account-form-actions { display: grid; grid-template-columns: 1fr .9fr; gap: 13px; }
+  body.tf-color-game .tf-account-primary,
+  body.tf-color-game .tf-account-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 11px 17px; border: 1px solid #00DDF7; border-radius: 9px; font: 750 12px "Outfit", "Segoe UI", Arial, sans-serif; letter-spacing: .2px; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease; }
+  body.tf-color-game .tf-account-primary { color: #04111E; background: linear-gradient(100deg, #16E8F5, #00B9F4); box-shadow: 0 8px 22px rgba(0, 197, 255, .18); }
+  body.tf-color-game .tf-account-primary:hover { box-shadow: 0 10px 28px rgba(0, 197, 255, .30); transform: translateY(-2px); }
+  body.tf-color-game .tf-account-secondary { color: #F0F7FF; background: rgba(1, 10, 23, .7); }
+  body.tf-color-game .tf-account-secondary:hover { color: #00E5FF; background: rgba(0, 208, 255, .08); border-color: #52F4FF; }
+  body.tf-color-game .tf-account-guest { padding: 20px; border: 1px solid rgba(0, 207, 243, .3); border-radius: 14px; background: rgba(2, 15, 31, .82); }
+  body.tf-color-game .tf-account-guest[hidden],
+  body.tf-color-game .tf-account-guest-editor[hidden] { display: none !important; }
+  body.tf-color-game .tf-account-guest-title { margin: 0 0 8px !important; color: #F5FAFF !important; font-size: 19px !important; font-weight: 800; }
+  body.tf-color-game .tf-account-guest > p:not(.tf-account-guest-title) { margin: 0 0 18px !important; color: #AFC3DC !important; font-size: 12px !important; line-height: 1.6; }
+  body.tf-color-game .tf-account-guest-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  body.tf-color-game .tf-account-guest-editor { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; min-height: 360px; padding: 28px; border: 1px solid rgba(0, 207, 243, .34); border-radius: 16px; background: rgba(2, 15, 31, .82); }
+  body.tf-color-game .tf-account-guest-editor-mark { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid #00DDF7; border-radius: 14px; color: #00E5FF; background: rgba(0, 221, 247, .08); font-size: 29px; font-weight: 850; }
+  body.tf-color-game .tf-account-guest-editor h2 { margin: 0 !important; color: #F2F7FF !important; font-size: 23px !important; }
+  body.tf-color-game .tf-account-guest-editor p { margin: 0 0 8px !important; color: #AFC3DC !important; font-size: 12px !important; line-height: 1.7; }
+  body.tf-color-game .tf-account-summary.is-guest .tf-account-overview,
+  body.tf-color-game .tf-account-summary.is-guest .tf-account-local-note,
+  body.tf-color-game .tf-account-summary.is-guest .tf-account-logout { display: none !important; }
+  body.tf-color-game .tf-account-summary.is-guest .tf-account-profile-card { min-height: 210px; }
+  body.tf-color-game .tf-account-editor.is-guest .tf-account-form { display: none !important; }
+  body.tf-color-game .tf-account-editor.is-guest .tf-account-guest-editor { display: flex !important; }
+  body.tf-color-game .tf-account-summary.is-authenticated .tf-account-guest { display: none !important; }
+
+  /* Light theme remains readable while preserving the branded cyan frame. */
+  html.tf-light-theme body.tf-color-game .tf-account-overlay,
+  body.tf-color-game.light-theme .tf-account-overlay { background: rgba(12, 29, 48, .58) !important; }
+  html.tf-light-theme body.tf-color-game .tf-account-shell,
+  body.tf-color-game.light-theme .tf-account-shell { color: #F2F7FF !important; }
+
+  @media (max-width: 1120px) {
+    body.tf-color-game .tf-account-shell { width: min(900px, calc(100vw - 28px)) !important; max-height: calc(100dvh - 28px) !important; padding: 28px !important; }
+    body.tf-color-game .tf-account-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    body.tf-color-game .tf-account-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 13px; }
+    body.tf-color-game .tf-account-profile-card { grid-column: 1 / -1; min-height: 170px; grid-template-columns: 125px minmax(0, 1fr); }
+    body.tf-color-game .tf-account-avatar { width: 116px; }
+    body.tf-color-game .tf-account-overview { padding: 16px; }
+    body.tf-color-game .tf-account-local-note { min-height: 100%; }
+    body.tf-color-game .tf-account-logout { grid-column: 1 / -1; }
+    body.tf-color-game .tf-account-editor { gap: 12px; }
+  }
+  @media (max-width: 680px) {
+    body.tf-color-game .tf-account-overlay { align-items: flex-start !important; padding: 7px !important; }
+    body.tf-color-game .tf-account-shell { width: calc(100vw - 14px) !important; max-height: calc(100dvh - 14px) !important; padding: 22px 14px 18px !important; }
+    body.tf-color-game .tf-account-header { min-height: 56px; padding: 0 6px 8px; }
+    body.tf-color-game .tf-account-brand { gap: 9px; font-size: 18px; }
+    body.tf-color-game .tf-account-brand-mark { width: 34px; height: 34px; }
+    body.tf-color-game .tf-account-close { top: 2% !important; right: 2% !important; width: 42px !important; height: 42px !important; }
+    body.tf-color-game .tf-account-layout { padding-top: 6px; }
+    body.tf-color-game .tf-account-summary { grid-template-columns: 1fr; }
+    body.tf-color-game .tf-account-profile-card { grid-column: auto; grid-template-columns: 92px minmax(0, 1fr); min-height: 132px; gap: 14px; padding: 15px; }
+    body.tf-color-game .tf-account-avatar { width: 88px; border-width: 3px; font-size: 38px; }
+    body.tf-color-game .tf-account-name { font-size: 22px !important; }
+    body.tf-color-game .tf-account-email { font-size: 11px !important; }
+    body.tf-color-game .tf-account-status { padding: 6px 10px; font-size: 10px; }
+    body.tf-color-game .tf-account-overview { padding: 14px 12px; }
+    body.tf-color-game .tf-account-section-title { margin-bottom: 13px; font-size: 15px; }
+    body.tf-color-game .tf-account-stat { padding-inline: 4px; }
+    body.tf-color-game .tf-account-stat-icon { font-size: 23px; }
+    body.tf-color-game .tf-account-stat-label { font-size: 9px; }
+    body.tf-color-game .tf-account-stat strong { font-size: 11px; }
+    body.tf-color-game .tf-account-local-note { min-height: 74px; padding: 13px; }
+    body.tf-color-game .tf-account-editor-heading { gap: 12px; }
+    body.tf-color-game .tf-account-heading-rule { height: 56px; }
+    body.tf-color-game .tf-account-editor-heading h1 { font-size: 26px !important; }
+    body.tf-color-game .tf-account-form-main { grid-template-columns: 1fr; }
+    body.tf-color-game .tf-account-photo-panel { display: grid; grid-template-columns: 82px minmax(0, 1fr); justify-items: start; justify-content: start; text-align: left; gap: 3px 13px; padding: 13px; }
+    body.tf-color-game .tf-account-avatar-preview { grid-row: 1 / span 4; width: 76px; margin: 0; font-size: 32px; }
+    body.tf-color-game .tf-account-photo-title { align-self: end; }
+    body.tf-color-game .tf-account-photo-hint { margin-bottom: 3px !important; }
+    body.tf-color-game .tf-account-file-button { min-height: 36px; padding-inline: 12px; }
+    body.tf-color-game .tf-account-file-name { margin-top: 1px; }
+    body.tf-color-game .tf-account-fields { padding: 13px; gap: 10px; }
+    body.tf-color-game .tf-account-preferences { padding: 13px; }
+    body.tf-color-game .tf-account-preference-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    body.tf-color-game .tf-account-privacy-row { grid-template-columns: minmax(0, 1fr) auto; }
+    body.tf-color-game .tf-account-privacy-row small { grid-column: 1 / -1; }
+    body.tf-color-game .tf-account-form-actions { grid-template-columns: 1fr 1fr; gap: 8px; }
+    body.tf-color-game .tf-account-primary, body.tf-color-game .tf-account-secondary { min-height: 44px; padding-inline: 10px; font-size: 11px; }
+  }
+  @media (max-width: 380px) {
+    body.tf-color-game .tf-account-form-actions { grid-template-columns: 1fr; }
+    body.tf-color-game .tf-account-photo-panel { grid-template-columns: 68px minmax(0, 1fr); }
+    body.tf-color-game .tf-account-avatar-preview { width: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.tf-color-game .tf-account-primary,
+    body.tf-color-game .tf-account-secondary,
+    body.tf-color-game .tf-account-file-button { transition: none !important; }
+  }
+
+  body.tf-color-game .tf-account-overlay.is-open { animation: tfAccountBackdropIn .22s ease-out both; }
+  body.tf-color-game .tf-account-overlay.is-open .tf-account-shell { animation: tfAccountPanelIn .32s cubic-bezier(.2,.75,.25,1) both; }
+  @keyframes tfAccountBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes tfAccountPanelIn { from { opacity: 0; transform: translateY(12px) scale(.992); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  body.tf-color-game .tf-account-input-wrap .tf-password-toggle {
+    flex: 0 0 auto;
+    min-width: 42px;
+    padding: 6px 7px;
+    border: 1px solid rgba(0, 205, 245, .24);
+    border-radius: 7px;
+    color: #8FDFF0;
+    background: rgba(0, 150, 190, .08);
+    font: 700 10px "Outfit", "Segoe UI", Arial, sans-serif;
+    letter-spacing: .35px;
+    cursor: pointer;
+    transition: color .18s ease, border-color .18s ease, background .18s ease;
+  }
+  body.tf-color-game .tf-account-input-wrap .tf-password-toggle:hover,
+  body.tf-color-game .tf-account-input-wrap .tf-password-toggle:focus-visible {
+    color: #FFFFFF;
+    border-color: #00DDF7;
+    background: rgba(0, 190, 225, .16);
+    outline: none;
+  }
+  body.tf-color-game .tf-account-local-note { align-items: flex-start; }
+  body.tf-color-game .tf-account-local-note div { min-width: 0; }
+  body.tf-color-game .tf-account-local-note strong { letter-spacing: .1px; }
+  @media (prefers-reduced-motion: reduce) {
+    body.tf-color-game .tf-account-shell *,
+    body.tf-color-game .tf-account-overlay * { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+
+<style id="techforge-account-email-confirmation-fix">
+body.tf-color-game .tf-account-email-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; min-width: 0; }
+  body.tf-color-game .tf-account-email-action { min-height: 39px; padding: 0 12px; border: 1px solid rgba(0,207,243,.42); border-radius: 9px; color: #9FEFFF; background: rgba(0,171,220,.075); font: 700 10px "Outfit", "Segoe UI", Arial, sans-serif; white-space: nowrap; cursor: pointer; transition: background .18s ease,border-color .18s ease,color .18s ease; }
+  body.tf-color-game .tf-account-email-action:hover, body.tf-color-game .tf-account-email-action:focus-visible { border-color: #52F4FF; color: #FFFFFF; background: rgba(0,207,243,.15); }
+  body.tf-color-game .tf-account-email-help, body.tf-color-game .tf-account-email-verification > small { display: block; margin-top: 6px; color: #8FA9C4; font-size: 9px; line-height: 1.45; }
+  body.tf-color-game .tf-account-email-verification { display: grid; gap: 6px; margin-top: 10px; padding: 10px; border: 1px solid rgba(0,207,243,.20); border-radius: 9px; background: rgba(0,123,170,.055); }
+  body.tf-color-game .tf-account-email-verification[hidden] { display: none !important; }
+  body.tf-color-game .tf-account-email-verification > label { margin: 0; color: #DCEBFA; font-size: 10px; font-weight: 700; }
+  body.tf-color-game .tf-account-email-field .tf-account-input-wrap input[readonly] { color: #AFC4DF !important; cursor: default; }
+  @media (max-width: 520px) {
+    body.tf-color-game .tf-account-email-row { grid-template-columns: minmax(0,1fr); }
+    body.tf-color-game .tf-account-email-action { justify-self: start; min-height: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) { body.tf-color-game .tf-account-email-action { transition: none !important; } }
+</style>
+<style id="tf-account-security-notice-style">
+.tf-account-security-notice { margin: 12px 0; }
+</style>
+</head>
+
+<body class="tf-color-game">
+    <!-- =====================================================
+         SHARED TECHFORGE NAVIGATION — MATCHES HOME AND ABOUT
+    ====================================================== -->
+    <header class="tf-header" id="pageTop" role="banner">
+        <div class="tf-header-inner">
+            <a class="tf-logo" href="../index.html" aria-label="TECHFORGE home">
+                TECH<span>FORGE</span>
+            </a>
+
+            <button
+                class="tf-mobile-nav-toggle"
+                id="mobileNavToggle"
+                type="button"
+                aria-controls="mainNav"
+                aria-expanded="false"
+                aria-label="Open navigation"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="tf-header-right">
+                <nav id="mainNav" class="tf-nav" aria-label="Main navigation">
+                    <a href="../index.html">HOME</a>
+                    <a href="../about.html#about">ABOUT</a>
+                    <a href="../about.html#education">EDUCATION</a>
+                    <a href="../about.html#projects">PROJECTS</a>
+                    <a href="../about.html#skills">SKILLS</a>
+                    <a href="../about.html#contact">CONTACT</a>
+                    <a href="../games.html" class="active" aria-current="page">GAMES</a>
+                </nav>
+
+                <a
+                    href="#accountModal"
+                    class="tf-account-link"
+                    aria-label="Open TECHFORGE account"
+                    onclick="openAccount(); return false;"
+                >
+                    <span class="tf-nav-avatar" id="navAvatar" aria-hidden="true">TF</span>
+                    <span id="navAccountText">ACCOUNT</span>
+                </a>
+            </div>
+
+            <button
+                class="tf-theme-toggle"
+                id="themeToggle"
+                type="button"
+                aria-label="Switch to light mode"
+                aria-pressed="false"
+                title="Switch to light mode"
+            >
+                <span class="tf-theme-icon" id="themeIcon" aria-hidden="true">☼</span>
+                <span class="tf-theme-label" id="themeLabel">Light mode</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="cg-main">
+        <div class="cg-page-shell">
+            <!-- =================================================
+                 GAME TITLE
+            ================================================== -->
+            <section class="cg-game-intro" aria-labelledby="gameTitle">
+                <p class="cg-eyebrow">TECHFORGE / GAME 001</p>
+                <h1 id="gameTitle">SCATTER <span>NG PILIPINO</span></h1>
+                <p class="cg-game-subtitle">Find the one tile with a different shade.</p>
+            </section>
+
+            <!-- =================================================
+                 GAME BOARD AND SIDE PANELS
+            ================================================== -->
+            <section class="cg-game-stage" aria-label="Color difference game">
+                <aside class="cg-side-panel cg-thinking-panel" aria-label="Game tip">
+                    <p class="cg-side-kicker">THE CHALLENGE</p>
+                    <div class="cg-thinking-words" aria-hidden="true">
+                        <span>THINK</span>
+                        <span>ANALYZE</span>
+                        <span>CHOOSE</span>
+                    </div>
+                    <div class="cg-short-rule" aria-hidden="true"></div>
+                    <p>Small details make a big difference. Look carefully, then choose the shade that stands apart.</p>
+
+                    <div class="cg-orbit-visual" aria-hidden="true">
+                        <span class="cg-orbit-ring"></span>
+                        <span class="cg-orbit-ring"></span>
+                        <span class="cg-orbit-core">✦</span>
+                    </div>
+                </aside>
+
+                <section class="cg-game-console" aria-label="Game controls and board">
+                    <section class="cg-difficulty-picker" aria-labelledby="difficultyTitle">
+                        <div class="cg-difficulty-heading">
+                            <span class="cg-difficulty-title" id="difficultyTitle">SELECT DIFFICULTY</span>
+                            <span class="cg-difficulty-description" id="difficultyDescription" aria-live="polite">
+                                4 × 4 start · Balanced shade difference
+                            </span>
+                        </div>
+
+                        <div class="cg-difficulty-options" role="group" aria-label="Game difficulty">
+                            <button class="cg-difficulty-button" type="button" data-difficulty="easy" aria-pressed="false">
+                                <strong>EASY</strong>
+                                <small>3 × 3 · Clearer</small>
+                            </button>
+                            <button class="cg-difficulty-button is-active" type="button" data-difficulty="medium" aria-pressed="true">
+                                <strong>MEDIUM</strong>
+                                <small>4 × 4 · Balanced</small>
+                            </button>
+                            <button class="cg-difficulty-button" type="button" data-difficulty="hard" aria-pressed="false">
+                                <strong>HARD</strong>
+                                <small>5 × 5 · Subtle</small>
+                            </button>
+                        </div>
+                    </section>
+
+                    <div class="cg-scoreboard" aria-label="Game statistics">
+                        <div class="cg-stat-card">
+                            <span class="cg-stat-icon" aria-hidden="true">♜</span>
+                            <div class="cg-stat-copy">
+                                <span class="cg-stat-label">SCORE</span>
+                                <strong class="cg-stat-value" id="score">0</strong>
+                            </div>
+                        </div>
+
+                        <div class="cg-stat-card">
+                            <span class="cg-stat-icon" aria-hidden="true">▦</span>
+                            <div class="cg-stat-copy">
+                                <span class="cg-stat-label">LEVEL</span>
+                                <strong class="cg-stat-value" id="level">4 × 4</strong>
+                            </div>
+                        </div>
+
+                        <div class="cg-stat-card">
+                            <span class="cg-stat-icon" aria-hidden="true">★</span>
+                            <div class="cg-stat-copy">
+                                <span class="cg-stat-label">BEST</span>
+                                <strong class="cg-stat-value" id="bestScore">0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cg-board-frame">
+                        <div
+                            class="cg-board is-preview"
+                            id="gameBoard"
+                            role="group"
+                            aria-label="Color tile grid"
+                        ></div>
+                    </div>
+
+                    <p class="cg-game-message" id="message" role="status" aria-live="polite">
+                        Ready to play? Select START LARO to begin.
+                    </p>
+
+                    <div class="cg-game-controls">
+                        <button class="cg-start-button" id="startButton" type="button">
+                            <span class="cg-button-icon" aria-hidden="true">↻</span>
+                            <span id="startButtonText">START LARO</span>
+                        </button>
+                    </div>
+
+                    <div class="cg-progress-row" aria-label="Progress to the next challenge">
+                        <span class="cg-progress-label" id="progressLabel">5 correct picks to next challenge</span>
+                        <div class="cg-progress-track" id="progressTrack" role="progressbar" aria-label="Progress to next challenge" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+                            <div class="cg-progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="cg-side-panel cg-verse-panel" aria-labelledby="verseReference">
+                    <div class="cg-verse-icon" aria-hidden="true">“</div>
+                    <p class="cg-verse-label">A VERSE TO KEEP IN MIND</p>
+                    <blockquote>
+                        “Do you not know that in a race all the runners run, but only one receives the prize? So run that you may obtain it.”
+                    </blockquote>
+                    <div class="cg-verse-divider" aria-hidden="true"></div>
+                    <cite id="verseReference">1 CORINTHIANS 9:24</cite>
+                </aside>
+            </section>
+        </div>
+    </main>
+
+    <footer class="cg-footer">
+        <p>PLAY <b>/</b> THINK <b>/</b> IMPROVE</p>
+        <p>TECHFORGE <b>/</b> INTERACTIVE LAB</p>
+        <a class="cg-back-top" href="#pageTop">
+            <span aria-hidden="true">↑</span>
+            BACK TO TOP
+        </a>
+    </footer>
+
+    <!-- =========================================================
+         SHARED TECHFORGE ACCOUNT MODALS — SAME STORAGE AS HOME/ABOUT
+    ========================================================== -->
+    <!-- Unified TECHFORGE account dialogs — shared with Home, About, Games, and Floppy -->
+<div aria-hidden="true" class="modal-overlay tf-account-overlay" id="accountModal">
+<section aria-describedby="accountModalDescription" aria-labelledby="accountModalTitle" aria-modal="true" class="account-modal tf-account-shell" role="dialog" tabindex="-1">
+<div aria-hidden="true" class="tf-account-frame"></div>
+<header class="tf-account-header">
+<div aria-label="TECHFORGE" class="tf-account-brand">
+<span aria-hidden="true" class="tf-account-brand-mark">F</span>
+<span>TECH<span>FORGE</span></span>
+</div>
+<button aria-label="Close account dialog" class="modal-close tf-account-close" onclick="closeAccount()" title="Close account" type="button">×</button>
+</header>
+<div class="tf-account-layout">
+<section aria-label="Account overview" class="tf-account-summary">
+<div class="tf-account-profile-card">
+<div aria-label="Account profile picture" class="tf-account-avatar" id="accountAvatar">TF</div>
+<div class="tf-account-identity">
+<h2 class="tf-account-name" id="accountName">ACCOUNT</h2>
+<p class="tf-account-email"><span aria-hidden="true" class="tf-account-mail-icon">✉</span><span id="accountEmail">Not logged in</span></p>
+<span class="tf-account-status" id="accountStatus"><span aria-hidden="true"></span> Guest</span>
+</div>
+</div>
+<div class="tf-account-overview" id="accountOverview">
+<div class="tf-account-section-title"><span aria-hidden="true" class="tf-account-title-icon">▥</span>Account Overview</div>
+<div class="tf-account-stats">
+<div class="tf-account-stat">
+<span aria-hidden="true" class="tf-account-stat-icon">▦</span>
+<span class="tf-account-stat-label">Member Since</span>
+<strong id="accountMemberSince">—</strong>
+</div>
+<div class="tf-account-stat">
+<span aria-hidden="true" class="tf-account-stat-icon">▱</span>
+<span class="tf-account-stat-label">Projects</span>
+<strong id="accountProjectCount">—</strong>
+</div>
+<div class="tf-account-stat">
+<span aria-hidden="true" class="tf-account-stat-icon">◷</span>
+<span class="tf-account-stat-label">Last Login</span>
+<strong id="accountLastLogin">—</strong>
+</div>
+</div>
+</div>
+<div class="tf-account-local-note" id="accountLocalNote">
+<span aria-hidden="true" class="tf-account-local-icon">✓</span>
+<div><strong>Local account storage</strong><span>This is a local demonstration account. Passwords are stored as readable text in this browser, not protected by server-side authentication. Do not reuse a real password or enter sensitive personal information.</span></div>
+</div>
+<button class="tf-account-logout" id="accountLogoutButton" onclick="logout()" type="button">
+<span aria-hidden="true">↪</span> Log Out
+        </button>
+<div class="tf-account-guest" hidden="" id="accountGuestPanel">
+<p class="tf-account-guest-title">Welcome to TECHFORGE</p>
+<p>Sign in to manage your profile, or create an account to get started.</p>
+<div class="tf-account-guest-actions">
+<button class="tf-account-primary" onclick="openLogin()" type="button">Sign In</button>
+<button class="tf-account-secondary" onclick="openRegister()" type="button">Create Account</button>
+</div>
+</div>
+</section>
+<section aria-labelledby="accountModalTitle" class="tf-account-editor">
+<div class="tf-account-editor-heading">
+<span aria-hidden="true" class="tf-account-heading-rule"></span>
+<div>
+<p class="tf-account-kicker">YOUR PERSONAL SPACE</p>
+<h1 id="accountModalTitle">Edit Profile</h1>
+<p id="accountModalDescription">Update your personal information and profile.</p>
+</div>
+</div>
+<form class="tf-account-form" id="accountProfileForm" onsubmit="saveProfile(event)">
+<div class="tf-account-form-main">
+<div class="tf-account-photo-panel">
+<div aria-label="Profile picture preview" class="tf-account-avatar tf-account-avatar-preview" id="profilePreviewAvatar">TF</div>
+<p class="tf-account-photo-title">Change Photo</p>
+<p class="tf-account-photo-hint">JPG, PNG or WebP · Max 1 MB</p>
+<input accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="profilePictureHelp" class="tf-account-file-input" id="profilePicture" type="file"/>
+<label class="tf-account-file-button" for="profilePicture">
+<span aria-hidden="true">▣</span> Choose File
+              </label>
+<span class="tf-account-file-name" id="profilePictureHelp">No file selected</span>
+</div>
+<div class="tf-account-fields">
+<div class="tf-account-field">
+<label for="profileName">Display Name</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">♙</span><input autocomplete="name" id="profileName" maxlength="30" required="" type="text"/></div>
+</div>
+<div class="tf-account-field tf-account-email-field">
+<label for="profileEmail">Email Address</label>
+<div class="tf-account-email-row">
+<div class="tf-account-input-wrap"><span aria-hidden="true">✉</span><input aria-describedby="profileEmailHelp" autocomplete="email" id="profileEmail" maxlength="254" readonly="" required="" type="email"/></div>
+<button aria-controls="emailChangeVerification" aria-expanded="false" class="tf-account-email-action" id="changeEmailButton" onclick="toggleEmailChange()" type="button">Change email</button>
+</div>
+<small class="tf-account-email-help" id="profileEmailHelp">Your email is locked until you choose to change it.</small>
+<div class="tf-account-email-verification" hidden="" id="emailChangeVerification">
+<label for="emailChangePassword">Confirm it's you</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">▣</span><input autocomplete="current-password" id="emailChangePassword" placeholder="Enter your current password" type="password"/><button aria-label="Show current password" aria-pressed="false" class="tf-password-toggle" data-password-target="emailChangePassword" type="button">Show</button></div>
+<small>Enter your current password to authorize this email change.</small>
+</div>
+</div>
+<div class="tf-account-field">
+<label for="profilePassword">New Password</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">▣</span><input autocomplete="new-password" id="profilePassword" minlength="6" placeholder="Leave blank to keep current" type="password"/><button aria-label="Show new password" aria-pressed="false" class="tf-password-toggle" data-password-target="profilePassword" type="button">Show</button></div>
+</div>
+<div class="tf-account-field">
+<label for="profileConfirmPassword">Confirm New Password</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">▣</span><input autocomplete="new-password" id="profileConfirmPassword" minlength="6" placeholder="Confirm new password" type="password"/><button aria-label="Show confirmed password" aria-pressed="false" class="tf-password-toggle" data-password-target="profileConfirmPassword" type="button">Show</button></div>
+</div>
+</div>
+</div>
+<div class="tf-account-preferences">
+<div class="tf-account-preferences-title"><span aria-hidden="true">⚙</span> Profile Settings</div>
+<div class="tf-account-preference-row">
+<label for="accountThemePreference"><span aria-hidden="true">◐</span> Theme Preference</label>
+<select id="accountThemePreference" name="accountThemePreference">
+<option value="dark">Dark Mode</option>
+<option value="light">Light Mode</option>
+</select>
+</div>
+<div class="tf-account-preference-row tf-account-privacy-row">
+<span class="tf-account-preference-label"><span aria-hidden="true">♧</span> Account Storage</span>
+<span class="tf-account-local-tag">LOCAL BROWSER</span>
+<small>Local demo only. Passwords are stored as readable text in this browser; do not reuse a real password or enter sensitive information.</small>
+</div>
+</div>
+<p aria-live="polite" class="tf-account-message" id="profileMessage" role="status"></p>
+<div class="tf-account-form-actions">
+<button class="tf-account-primary tf-account-save" type="submit"><span aria-hidden="true">▣</span> Save Changes</button>
+<button class="tf-account-secondary tf-account-cancel" onclick="closeAccount()" type="button"><span aria-hidden="true">×</span> Cancel</button>
+</div>
+</form>
+<div class="tf-account-guest-editor" hidden="" id="accountGuestEditor">
+<div aria-hidden="true" class="tf-account-guest-editor-mark">F</div>
+<h2>Sign in to edit your profile</h2>
+<p>Your profile details and account settings will appear here after you sign in.</p>
+<button class="tf-account-primary" onclick="openLogin()" type="button">Continue to Login</button>
+</div>
+</section>
+</div>
+</section>
+</div>
+
+<div aria-hidden="true" class="modal-overlay" id="loginModal">
+<div aria-labelledby="loginModalTitle" aria-modal="true" class="account-modal" role="dialog" tabindex="-1">
+<button aria-label="Close login dialog" class="modal-close" onclick="closeLogin()" type="button">×</button>
+<p class="small-title">ACCOUNT LOGIN</p>
+<h2 id="loginModalTitle">WELCOME <span>BACK</span></h2>
+<form class="auth-form" onsubmit="login(event)">
+<div class="form-group">
+<label for="loginEmail">EMAIL</label>
+<input autocomplete="email" id="loginEmail" placeholder="Enter your email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="loginPassword">PASSWORD</label>
+<input autocomplete="current-password" id="loginPassword" placeholder="Enter your password" required="" type="password"/>
+</div>
+<div class="tf-account-local-note tf-account-security-notice" role="note" aria-label="Demo account security notice">
+    <span class="tf-account-local-icon" aria-hidden="true">!</span>
+    <div><strong>DEMO ACCOUNT ONLY</strong><span>This prototype stores passwords as readable text in this browser's local storage. Do not use a real or reused password, and do not enter sensitive personal information. This is not server-side authentication.</span></div>
+</div>
+<p aria-live="polite" class="form-error" id="loginMessage" role="status"></p>
+<button class="button" type="submit">LOGIN</button>
+</form>
+<p class="auth-switch">
+
+            Don't have an account?
+
+            <button onclick="switchToRegister()" type="button">REGISTER</button>
+</p>
+</div>
+</div>
+
+<div aria-hidden="true" class="modal-overlay" id="registerModal">
+<div aria-labelledby="registerModalTitle" aria-modal="true" class="account-modal" role="dialog" tabindex="-1">
+<button aria-label="Close registration dialog" class="modal-close" onclick="closeRegister()" type="button">×</button>
+<p class="small-title">CREATE ACCOUNT</p>
+<h2 id="registerModalTitle">JOIN <span>TECHFORGE</span></h2>
+<form class="auth-form" onsubmit="register(event)">
+<div class="form-group">
+<label for="registerName">DISPLAY NAME</label>
+<input autocomplete="name" id="registerName" maxlength="30" placeholder="Enter your name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="registerEmail">EMAIL</label>
+<input autocomplete="email" id="registerEmail" placeholder="Enter your email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="registerPassword">PASSWORD</label>
+<input autocomplete="new-password" id="registerPassword" minlength="6" placeholder="Create a password" required="" type="password"/>
+</div>
+<div class="form-group">
+<label for="registerConfirm">CONFIRM PASSWORD</label>
+<input autocomplete="new-password" id="registerConfirm" minlength="6" placeholder="Confirm your password" required="" type="password"/>
+</div>
+<div class="tf-account-local-note tf-account-security-notice" role="note" aria-label="Demo account security notice">
+    <span class="tf-account-local-icon" aria-hidden="true">!</span>
+    <div><strong>DEMO ACCOUNT ONLY</strong><span>This prototype stores passwords as readable text in this browser's local storage. Do not use a real or reused password, and do not enter sensitive personal information. This is not server-side authentication.</span></div>
+</div>
+<p aria-live="polite" class="form-error" id="registerMessage" role="status"></p>
+<button class="button" type="submit">CREATE ACCOUNT</button>
+</form>
+<p class="auth-switch">
+
+            Already have an account?
+
+            <button onclick="switchToLogin()" type="button">LOGIN</button>
+</p>
+</div>
+</div>
+<script id="techforge-color-account-controller">
+"use strict";
+
+/* --------------------------------------------------------------------------
+   TECHFORGE account data
+   Uses the existing storage keys and user object format for compatibility.
+   -------------------------------------------------------------------------- */
+
+const USERS_STORAGE_KEY = "techforgeUsers";
+const CURRENT_USER_STORAGE_KEY = "techforgeCurrentUser";
+const MAX_PROFILE_IMAGE_BYTES = 1024 * 1024;
+
+function normalizeEmail(value) {
+    return String(value || "").trim().toLowerCase();
+}
+
+function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function getUsers() {
+    let storedValue;
+
+    try {
+        storedValue = localStorage.getItem(USERS_STORAGE_KEY);
+    } catch (error) {
+        throw new Error("Browser storage is unavailable. Enable local storage and try again.");
+    }
+
+    if (!storedValue) {
+        return [];
+    }
+
+    let users;
+
+    try {
+        users = JSON.parse(storedValue);
+    } catch (error) {
+        throw new Error("Saved account data could not be read. Your existing data was left untouched.");
+    }
+
+    if (!Array.isArray(users)) {
+        throw new Error("Saved account data has an unexpected format. Your existing data was left untouched.");
+    }
+
+    const hasInvalidRecord = users.some(function (user) {
+        return !user || typeof user !== "object" || Array.isArray(user);
+    });
+
+    if (hasInvalidRecord) {
+        throw new Error("Saved account data contains an invalid record. Your existing data was left untouched.");
+    }
+
+    return users;
+}
+
+function saveUsers(users) {
+    try {
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+    } catch (error) {
+        throw new Error("Account data could not be saved. Check available browser storage space.");
+    }
+}
+
+function getCurrentUserEmail() {
+    try {
+        return normalizeEmail(localStorage.getItem(CURRENT_USER_STORAGE_KEY));
+    } catch (error) {
+        throw new Error("The current browser session could not be read.");
+    }
+}
+
+function setCurrentUserEmail(email) {
+    try {
+        localStorage.setItem(CURRENT_USER_STORAGE_KEY, normalizeEmail(email));
+    } catch (error) {
+        throw new Error("Your account was saved, but this browser could not start the session.");
+    }
+}
+
+function getCurrentUserData() {
+    const email = getCurrentUserEmail();
+
+    if (!email) {
+        return null;
+    }
+
+    return getUsers().find(function (user) {
+        return normalizeEmail(user.email) === email;
+    }) || null;
+}
+
+function getInitials(name) {
+    const words = String(name || "").trim().split(/\s+/).filter(Boolean);
+    const initials = words.map(function (word) {
+        return Array.from(word)[0] || "";
+    }).join("");
+
+    return initials.slice(0, 2).toUpperCase() || "TF";
+}
+
+function setAvatar(element, user) {
+    if (!element) {
+        return;
+    }
+
+    element.replaceChildren();
+
+    if (user && typeof user.profilePicture === "string" && user.profilePicture.startsWith("data:image/")) {
+        const image = document.createElement("img");
+        image.src = user.profilePicture;
+        image.alt = "Profile picture";
+        image.addEventListener("error", function () {
+            element.textContent = getInitials(user.name);
+        }, { once: true });
+        element.appendChild(image);
+        return;
+    }
+
+    element.textContent = user ? getInitials(user.name) : "TF";
+}
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = value;
+    }
+}
+
+function formatAccountDate(value) {
+    if (!value) return "—";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "—";
+    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }).format(date);
+}
+
+function formatLastLogin(value) {
+    if (!value) return "Current session";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "Current session";
+    const age = Date.now() - date.getTime();
+    if (age >= 0 && age < 5 * 60 * 1000) return "Just now";
+    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(date);
+}
+
+function showLoggedOutAccountState() {
+    setText("welcomeMessage", "");
+    setText("accountName", "TECHFORGE VISITOR");
+    setText("accountEmail", "Sign in to view your account");
+    setText("accountEmailDetail", "-");
+    setText("accountMemberSince", "—");
+    setText("accountProjectCount", "—");
+    setText("accountLastLogin", "—");
+    setText("navAccountText", "ACCOUNT");
+    setText("accountStatus", "Guest");
+    setAvatar(document.getElementById("accountAvatar"), null);
+    setAvatar(document.getElementById("profilePreviewAvatar"), null);
+    setAvatar(document.getElementById("navAvatar"), null);
+
+    const summary = document.querySelector(".tf-account-summary");
+    const editor = document.querySelector(".tf-account-editor");
+    const guestPanel = document.getElementById("accountGuestPanel");
+    const guestEditor = document.getElementById("accountGuestEditor");
+    const logoutButton = document.getElementById("accountLogoutButton");
+    if (summary) summary.classList.add("is-guest");
+    if (summary) summary.classList.remove("is-authenticated");
+    if (editor) editor.classList.add("is-guest");
+    if (guestPanel) guestPanel.hidden = false;
+    if (guestEditor) guestEditor.hidden = false;
+    if (logoutButton) logoutButton.hidden = true;
+}
+
+function updateAccountUI() {
+    let user = null;
+
+    try {
+        user = getCurrentUserData();
+    } catch (error) {
+        console.error("TECHFORGE account state could not be refreshed:", error);
+    }
+
+    if (!user) {
+        showLoggedOutAccountState();
+        return;
+    }
+
+    setText("welcomeMessage", "WELCOME BACK, " + String(user.name || "USER").toUpperCase());
+    setText("accountName", user.name || "ACCOUNT");
+    setText("accountEmail", user.email || "");
+    setText("accountEmailDetail", user.email || "-");
+    setText("accountMemberSince", formatAccountDate(user.createdAt));
+    setText("accountProjectCount", Number.isFinite(Number(user.projectCount)) ? String(Number(user.projectCount)) : "—");
+    setText("accountLastLogin", formatLastLogin(user.lastLoginAt));
+    setText("navAccountText", user.name || "ACCOUNT");
+    const status = document.getElementById("accountStatus");
+    if (status) {
+        status.replaceChildren();
+        const dot = document.createElement("span");
+        dot.setAttribute("aria-hidden", "true");
+        status.append(dot, document.createTextNode("Active Member"));
+    }
+    setAvatar(document.getElementById("accountAvatar"), user);
+    setAvatar(document.getElementById("profilePreviewAvatar"), user);
+    setAvatar(document.getElementById("navAvatar"), user);
+
+    const summary = document.querySelector(".tf-account-summary");
+    const editor = document.querySelector(".tf-account-editor");
+    const guestPanel = document.getElementById("accountGuestPanel");
+    const guestEditor = document.getElementById("accountGuestEditor");
+    const logoutButton = document.getElementById("accountLogoutButton");
+    if (summary) summary.classList.add("is-authenticated");
+    if (summary) summary.classList.remove("is-guest");
+    if (editor) editor.classList.remove("is-guest");
+    if (guestPanel) guestPanel.hidden = true;
+    if (guestEditor) guestEditor.hidden = true;
+    if (logoutButton) logoutButton.hidden = false;
+}
+
+function showFormMessage(id, message) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = message;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Modal controller: consistent focus handling and keyboard support
+   -------------------------------------------------------------------------- */
+
+const modalIds = ["accountModal", "loginModal", "registerModal"];
+let activeModal = null;
+let modalReturnFocus = null;
+let modalScrollY = 0;
+
+function getModalElement(id) {
+    return document.getElementById(id);
+}
+
+function openModal(id, focusSelector) {
+    const nextModal = getModalElement(id);
+
+    if (!nextModal) {
+        return;
+    }
+
+    if (!activeModal) {
+        modalReturnFocus = document.activeElement;
+        modalScrollY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.classList.add("tf-modal-open");
+        document.body.style.position = "fixed";
+        document.body.style.top = "-" + modalScrollY + "px";
+        document.body.style.left = "0";
+        document.body.style.right = "0";
+        document.body.style.width = "100%";
+    }
+
+    if (activeModal && activeModal !== nextModal) {
+        activeModal.style.display = "none";
+        activeModal.setAttribute("aria-hidden", "true");
+    }
+
+    activeModal = nextModal;
+    document.body.classList.add("tf-modal-open");
+    activeModal.style.display = "flex";
+    activeModal.classList.remove("is-open");
+    void activeModal.offsetWidth;
+    activeModal.classList.add("is-open");
+    activeModal.setAttribute("aria-hidden", "false");
+
+    const dialog = activeModal.querySelector(".account-modal");
+    const focusTarget = (focusSelector && activeModal.querySelector(focusSelector)) ||
+        activeModal.querySelector(".modal-close") || dialog;
+
+    window.requestAnimationFrame(function focusOpenedModal() {
+        if (!activeModal || activeModal !== nextModal || !focusTarget) {
+            return;
+        }
+
+        try {
+            focusTarget.focus({ preventScroll: true });
+        } catch (error) {
+            focusTarget.focus();
+        }
+    });
+}
+
+function closeModal(id, restoreFocus) {
+    const modal = getModalElement(id);
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.remove("is-open");
+    modal.style.display = "none";
+    modal.setAttribute("aria-hidden", "true");
+
+    if (activeModal !== modal) {
+        return;
+    }
+
+    activeModal = null;
+    document.body.classList.remove("tf-modal-open");
+    document.documentElement.classList.remove("tf-modal-open");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    window.scrollTo(0, modalScrollY);
+
+    if (restoreFocus !== false && modalReturnFocus && modalReturnFocus.isConnected) {
+        try {
+            modalReturnFocus.focus({ preventScroll: true });
+        } catch (error) {
+            modalReturnFocus.focus();
+        }
+    }
+
+    modalReturnFocus = null;
+}
+
+function closeActiveModal() {
+    if (activeModal) {
+        closeModal(activeModal.id);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Registration, login, and logout
+   -------------------------------------------------------------------------- */
+
+function register(event) {
+    event.preventDefault();
+    showFormMessage("registerMessage", "");
+
+    const name = document.getElementById("registerName").value.trim();
+    const email = normalizeEmail(document.getElementById("registerEmail").value);
+    const password = document.getElementById("registerPassword").value;
+    const confirmPassword = document.getElementById("registerConfirm").value;
+    const messageId = "registerMessage";
+
+    if (name.length < 2) {
+        showFormMessage(messageId, "Display name must contain at least 2 characters.");
+        return;
+    }
+
+    if (!isValidEmail(email)) {
+        showFormMessage(messageId, "Enter a valid email address.");
+        return;
+    }
+
+    if (password.length < 6) {
+        showFormMessage(messageId, "Password must contain at least 6 characters.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showFormMessage(messageId, "Passwords do not match.");
+        return;
+    }
+
+    try {
+        const users = getUsers();
+        const accountExists = users.some(function (user) {
+            return normalizeEmail(user.email) === email;
+        });
+
+        if (accountExists) {
+            showFormMessage(messageId, "An account with this email already exists.");
+            return;
+        }
+
+        users.push({
+            id: Date.now(),
+            name: name,
+            email: email,
+            password: password,
+            profilePicture: "",
+            createdAt: new Date().toISOString(),
+            lastLoginAt: new Date().toISOString()
+        });
+
+        saveUsers(users);
+
+        try {
+            setCurrentUserEmail(email);
+        } catch (error) {
+            showFormMessage(messageId, error.message);
+            updateAccountUI();
+            return;
+        }
+
+        event.target.reset();
+        try { sessionStorage.removeItem("techforgeShowLoginAfterLogout"); } catch (storageError) {}
+        updateAccountUI();
+        closeAuthenticationDialogsAfterSuccess();
+    } catch (error) {
+        console.error("TECHFORGE registration error:", error);
+        showFormMessage(messageId, error.message || "Your account could not be created.");
+    }
+}
+
+function login(event) {
+    event.preventDefault();
+    showFormMessage("loginMessage", "");
+
+    const email = normalizeEmail(document.getElementById("loginEmail").value);
+    const password = document.getElementById("loginPassword").value;
+
+    if (!isValidEmail(email) || !password) {
+        showFormMessage("loginMessage", "Enter a valid email address and password.");
+        return;
+    }
+
+    try {
+        const users = getUsers();
+        const user = users.find(function (account) {
+            return normalizeEmail(account.email) === email && account.password === password;
+        });
+
+        if (!user) {
+            showFormMessage("loginMessage", "Incorrect email or password.");
+            return;
+        }
+
+        user.lastLoginAt = new Date().toISOString();
+        saveUsers(users);
+        setCurrentUserEmail(user.email);
+        event.target.reset();
+        try { sessionStorage.removeItem("techforgeShowLoginAfterLogout"); } catch (storageError) {}
+        updateAccountUI();
+        closeAuthenticationDialogsAfterSuccess();
+    } catch (error) {
+        console.error("TECHFORGE login error:", error);
+        showFormMessage("loginMessage", error.message || "Your account could not be accessed.");
+    }
+}
+
+function closeAuthenticationDialogsAfterSuccess() {
+    ["loginModal", "registerModal"].forEach(function (id) {
+        const modal = getModalElement(id);
+        if (!modal) return;
+        if (activeModal === modal) {
+            closeModal(id, false);
+        } else {
+            modal.classList.remove("is-open");
+            modal.style.display = "none";
+            modal.setAttribute("aria-hidden", "true");
+        }
+    });
+    try { sessionStorage.removeItem("techforgeShowLoginAfterLogout"); } catch (error) {}
+}
+
+function logout() {
+    try {
+        localStorage.removeItem(CURRENT_USER_STORAGE_KEY);
+        sessionStorage.setItem("techforgeShowLoginAfterLogout", "1");
+    } catch (error) {
+        console.error("TECHFORGE logout error:", error);
+    }
+
+    window.location.reload();
+}
+
+/* --------------------------------------------------------------------------
+   Public modal actions — kept global for the existing inline button hooks
+   -------------------------------------------------------------------------- */
+
+function resetEmailChangeUI(savedEmail) {
+    const emailField = document.getElementById("profileEmail");
+    const passwordField = document.getElementById("emailChangePassword");
+    const verification = document.getElementById("emailChangeVerification");
+    const button = document.getElementById("changeEmailButton");
+    const help = document.getElementById("profileEmailHelp");
+
+    if (emailField) {
+        if (typeof savedEmail === "string") emailField.value = savedEmail;
+        emailField.readOnly = true;
+        emailField.dataset.originalEmail = normalizeEmail(emailField.value);
+    }
+    if (passwordField) { passwordField.value = ""; passwordField.type = "password"; }
+    if (verification) verification.hidden = true;
+    if (button) { button.textContent = "Change email"; button.setAttribute("aria-expanded", "false"); }
+    if (help) help.textContent = "Your email is locked until you choose to change it.";
+    document.querySelectorAll('[data-password-target="emailChangePassword"]').forEach(function (toggle) {
+        toggle.textContent = "Show";
+        toggle.setAttribute("aria-pressed", "false");
+        toggle.setAttribute("aria-label", "Show current password");
+    });
+}
+
+function toggleEmailChange() {
+    const emailField = document.getElementById("profileEmail");
+    const passwordField = document.getElementById("emailChangePassword");
+    const verification = document.getElementById("emailChangeVerification");
+    const button = document.getElementById("changeEmailButton");
+    const help = document.getElementById("profileEmailHelp");
+    if (!emailField || !verification || !button) return;
+
+    const opening = emailField.readOnly;
+    if (opening) {
+        emailField.readOnly = false;
+        verification.hidden = false;
+        button.textContent = "Cancel change";
+        button.setAttribute("aria-expanded", "true");
+        if (help) help.textContent = "Enter the new email address, then confirm with your current password.";
+        emailField.focus();
+    } else {
+        emailField.value = emailField.dataset.originalEmail || emailField.value;
+        resetEmailChangeUI(emailField.value);
+        if (help) help.textContent = "Email change cancelled. Your saved address is unchanged.";
+    }
+}
+
+function populateAccountEditor() {
+    let user = null;
+    try { user = getCurrentUserData(); } catch (error) { console.error(error); }
+
+    if (!user) return;
+    const nameField = document.getElementById("profileName");
+    const emailField = document.getElementById("profileEmail");
+    const passwordField = document.getElementById("profilePassword");
+    const confirmField = document.getElementById("profileConfirmPassword");
+    const pictureField = document.getElementById("profilePicture");
+    const themeField = document.getElementById("accountThemePreference");
+    const fileName = document.getElementById("profilePictureHelp");
+
+    if (nameField) nameField.value = user.name || "";
+    if (emailField) emailField.value = user.email || "";
+    resetEmailChangeUI(user.email || "");
+    if (passwordField) passwordField.value = "";
+    if (confirmField) confirmField.value = "";
+    document.querySelectorAll(".tf-password-toggle").forEach(function (button) {
+        button.textContent = "Show";
+        button.setAttribute("aria-pressed", "false");
+    });
+    if (passwordField) passwordField.type = "password";
+    if (confirmField) confirmField.type = "password";
+    if (pictureField) pictureField.value = "";
+    if (fileName) fileName.textContent = "No file selected";
+    if (themeField) themeField.value = document.documentElement.classList.contains("tf-light-theme") ? "light" : "dark";
+    showFormMessage("profileMessage", "");
+    setAvatar(document.getElementById("profilePreviewAvatar"), user);
+}
+
+function openAccount() {
+    if (typeof game !== "undefined" && game.mode === "playing") {
+        pauseGame();
+    }
+    updateAccountUI();
+    populateAccountEditor();
+    openModal("accountModal");
+}
+
+function closeAccount() {
+    closeModal("accountModal");
+}
+
+function openLogin() {
+    openModal("loginModal", "#loginEmail");
+}
+
+function closeLogin() {
+    closeModal("loginModal");
+}
+
+function openRegister() {
+    openModal("registerModal", "#registerName");
+}
+
+function closeRegister() {
+    closeModal("registerModal");
+}
+
+function switchToRegister() {
+    openRegister();
+}
+
+function switchToLogin() {
+    openLogin();
+}
+
+function openProfileSettings() {
+    let user = null;
+    try { user = getCurrentUserData(); }
+    catch (error) { console.error("TECHFORGE profile access error:", error); }
+
+    if (!user) {
+        openLogin();
+        return;
+    }
+
+    if (!activeModal || activeModal.id !== "accountModal") {
+        openAccount();
+    } else {
+        populateAccountEditor();
+    }
+
+    const nameField = document.getElementById("profileName");
+    if (nameField) {
+        window.requestAnimationFrame(function () {
+            nameField.focus({ preventScroll: true });
+            nameField.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+    }
+}
+
+function closeProfileSettings() {
+    closeAccount();
+}
+
+/* --------------------------------------------------------------------------
+   Profile updates
+   -------------------------------------------------------------------------- */
+
+function finishProfileSave(messageElement) {
+    updateAccountUI();
+    messageElement.textContent = "Your profile changes have been saved.";
+
+    const password = document.getElementById("profilePassword");
+    const confirmPassword = document.getElementById("profileConfirmPassword");
+    const picture = document.getElementById("profilePicture");
+    const fileName = document.getElementById("profilePictureHelp");
+    if (password) password.value = "";
+    if (confirmPassword) confirmPassword.value = "";
+    if (picture) picture.value = "";
+    if (fileName) fileName.textContent = "No file selected";
+    const savedUser = getCurrentUserData();
+    resetEmailChangeUI(savedUser ? savedUser.email : "");
+}
+
+function saveProfile(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("profileMessage");
+    message.textContent = "";
+
+    const newName = document.getElementById("profileName").value.trim();
+    const newEmail = normalizeEmail(document.getElementById("profileEmail").value);
+    const newPassword = document.getElementById("profilePassword").value;
+    const confirmPassword = document.getElementById("profileConfirmPassword").value;
+    const imageFile = document.getElementById("profilePicture").files[0];
+
+    if (newName.length < 2) {
+        message.textContent = "Display name must contain at least 2 characters.";
+        return;
+    }
+
+    if (!isValidEmail(newEmail)) {
+        message.textContent = "Enter a valid email address.";
+        document.getElementById("profileEmail").focus();
+        return;
+    }
+
+    if (newPassword && newPassword.length < 6) {
+        message.textContent = "New password must contain at least 6 characters.";
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        message.textContent = "New passwords do not match.";
+        return;
+    }
+
+    if (imageFile && !imageFile.type.startsWith("image/")) {
+        message.textContent = "Choose a valid image file.";
+        return;
+    }
+
+    if (imageFile && imageFile.size > MAX_PROFILE_IMAGE_BYTES) {
+        message.textContent = "Choose an image smaller than 1 MB to protect browser storage space.";
+        return;
+    }
+
+    try {
+        const currentEmail = getCurrentUserEmail();
+        const users = getUsers();
+        const userIndex = users.findIndex(function (user) {
+            return normalizeEmail(user.email) === currentEmail;
+        });
+
+        if (userIndex < 0) {
+            message.textContent = "Your account could not be found. Please sign in again.";
+            return;
+        }
+
+        const user = users[userIndex];
+        const emailField = document.getElementById("profileEmail");
+        const emailChangeButton = document.getElementById("changeEmailButton");
+        const emailChangeActive = !!(emailChangeButton && emailChangeButton.getAttribute("aria-expanded") === "true");
+        const emailIsChanging = newEmail !== normalizeEmail(user.email);
+        const emailChangePassword = document.getElementById("emailChangePassword");
+
+        if (emailIsChanging && (!emailField || emailField.readOnly || !emailChangeActive)) {
+            message.textContent = "Choose Change email before editing your email address.";
+            return;
+        }
+
+        if (emailIsChanging && (!emailChangePassword || !emailChangePassword.value || emailChangePassword.value !== user.password)) {
+            message.textContent = "For your security, enter your current password to confirm this email change.";
+            if (emailChangePassword) emailChangePassword.focus();
+            return;
+        }
+
+        const emailAlreadyUsed = users.some(function (account, index) {
+            return index !== userIndex && normalizeEmail(account.email) === newEmail;
+        });
+
+        if (emailAlreadyUsed) {
+            message.textContent = "That email address is already connected to another TECHFORGE account.";
+            document.getElementById("profileEmail").focus();
+            return;
+        }
+
+        const previousEmail = normalizeEmail(user.email);
+        user.name = newName;
+        user.email = newEmail;
+
+        if (newPassword) {
+            user.password = newPassword;
+        }
+
+        if (!imageFile) {
+            saveUsers(users);
+            if (previousEmail !== newEmail) setCurrentUserEmail(newEmail);
+            finishProfileSave(message);
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function () {
+            try {
+                user.profilePicture = String(reader.result || "");
+                saveUsers(users);
+                if (previousEmail !== newEmail) setCurrentUserEmail(newEmail);
+                finishProfileSave(message);
+            } catch (error) {
+                console.error("TECHFORGE profile image save error:", error);
+                message.textContent = error.message || "Your profile could not be saved.";
+            }
+        };
+
+        reader.onerror = function () {
+            message.textContent = "The profile picture could not be loaded.";
+        };
+
+        reader.readAsDataURL(imageFile);
+    } catch (error) {
+        console.error("TECHFORGE profile save error:", error);
+        message.textContent = error.message || "Your profile could not be saved.";
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Page events and accessibility
+   -------------------------------------------------------------------------- */
+
+document.addEventListener("click", function handlePasswordVisibility(event) {
+    const toggle = event.target.closest("[data-password-target]");
+    if (!toggle) return;
+
+    const input = document.getElementById(toggle.dataset.passwordTarget);
+    if (!input) return;
+
+    const shouldShow = input.type === "password";
+    input.type = shouldShow ? "text" : "password";
+    toggle.textContent = shouldShow ? "Hide" : "Show";
+    toggle.setAttribute("aria-pressed", String(shouldShow));
+    const passwordDescriptions = {
+        emailChangePassword: "current password",
+        profilePassword: "new password",
+        profileConfirmPassword: "confirmed password"
+    };
+    toggle.setAttribute("aria-label", (shouldShow ? "Hide " : "Show ") +
+        (passwordDescriptions[input.id] || "password"));
+});
+
+window.addEventListener("storage", function handleAccountStorageChange(event) {
+    if (event.key === null || event.key === USERS_STORAGE_KEY || event.key === CURRENT_USER_STORAGE_KEY) {
+        updateAccountUI();
+    }
+});
+
+window.addEventListener("pageshow", updateAccountUI);
+
+document.addEventListener("keydown", function handleModalKeyboard(event) {
+    if (!activeModal) {
+        return;
+    }
+
+    if (event.key === "Escape") {
+        event.preventDefault();
+        closeActiveModal();
+        return;
+    }
+
+    if (event.key !== "Tab") {
+        return;
+    }
+
+    const focusable = Array.from(activeModal.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(function isVisible(element) {
+        return element.getClientRects().length > 0;
+    });
+
+    if (focusable.length === 0) {
+        event.preventDefault();
+        activeModal.querySelector(".account-modal")?.focus();
+        return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+    }
+});
+
+document.querySelectorAll(".modal-overlay").forEach(function bindModalBackdrop(modal) {
+    modal.addEventListener("click", function closeOnBackdrop(event) {
+        if (event.target === modal) {
+            closeModal(modal.id);
+        }
+    });
+});
+
+const profilePictureInput = document.getElementById("profilePicture");
+if (profilePictureInput) {
+    profilePictureInput.addEventListener("change", function previewSelectedProfilePicture() {
+        const file = profilePictureInput.files && profilePictureInput.files[0];
+        const fileName = document.getElementById("profilePictureHelp");
+        if (fileName) fileName.textContent = file ? file.name : "No file selected";
+        if (!file || !file.type.startsWith("image/") || file.size > MAX_PROFILE_IMAGE_BYTES) return;
+
+        const reader = new FileReader();
+        reader.onload = function () {
+            const preview = document.getElementById("profilePreviewAvatar");
+            if (!preview || typeof reader.result !== "string") return;
+            const image = document.createElement("img");
+            image.src = reader.result;
+            image.alt = "Selected profile picture preview";
+            preview.replaceChildren(image);
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+const accountThemePreference = document.getElementById("accountThemePreference");
+if (accountThemePreference) {
+    accountThemePreference.addEventListener("change", function applyAccountThemePreference() {
+        if (typeof window.TECHFORGE_SET_THEME === "function") {
+            window.TECHFORGE_SET_THEME(accountThemePreference.value);
+        }
+    });
+}
+
+const footerYear = document.getElementById("footerYear");
+if (footerYear) {
+    footerYear.textContent = String(new Date().getFullYear());
+}
+
+updateAccountUI();
+</script>
+
+<script id="techforge-color-account-logout-portal-restore">
+(function () {
+    "use strict";
+    function restoreAccountPortalAfterLogout() {
+        try {
+            if (sessionStorage.getItem("techforgeShowLoginAfterLogout") !== "1") return;
+            sessionStorage.removeItem("techforgeShowLoginAfterLogout");
+            if (getCurrentUserData()) return;
+            openLogin();
+        } catch (error) {
+            console.warn("TECHFORGE could not restore the account portal:", error);
+        }
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", restoreAccountPortalAfterLogout, { once: true });
+    } else {
+        restoreAccountPortalAfterLogout();
+    }
+})();
+</script>
+
+    <script>
+        /* =========================================================
+           1. THEME TOGGLE
+        ========================================================= */
+
+        (function () {
+            "use strict";
+
+            var root = document.documentElement;
+            var body = document.body;
+            var themeButton = document.getElementById("themeToggle");
+            var themeIcon = document.getElementById("themeIcon");
+            var themeLabel = document.getElementById("themeLabel");
+            var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+            function safeGetTheme() {
+                try {
+                    return localStorage.getItem("techforgeTheme") === "light" ? "light" : "dark";
+                } catch (error) {
+                    return "dark";
+                }
+            }
+
+            function safeSaveTheme(theme) {
+                try {
+                    localStorage.setItem("techforgeTheme", theme);
+                } catch (error) {
+                    // The page still works when browser storage is unavailable.
+                }
+            }
+
+            function applyTheme(theme, savePreference) {
+                var isLight = theme === "light";
+
+                root.classList.toggle("tf-light-theme", isLight);
+                root.setAttribute("data-tf-theme", isLight ? "light" : "dark");
+                body.classList.toggle("light-theme", isLight);
+
+                if (themeButton) {
+                    themeButton.setAttribute("aria-pressed", String(isLight));
+                    themeButton.setAttribute(
+                        "aria-label",
+                        isLight ? "Switch to dark theme" : "Switch to light theme"
+                    );
+                    themeButton.setAttribute(
+                        "title",
+                        isLight ? "Switch to dark theme" : "Switch to light theme"
+                    );
+                }
+
+                if (themeIcon) {
+                    themeIcon.textContent = isLight ? "☾" : "☼";
+                }
+
+                if (themeLabel) {
+                    themeLabel.textContent = isLight ? "Dark mode" : "Light mode";
+                }
+
+                if (themeMeta) {
+                    themeMeta.setAttribute("content", isLight ? "#eef4fb" : "#050b18");
+                }
+
+                if (savePreference) {
+                    safeSaveTheme(isLight ? "light" : "dark");
+                }
+            }
+
+            // Shared account settings call this hook to keep the page theme in sync.
+            window.TECHFORGE_SET_THEME = function (theme) {
+                applyTheme(theme, true);
+            };
+
+            applyTheme(safeGetTheme(), false);
+
+            if (themeButton) {
+                themeButton.addEventListener("click", function () {
+                    var nextTheme = root.classList.contains("tf-light-theme") ? "dark" : "light";
+                    applyTheme(nextTheme, true);
+                });
+            }
+
+            window.addEventListener("storage", function (event) {
+                if (event.key === "techforgeTheme") {
+                    applyTheme(event.newValue === "light" ? "light" : "dark", false);
+                }
+            });
+        })();
+
+        /* =========================================================
+           2. SHARED RESPONSIVE TECHFORGE NAVIGATION
+        ========================================================= */
+
+        (function () {
+            "use strict";
+
+            var header = document.querySelector(".tf-header");
+            var menuButton = document.getElementById("mobileNavToggle");
+            var navigation = document.getElementById("mainNav");
+            var mobileLayout = window.matchMedia("(max-width: 1024px)");
+
+            if (!header || !menuButton || !navigation) {
+                return;
+            }
+
+            function setMenuOpen(open) {
+                var shouldOpen = Boolean(open && mobileLayout.matches);
+
+                header.classList.toggle("is-mobile-nav-open", shouldOpen);
+                menuButton.setAttribute("aria-expanded", String(shouldOpen));
+                menuButton.setAttribute(
+                    "aria-label",
+                    shouldOpen ? "Close navigation" : "Open navigation"
+                );
+            }
+
+            menuButton.addEventListener("click", function () {
+                setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+            });
+
+            navigation.querySelectorAll("a").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    setMenuOpen(false);
+                });
+            });
+
+            var accountLink = header.querySelector(".tf-account-link");
+
+            if (accountLink) {
+                accountLink.addEventListener("click", function () {
+                    setMenuOpen(false);
+                });
+            }
+
+            document.addEventListener("click", function (event) {
+                if (
+                    mobileLayout.matches &&
+                    header.classList.contains("is-mobile-nav-open") &&
+                    !header.contains(event.target)
+                ) {
+                    setMenuOpen(false);
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    setMenuOpen(false);
+                }
+            });
+
+            function handleBreakpointChange(event) {
+                if (!event.matches) {
+                    setMenuOpen(false);
+                }
+            }
+
+            if (typeof mobileLayout.addEventListener === "function") {
+                mobileLayout.addEventListener("change", handleBreakpointChange);
+            } else if (typeof mobileLayout.addListener === "function") {
+                mobileLayout.addListener(handleBreakpointChange);
+            }
+
+            setMenuOpen(false);
+        })();
+
+        /* =========================================================
+           3. SCATTER NG PILIPINO GAME LOGIC
+
+           Core rules preserved:
+           - Easy starts at 3 × 3, Medium at 4 × 4, and Hard at 5 × 5.
+           - Exactly one tile has a different shade.
+           - Each correct pick adds one point.
+           - Every five correct picks advances the challenge; the grid stops at 8 × 8.
+           - A wrong pick gives feedback but does not end the round.
+        ========================================================= */
+
+        (function () {
+            "use strict";
+
+            var BEST_SCORE_KEY = "techforgeColorBestScore";
+            var DIFFICULTY_KEY = "techforgeColorDifficulty";
+            var MAX_GRID_SIZE = 8;
+            var SHADE_DIFFERENCE_FLOOR = {
+                easy: 6,
+                medium: 3.5,
+                hard: 2.5
+            };
+            var DIFFICULTIES = {
+                easy: {
+                    label: "Easy",
+                    startGridSize: 3,
+                    description: "3 × 3 start · More visible shade difference",
+                    shadeSteps: [32, 27, 22, 18, 15, 12, 10]
+                },
+                medium: {
+                    label: "Medium",
+                    startGridSize: 4,
+                    description: "4 × 4 start · Balanced shade difference",
+                    shadeSteps: [22, 18, 15, 12, 10, 8, 6]
+                },
+                hard: {
+                    label: "Hard",
+                    startGridSize: 5,
+                    description: "5 × 5 start · Subtle shade difference",
+                    shadeSteps: [12, 10, 8, 7, 6, 5, 4]
+                }
+            };
+
+            function safeReadDifficulty() {
+                try {
+                    var savedDifficulty = localStorage.getItem(DIFFICULTY_KEY);
+                    return Object.prototype.hasOwnProperty.call(DIFFICULTIES, savedDifficulty)
+                        ? savedDifficulty
+                        : "medium";
+                } catch (error) {
+                    return "medium";
+                }
+            }
+
+            function safeSaveDifficulty(difficulty) {
+                try {
+                    localStorage.setItem(DIFFICULTY_KEY, difficulty);
+                } catch (error) {
+                    // Difficulty can still be changed for this session.
+                }
+            }
+
+            var selectedDifficulty = safeReadDifficulty();
+            var score = 0;
+            var gridSize = DIFFICULTIES[selectedDifficulty].startGridSize;
+            var roundIsActive = false;
+            var answerIndex = -1;
+            var nextRoundTimer = null;
+
+            var gameBoard = document.getElementById("gameBoard");
+            var scoreElement = document.getElementById("score");
+            var levelElement = document.getElementById("level");
+            var bestScoreElement = document.getElementById("bestScore");
+            var messageElement = document.getElementById("message");
+            var startButton = document.getElementById("startButton");
+            var startButtonText = document.getElementById("startButtonText");
+            var progressLabel = document.getElementById("progressLabel");
+            var progressTrack = document.getElementById("progressTrack");
+            var progressFill = document.getElementById("progressFill");
+            var difficultyDescription = document.getElementById("difficultyDescription");
+            var difficultyButtons = Array.prototype.slice.call(
+                document.querySelectorAll("[data-difficulty]")
+            );
+
+            var baseColors = [
+                [255, 0, 0],
+                [0, 120, 255],
+                [0, 180, 80],
+                [150, 0, 200],
+                [255, 140, 0],
+                [255, 200, 0],
+                [0, 180, 180],
+                [255, 105, 180]
+            ];
+
+            function getBestScoreKey() {
+                /* Keep the previous key for Medium so existing saved scores remain visible. */
+                return selectedDifficulty === "medium"
+                    ? BEST_SCORE_KEY
+                    : BEST_SCORE_KEY + ":" + selectedDifficulty;
+            }
+
+            function safeReadBestScore() {
+                try {
+                    var storedValue = Number(localStorage.getItem(getBestScoreKey()));
+                    return Number.isFinite(storedValue) && storedValue > 0 ? storedValue : 0;
+                } catch (error) {
+                    return 0;
+                }
+            }
+
+            function safeSaveBestScore(value) {
+                try {
+                    localStorage.setItem(getBestScoreKey(), String(value));
+                } catch (error) {
+                    // Best score remains available for this session if storage is disabled.
+                }
+            }
+
+            var bestScore = safeReadBestScore();
+
+            function setMessage(text, type) {
+                messageElement.textContent = text;
+                messageElement.classList.remove("is-correct", "is-wrong");
+
+                if (type) {
+                    messageElement.classList.add(type);
+                }
+            }
+
+            function updateDifficultyUI() {
+                difficultyButtons.forEach(function (button) {
+                    var isSelected = button.getAttribute("data-difficulty") === selectedDifficulty;
+                    button.classList.toggle("is-active", isSelected);
+                    button.setAttribute("aria-pressed", String(isSelected));
+                });
+
+                if (difficultyDescription) {
+                    difficultyDescription.textContent = DIFFICULTIES[selectedDifficulty].description;
+                }
+            }
+
+            function selectDifficulty(event) {
+                var nextDifficulty = event.currentTarget.getAttribute("data-difficulty");
+                if (!Object.prototype.hasOwnProperty.call(DIFFICULTIES, nextDifficulty)) return;
+                if (nextDifficulty === selectedDifficulty) return;
+
+                if (nextRoundTimer !== null) {
+                    window.clearTimeout(nextRoundTimer);
+                    nextRoundTimer = null;
+                }
+
+                selectedDifficulty = nextDifficulty;
+                safeSaveDifficulty(selectedDifficulty);
+                bestScore = safeReadBestScore();
+                score = 0;
+                gridSize = DIFFICULTIES[selectedDifficulty].startGridSize;
+                roundIsActive = false;
+                answerIndex = -1;
+                startButtonText.textContent = "START LARO";
+
+                updateDifficultyUI();
+                updateScoreboard();
+                renderPreviewBoard();
+                setMessage(
+                    DIFFICULTIES[selectedDifficulty].label + " selected. Press START LARO to begin a new run."
+                );
+            }
+
+            function updateScoreboard() {
+                scoreElement.textContent = String(score);
+                levelElement.textContent = gridSize + " × " + gridSize;
+                bestScoreElement.textContent = String(bestScore);
+
+                var progress = score % 5;
+                var progressPercent = (progress / 5) * 100;
+                var picksRemaining = progress === 0 ? 5 : 5 - progress;
+
+                progressFill.style.width = progressPercent + "%";
+                progressTrack.setAttribute("aria-valuenow", String(progress));
+                progressLabel.textContent = picksRemaining + " correct pick" + (picksRemaining === 1 ? "" : "s") + " to next challenge";
+            }
+
+            function rgbToHsl(rgb) {
+                var red = rgb[0] / 255;
+                var green = rgb[1] / 255;
+                var blue = rgb[2] / 255;
+                var max = Math.max(red, green, blue);
+                var min = Math.min(red, green, blue);
+                var hue = 0;
+                var saturation = 0;
+                var lightness = (max + min) / 2;
+                var difference = max - min;
+
+                if (difference !== 0) {
+                    saturation = lightness > 0.5
+                        ? difference / (2 - max - min)
+                        : difference / (max + min);
+
+                    switch (max) {
+                        case red:
+                            hue = (green - blue) / difference + (green < blue ? 6 : 0);
+                            break;
+                        case green:
+                            hue = (blue - red) / difference + 2;
+                            break;
+                        default:
+                            hue = (red - green) / difference + 4;
+                    }
+
+                    hue /= 6;
+                }
+
+                return {
+                    hue: Math.round(hue * 360),
+                    saturation: Math.round(saturation * 100),
+                    lightness: Math.round(lightness * 100)
+                };
+            }
+
+            function getShadeDifference(currentScore) {
+                var shadeSteps = DIFFICULTIES[selectedDifficulty].shadeSteps;
+                var stage = 0;
+
+                if (currentScore >= 30) stage = 6;
+                else if (currentScore >= 20) stage = 5;
+                else if (currentScore >= 15) stage = 4;
+                else if (currentScore >= 10) stage = 3;
+                else if (currentScore >= 6) stage = 2;
+                else if (currentScore >= 3) stage = 1;
+
+                var baseDifference = shadeSteps[stage];
+                if (currentScore <= 30) {
+                    return baseDifference;
+                }
+
+                var extraDifficultySteps = Math.floor((currentScore - 30) / 5);
+                var reducedDifference = baseDifference - (extraDifficultySteps * 0.5);
+                return Math.max(SHADE_DIFFERENCE_FLOOR[selectedDifficulty], reducedDifference);
+            }
+
+            function makeColorPair() {
+                var base = baseColors[Math.floor(Math.random() * baseColors.length)];
+                var hsl = rgbToHsl(base);
+                var lighterDirection = hsl.lightness < 58 ? 1 : -1;
+                var difference = getShadeDifference(score);
+                var alternateLightness = Math.max(
+                    12,
+                    Math.min(88, hsl.lightness + lighterDirection * difference)
+                );
+
+                return {
+                    base: "hsl(" + hsl.hue + ", " + Math.max(55, hsl.saturation) + "%, " + hsl.lightness + "%)",
+                    alternate: "hsl(" + hsl.hue + ", " + Math.max(55, hsl.saturation) + "%, " + alternateLightness + "%)"
+                };
+            }
+
+            function createTile(index, color, isInteractive) {
+                var tile = document.createElement("button");
+                tile.type = "button";
+                tile.className = "cg-tile";
+                tile.style.setProperty("--cg-tile-color", color);
+                tile.style.setProperty("--cg-delay", Math.min(index, 24) * 14 + "ms");
+                tile.setAttribute("aria-label", "Color tile " + (index + 1));
+                tile.disabled = !isInteractive;
+                return tile;
+            }
+
+            function renderPreviewBoard() {
+                var previewTileCount = gridSize * gridSize;
+                gameBoard.innerHTML = "";
+                gameBoard.classList.add("is-preview");
+                gameBoard.style.gridTemplateColumns = "repeat(" + gridSize + ", minmax(0, 1fr))";
+                gameBoard.style.gridTemplateRows = "repeat(" + gridSize + ", minmax(0, 1fr))";
+
+                for (var i = 0; i < previewTileCount; i += 1) {
+                    var tile = createTile(i, "hsl(214, 92%, 48%)", false);
+                    gameBoard.appendChild(tile);
+                }
+            }
+
+            function setBoardDisabled(isDisabled) {
+                var tiles = gameBoard.querySelectorAll(".cg-tile");
+
+                tiles.forEach(function (tile) {
+                    tile.disabled = isDisabled;
+                });
+            }
+
+            function handleTileClick(event) {
+                if (!roundIsActive) {
+                    return;
+                }
+
+                var tile = event.currentTarget;
+                var selectedIndex = Number(tile.dataset.index);
+
+                if (selectedIndex === answerIndex) {
+                    roundIsActive = false;
+                    tile.classList.add("is-correct");
+                    setBoardDisabled(true);
+
+                    score += 1;
+                    scoreElement.classList.remove("is-updated");
+                    void scoreElement.offsetWidth;
+                    scoreElement.classList.add("is-updated");
+
+                    if (score > bestScore) {
+                        bestScore = score;
+                        safeSaveBestScore(bestScore);
+                    }
+
+                    var didLevelUp = score % 5 === 0;
+
+                    if (didLevelUp) {
+                        if (gridSize < MAX_GRID_SIZE) {
+                            gridSize += 1;
+                            setMessage("LEVEL UP! Your next grid is " + gridSize + " × " + gridSize + ".", "is-correct");
+                        } else {
+                            setMessage("LEVEL UP! The shade difference is getting subtler.", "is-correct");
+                        }
+                    } else {
+                        setMessage("Correct! +1 point. Get ready for the next round.", "is-correct");
+                    }
+
+                    updateScoreboard();
+
+                    if (nextRoundTimer !== null) {
+                        window.clearTimeout(nextRoundTimer);
+                    }
+
+                    nextRoundTimer = window.setTimeout(function () {
+                        nextRoundTimer = null;
+                        renderRound();
+                    }, 420);
+                } else {
+                    tile.classList.remove("is-wrong");
+                    void tile.offsetWidth;
+                    tile.classList.add("is-wrong");
+                    setMessage("Not quite. Look closely and try another shade.", "is-wrong");
+                }
+            }
+
+            function renderRound() {
+                var colorPair = makeColorPair();
+                var totalTiles = gridSize * gridSize;
+
+                answerIndex = Math.floor(Math.random() * totalTiles);
+                gameBoard.innerHTML = "";
+                gameBoard.classList.remove("is-preview");
+                gameBoard.style.gridTemplateColumns = "repeat(" + gridSize + ", minmax(0, 1fr))";
+                gameBoard.style.gridTemplateRows = "repeat(" + gridSize + ", minmax(0, 1fr))";
+
+                for (var i = 0; i < totalTiles; i += 1) {
+                    var isAnswer = i === answerIndex;
+                    var tile = createTile(i, isAnswer ? colorPair.alternate : colorPair.base, true);
+
+                    tile.dataset.index = String(i);
+                    tile.addEventListener("click", handleTileClick);
+                    gameBoard.appendChild(tile);
+                }
+
+                roundIsActive = true;
+                updateScoreboard();
+            }
+
+            function startGame() {
+                if (nextRoundTimer !== null) {
+                    window.clearTimeout(nextRoundTimer);
+                    nextRoundTimer = null;
+                }
+
+                score = 0;
+                gridSize = DIFFICULTIES[selectedDifficulty].startGridSize;
+                bestScore = safeReadBestScore();
+                roundIsActive = false;
+                answerIndex = -1;
+                startButtonText.textContent = "RESTART";
+                setMessage("Find the tile with a different shade.");
+                updateScoreboard();
+                renderRound();
+            }
+
+            difficultyButtons.forEach(function (button) {
+                button.addEventListener("click", selectDifficulty);
+            });
+
+            startButton.addEventListener("click", startGame);
+            updateDifficultyUI();
+            bestScoreElement.textContent = String(bestScore);
+            updateScoreboard();
+            renderPreviewBoard();
+        })();
+    </script>
+</body>
+
+</html>

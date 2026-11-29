@@ -1,0 +1,1686 @@
+/* ========================================================================== 
+   TECHFORGE — CINEMATIC LAMP INTRO
+   CSS-drawn fixture + restrained VFX layers. No image or library required.
+   ========================================================================== */
+
+.tf-lamp-overlay,
+.tf-lamp-overlay * {
+    box-sizing: border-box;
+}
+
+.tf-lamp-overlay {
+    --lamp-cyan: #00dfff;
+    --lamp-blue: #087cff;
+    --lamp-pull: 0px;
+    --lamp-pull-progress: 0;
+
+    position: fixed;
+    inset: 0;
+    z-index: 2147483640;
+
+    display: grid;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    place-items: center;
+
+    overflow: hidden;
+    isolation: isolate;
+    color: #f4faff;
+    background-color: #01040a;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition: background-color 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    animation: tf-lamp-overlay-enter 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    contain: layout paint style;
+}
+
+.tf-lamp-scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(ellipse at 50% 31%, rgba(0, 80, 145, 0.10), transparent 38%),
+        radial-gradient(ellipse at 50% 88%, rgba(0, 90, 190, 0.075), transparent 48%);
+}
+
+/* Broad, slow ambient light. Only opacity is animated. */
+.tf-lamp-scene::before {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    content: "";
+    pointer-events: none;
+
+    opacity: 0.68;
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(0, 142, 224, 0.12), transparent 42%),
+        radial-gradient(ellipse at 50% 70%, rgba(0, 72, 156, 0.08), transparent 52%),
+        radial-gradient(ellipse at 50% 100%, rgba(0, 90, 180, 0.10), transparent 42%);
+
+    animation: tf-lamp-ambient-breathe 7.5s ease-in-out infinite alternate;
+    transition: opacity 700ms ease;
+}
+
+/* A lightweight star field is made from gradients, not hundreds of DOM nodes. */
+.tf-lamp-scene::after {
+    position: absolute;
+    inset: -8%;
+    z-index: 0;
+    content: "";
+    pointer-events: none;
+
+    opacity: 0.18;
+    background-image:
+        radial-gradient(circle, rgba(170, 238, 255, 0.62) 0 0.8px, transparent 1.5px),
+        radial-gradient(circle, rgba(0, 183, 255, 0.56) 0 0.9px, transparent 1.7px),
+        radial-gradient(ellipse at 50% 68%, rgba(0, 110, 255, 0.12), transparent 48%);
+    background-size: 73px 91px, 127px 139px, 100% 100%;
+    background-position: 5px 9px, 41px 53px, center;
+
+    animation: tf-lamp-atmosphere-drift 34s linear infinite;
+    transition: opacity 700ms ease;
+}
+
+@keyframes tf-lamp-overlay-enter {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes tf-lamp-ambient-breathe {
+    from { opacity: 0.47; }
+    to   { opacity: 0.82; }
+}
+
+@keyframes tf-lamp-atmosphere-drift {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(1.2%, -1.1%, 0); }
+}
+
+/* ========================================================================== 
+   ATMOSPHERE VFX — canvas dust, tiny sparks, and the activation pulse
+   ========================================================================== */
+
+.tf-lamp-vfx-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0.7;
+    pointer-events: none;
+    contain: strict;
+    transition: opacity 650ms ease;
+}
+
+/* Precision optical rings sit behind the lamp. Idle brightness stays subtle. */
+.tf-lamp-energy-ring {
+    position: absolute;
+    left: 50%;
+    z-index: 1;
+    display: block;
+    border: 1px solid rgba(0, 199, 255, 0.05);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.12;
+    transform: translate3d(-50%, 0, 0) rotateX(68deg) rotateZ(-12deg);
+    transform-origin: center;
+    will-change: transform, opacity;
+    transition: opacity 700ms ease, border-color 700ms ease;
+}
+
+.tf-lamp-energy-ring--outer {
+    top: 34%;
+    width: min(640px, 74vw);
+    height: clamp(80px, 17vw, 180px);
+    opacity: 0.13;
+    border-top-color: rgba(0, 204, 255, 0.16);
+    border-bottom-color: rgba(0, 125, 255, 0.09);
+    animation: tf-lamp-ring-drift 18s linear infinite;
+}
+
+.tf-lamp-energy-ring--inner {
+    top: 31.5%;
+    width: min(420px, 52vw);
+    height: clamp(42px, 9vw, 94px);
+    opacity: 0.10;
+    border-top-color: rgba(57, 231, 255, 0.18);
+    border-left-color: rgba(0, 130, 255, 0.07);
+    animation: tf-lamp-ring-drift-reverse 13s linear infinite;
+}
+
+.tf-lamp-energy-ring--halo {
+    top: 29%;
+    width: min(230px, 34vw);
+    height: clamp(22px, 5vw, 48px);
+    opacity: 0.12;
+    border-color: rgba(0, 215, 255, 0.11);
+    animation: tf-lamp-halo-breathe 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes tf-lamp-ring-drift {
+    from { transform: translate3d(-50%, 0, 0) rotateX(68deg) rotateZ(-12deg); }
+    to   { transform: translate3d(-50%, 0, 0) rotateX(68deg) rotateZ(348deg); }
+}
+
+@keyframes tf-lamp-ring-drift-reverse {
+    from { transform: translate3d(-50%, 0, 0) rotateX(70deg) rotateZ(16deg); }
+    to   { transform: translate3d(-50%, 0, 0) rotateX(70deg) rotateZ(-344deg); }
+}
+
+@keyframes tf-lamp-halo-breathe {
+    from { opacity: 0.10; }
+    to   { opacity: 0.24; }
+}
+
+/* ========================================================================== 
+   FIXTURE BODY — proportional, centered, and safe on short screens
+   ========================================================================== */
+
+.tf-lamp-fixture {
+    position: absolute;
+    top: 8px;
+    top: max(8px, env(safe-area-inset-top, 0px));
+    left: 50%;
+    z-index: 4;
+
+    width: min(430px, 84vw);
+    height: min(780px, 84vh);
+    height: min(780px, 84dvh);
+    min-height: 0;
+
+    transform: translate3d(-50%, 0, 0);
+    transform-origin: 50% 0;
+    rotate: 0deg;
+    filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.48));
+    animation: tf-lamp-fixture-sway 8.5s ease-in-out infinite;
+
+    transition:
+        transform 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+        rotate 850ms ease,
+        opacity 850ms ease,
+        filter 850ms ease;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@supports (aspect-ratio: 1 / 1) {
+    .tf-lamp-fixture {
+        width: min(430px, 84vw, 46vh);
+        width: min(430px, 84vw, 46dvh);
+        height: auto;
+        aspect-ratio: 380 / 690;
+    }
+}
+
+@keyframes tf-lamp-fixture-sway {
+    0%, 100% { rotate: 0.14deg; }
+    50%      { rotate: -0.20deg; }
+}
+
+/* ========================================================================== 
+   CEILING CORD, MOUNT, AND NECK — machined graphite metal
+   ========================================================================== */
+
+.tf-lamp-cord {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 10%;
+    transform: translateX(-50%);
+
+    background: linear-gradient(90deg, #111b25, #9bb4c5 43%, #33495d 70%, #0c151f);
+    box-shadow: 0 0 5px rgba(0, 170, 255, 0.15);
+}
+
+.tf-lamp-mount {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    width: 28px;
+    height: 22px;
+    transform: translateX(-50%);
+
+    border: 1px solid #293b4d;
+    border-radius: 6px 6px 4px 4px;
+    background: linear-gradient(90deg, #080d14, #536779 25%, #182433 49%, #687a89 72%, #0a1018);
+    box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.12),
+        0 3px 7px rgba(0, 0, 0, 0.40);
+}
+
+.tf-lamp-neck {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    width: 44px;
+    height: 35px;
+    transform: translateX(-50%);
+
+    border: 1px solid #35485b;
+    border-radius: 5px 5px 10px 10px;
+    background: linear-gradient(90deg, #080c12, #536372 17%, #17212c 37%, #080d13 65%, #4a5d6d 86%, #080c12);
+    box-shadow:
+        inset 0 0 5px rgba(255, 255, 255, 0.10),
+        0 5px 8px rgba(0, 0, 0, 0.35);
+}
+
+.tf-lamp-neck::before,
+.tf-lamp-neck::after {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 3px;
+    content: "";
+    border-top: 1px solid #6c8193;
+    border-bottom: 1px solid #0a1017;
+    background: linear-gradient(90deg, #263747, #8294a1, #182430);
+}
+
+.tf-lamp-neck::before { top: 7px; }
+.tf-lamp-neck::after  { bottom: 6px; }
+
+/* ========================================================================== 
+   SHADE — beveled steel, cyan edge reflections, and small hardware glints
+   ========================================================================== */
+
+.tf-lamp-shade {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    width: 100%;
+    height: 23%;
+    transform: translateX(-50%);
+
+    clip-path: polygon(31% 0, 69% 0, 86% 55%, 100% 94%, 95% 100%, 5% 100%, 0 94%, 14% 55%);
+    background:
+        radial-gradient(circle at 15% 73%, rgba(166, 222, 244, 0.70) 0 1px, transparent 2px),
+        radial-gradient(circle at 85% 73%, rgba(166, 222, 244, 0.66) 0 1px, transparent 2px),
+        linear-gradient(105deg,
+            #060a10 0%,
+            #172532 9%,
+            #667c8b 15%,
+            #263b4b 19%,
+            #111d29 30%,
+            #080e17 48%,
+            #1d2d3d 59%,
+            #344b5c 68%,
+            #78909e 82%,
+            #172532 90%,
+            #05090f 100%);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.26),
+        inset 0 -8px 14px rgba(0, 0, 0, 0.35);
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.55));
+}
+
+.tf-lamp-shade::before {
+    position: absolute;
+    inset: 5% 8% 12%;
+    content: "";
+    clip-path: polygon(29% 0, 71% 0, 85% 55%, 100% 100%, 95% 100%, 78% 57%, 66% 7%, 34% 7%, 22% 57%, 5% 100%, 0 100%, 15% 55%);
+    background: linear-gradient(90deg,
+        rgba(0, 210, 255, 0.46),
+        rgba(0, 210, 255, 0.05) 28%,
+        transparent 42%,
+        transparent 58%,
+        rgba(0, 194, 255, 0.045) 73%,
+        rgba(0, 213, 255, 0.35));
+    opacity: 0.92;
+    pointer-events: none;
+}
+
+.tf-lamp-shade::after {
+    position: absolute;
+    inset: 4% 7% 9%;
+    content: "";
+    clip-path: polygon(30% 0, 70% 0, 87% 56%, 100% 100%, 0 100%, 13% 56%);
+    border-top: 1px solid rgba(217, 249, 255, 0.30);
+    background:
+        linear-gradient(180deg, rgba(222, 248, 255, 0.06), transparent 45%),
+        linear-gradient(90deg, transparent 11%, rgba(0, 205, 255, 0.11) 15%, transparent 19%, transparent 81%, rgba(0, 205, 255, 0.11) 85%, transparent 89%);
+    pointer-events: none;
+}
+
+.tf-lamp-shade-rim {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    width: 100%;
+    height: 5%;
+    transform: translateX(-50%);
+
+    border: 1px solid #7893a4;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #657987 0%, #273746 40%, #0b1119 100%);
+    box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.22),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(0, 190, 255, 0.16),
+        0 4px 12px rgba(0, 0, 0, 0.64);
+}
+
+/* ========================================================================== 
+   BULB — bright center, soft falloff, and an animated optical ring
+   ========================================================================== */
+
+.tf-lamp-underside {
+    position: absolute;
+    top: 36.5%;
+    left: 50%;
+    width: 67%;
+    height: 3.7%;
+    transform: translateX(-50%);
+
+    border: 1px solid #00aadb;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 28%, #e8ffff 0%, #a4f7ff 10%, #35dfff 28%, #087ab8 62%, #071a2a 100%);
+    opacity: 0.66;
+    box-shadow:
+        0 0 11px rgba(0, 208, 255, 0.30),
+        inset 0 1px 4px rgba(255, 255, 255, 0.72),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.62);
+    transition: opacity 500ms ease, box-shadow 750ms ease, filter 650ms ease;
+}
+
+.tf-lamp-underside::before {
+    position: absolute;
+    inset: -9px -12px;
+    content: "";
+    border: 1px solid rgba(0, 204, 255, 0.16);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(0, 190, 255, 0.08);
+    animation: tf-lamp-bulb-orbit 5.6s ease-in-out infinite alternate;
+}
+
+.tf-lamp-underside::after {
+    position: absolute;
+    inset: -4px;
+    content: "";
+    border: 1px solid rgba(0, 225, 255, 0.35);
+    border-radius: 50%;
+    opacity: 0.55;
+    transition: opacity 650ms ease;
+}
+
+@keyframes tf-lamp-bulb-orbit {
+    from { transform: scaleX(0.97); opacity: 0.34; }
+    to   { transform: scaleX(1.035); opacity: 0.85; }
+}
+
+/* ========================================================================== 
+   PULL CHAIN — smooth return motion with direct, frame-batched dragging
+   ========================================================================== */
+
+.tf-lamp-chain-area {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    z-index: 5;
+
+    width: 80px;
+    height: 52%;
+    padding: 0;
+    transform: translate3d(-50%, var(--lamp-pull, 0px), 0);
+    transform-origin: 50% 0;
+    rotate: 0deg;
+
+    border: 0;
+    border-radius: 24px;
+    outline-offset: 3px;
+    background: transparent;
+
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    pointer-events: auto;
+
+    animation: tf-lamp-chain-sway 5.8s ease-in-out infinite;
+    transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1), rotate 450ms ease;
+    will-change: transform;
+}
+
+@keyframes tf-lamp-chain-sway {
+    0%, 100% { rotate: -0.30deg; }
+    50%      { rotate: 0.35deg; }
+}
+
+.tf-lamp-chain-area:active { cursor: grabbing; }
+
+.tf-lamp-chain-area:focus-visible {
+    outline: 2px solid var(--lamp-cyan);
+    outline-offset: 4px;
+}
+
+.tf-lamp-chain {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 10px;
+    height: calc(100% - 30px);
+    transform: translateX(-50%);
+
+    background: radial-gradient(ellipse at 28% 24%, #ffffff 0%, #bed9e6 15%, #617e91 30%, #192e40 57%, #050c14 78%);
+    background-size: 10px 9px;
+    background-repeat: repeat-y;
+    filter: drop-shadow(0 0 3px rgba(0, 190, 255, 0.32));
+}
+
+.tf-lamp-chain::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 2px;
+    width: 2px;
+    content: "";
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.58), rgba(0, 223, 255, 0.4));
+    opacity: 0.45;
+}
+
+.tf-lamp-handle {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 19px;
+    height: 34px;
+    transform: translateX(-50%);
+
+    border: 1px solid #68899f;
+    border-radius: 45% 45% 7px 7px;
+    background: linear-gradient(90deg, #070b12, #6e8da1 22%, #142433 50%, #9db1c0 76%, #080e15);
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.24),
+        0 4px 12px rgba(0, 0, 0, 0.50),
+        0 0 7px rgba(0, 177, 255, 0.14);
+    transition: box-shadow 450ms ease, border-color 450ms ease;
+}
+
+.tf-lamp-handle::before {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 7px;
+    height: 6px;
+    content: "";
+    transform: translateX(-50%);
+
+    border: 1px solid #758998;
+    border-radius: 3px 3px 1px 1px;
+    background: #121c26;
+}
+
+.tf-lamp-overlay.tf-lamp-dragging .tf-lamp-chain-area {
+    animation: none;
+    rotate: 0deg;
+    transition: none;
+    cursor: grabbing;
+}
+
+.tf-lamp-overlay.tf-lamp-pulling .tf-lamp-energy-ring {
+    opacity: 0.55;
+    border-color: rgba(0, 218, 255, 0.26);
+}
+
+.tf-lamp-overlay.tf-lamp-pulling .tf-lamp-underside {
+    filter: brightness(1.25);
+    box-shadow:
+        0 0 16px rgba(0, 229, 255, 0.54),
+        0 0 32px rgba(0, 157, 255, 0.28),
+        inset 0 0 8px rgba(255, 255, 255, 0.72);
+}
+
+.tf-lamp-overlay.tf-lamp-pulling .tf-lamp-handle {
+    border-color: rgba(45, 224, 255, 0.95);
+    box-shadow:
+        0 0 9px rgba(0, 212, 255, 0.40),
+        0 0 25px rgba(0, 133, 255, 0.20),
+        inset 0 2px 4px rgba(255, 255, 255, 0.20);
+}
+
+/* ========================================================================== 
+   VOLUMETRIC LIGHT BEAM
+   ========================================================================== */
+
+.tf-lamp-beam {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    z-index: 2;
+
+    width: min(680px, 100vw);
+    height: min(72vh, 690px);
+    height: min(72dvh, 690px);
+    transform: translate3d(-50%, 0, 0) scaleY(0.84);
+    transform-origin: 50% 0;
+
+    clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+    background:
+        linear-gradient(90deg, transparent 0%, rgba(0, 157, 255, 0.035) 17%, transparent 34%, transparent 67%, rgba(0, 213, 255, 0.035) 84%, transparent 100%),
+        linear-gradient(to bottom,
+            rgba(146, 250, 255, 0.31) 0%,
+            rgba(0, 211, 255, 0.19) 15%,
+            rgba(0, 151, 255, 0.105) 49%,
+            rgba(0, 93, 255, 0.045) 77%,
+            transparent 100%);
+
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity, transform;
+    transition:
+        opacity 760ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ========================================================================== 
+   INSTRUCTION LABEL
+   ========================================================================== */
+
+.tf-lamp-hint {
+    position: absolute;
+    right: 20px;
+    bottom: 36px;
+    bottom: max(36px, env(safe-area-inset-bottom, 0px));
+    left: 20px;
+    z-index: 7;
+    margin: 0;
+
+    color: rgba(199, 226, 247, 0.86);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 3.5px;
+    line-height: 1.8;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow: 0 0 16px rgba(0, 151, 255, 0.18);
+
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: none;
+    transition:
+        opacity 420ms ease,
+        transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 420ms ease;
+    animation: tf-lamp-hint-float 4.2s ease-in-out infinite;
+}
+
+.tf-lamp-hint::before {
+    display: block;
+    width: 38px;
+    height: 2px;
+    margin: 0 auto 12px;
+    content: "";
+    background: linear-gradient(90deg, transparent, #22efff 18%, #00aaff 82%, transparent);
+    box-shadow: 0 0 10px rgba(0, 223, 255, 0.52), 0 0 25px rgba(0, 138, 255, 0.20);
+    animation: tf-lamp-hint-glow 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes tf-lamp-hint-float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50%      { transform: translate3d(0, -4px, 0); }
+}
+
+@keyframes tf-lamp-hint-glow {
+    from { opacity: 0.62; box-shadow: 0 0 8px rgba(0, 223, 255, 0.32); }
+    to   { opacity: 1; box-shadow: 0 0 17px rgba(0, 223, 255, 0.76); }
+}
+
+/* ========================================================================== 
+   ACTIVATION — light bloom, orbital rings, sparks, and room reveal
+   ========================================================================== */
+
+.tf-lamp-overlay.tf-lamp-lit {
+    background-color: #061326;
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-scene::before {
+    opacity: 1;
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(0, 226, 255, 0.25), rgba(0, 130, 255, 0.12) 36%, transparent 70%),
+        radial-gradient(ellipse at 50% 78%, rgba(0, 105, 255, 0.11), transparent 63%);
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-scene::after {
+    opacity: 0.34;
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-energy-ring {
+    opacity: 0.72;
+    border-color: rgba(0, 208, 255, 0.28);
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-beam {
+    opacity: 0.92;
+    transform: translate3d(-50%, 0, 0) scaleY(1);
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-vfx-canvas {
+    opacity: 1;
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-underside {
+    opacity: 1;
+    filter: brightness(1.15);
+    box-shadow:
+        0 0 16px rgba(0, 229, 255, 0.85),
+        0 0 50px rgba(0, 157, 255, 0.56),
+        0 0 105px rgba(0, 112, 255, 0.30),
+        inset 0 0 12px rgba(255, 255, 255, 0.80);
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-underside::after {
+    opacity: 1;
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-handle {
+    border-color: #00cfff;
+    box-shadow:
+        0 0 9px rgba(0, 212, 255, 0.55),
+        0 0 24px rgba(0, 133, 255, 0.28);
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-hint {
+    color: #effcff;
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    animation: none;
+}
+
+/* ========================================================================== 
+   RESPONSIVE LAYOUT — phones, compact screens, and landscape devices
+   ========================================================================== */
+
+@media (max-width: 600px) {
+    .tf-lamp-fixture {
+        top: max(6px, env(safe-area-inset-top, 0px));
+        width: min(330px, 84vw);
+        height: min(620px, 76vh);
+        height: min(620px, 76dvh);
+    }
+
+    @supports (aspect-ratio: 1 / 1) {
+        .tf-lamp-fixture {
+            width: min(330px, 84vw, 40vh);
+            width: min(330px, 84vw, 40dvh);
+            height: auto;
+            aspect-ratio: 380 / 690;
+        }
+    }
+
+    .tf-lamp-chain-area { width: 84px; }
+
+    .tf-lamp-hint {
+        right: 12px;
+        bottom: max(26px, env(safe-area-inset-bottom, 0px));
+        left: 12px;
+        font-size: 8px;
+        letter-spacing: 2.1px;
+    }
+
+    .tf-lamp-hint::before { margin-bottom: 9px; }
+    .tf-lamp-energy-ring--outer { width: 92vw; height: 100px; }
+    .tf-lamp-energy-ring--inner { width: 72vw; height: 62px; }
+    .tf-lamp-energy-ring--halo  { width: 44vw; height: 31px; }
+    .tf-lamp-beam { width: 118vw; height: 62vh; height: 62dvh; }
+}
+
+@media (max-width: 360px) {
+    @supports (aspect-ratio: 1 / 1) {
+        .tf-lamp-fixture {
+            width: min(285px, 84vw, 38vh);
+            width: min(285px, 84vw, 38dvh);
+        }
+    }
+
+    .tf-lamp-hint {
+        font-size: 7.5px;
+        letter-spacing: 1.6px;
+    }
+}
+
+@media (max-height: 520px) {
+    .tf-lamp-fixture {
+        top: max(4px, env(safe-area-inset-top, 0px));
+        width: auto;
+        height: 82vh;
+        height: 82dvh;
+        min-height: 0;
+        aspect-ratio: 380 / 690;
+    }
+
+    .tf-lamp-beam { height: 73vh; height: 73dvh; }
+    .tf-lamp-hint { bottom: max(8px, env(safe-area-inset-bottom, 0px)); font-size: 7.5px; }
+    .tf-lamp-hint::before { width: 22px; margin-bottom: 5px; }
+    .tf-lamp-energy-ring--outer { height: 80px; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .tf-lamp-chain-area { cursor: pointer; }
+}
+
+/* Honor accessibility settings and reduce continuous work when requested. */
+@media (prefers-reduced-motion: reduce) {
+    .tf-lamp-scene::before,
+    .tf-lamp-scene::after,
+    .tf-lamp-fixture,
+    .tf-lamp-chain-area,
+    .tf-lamp-hint,
+    .tf-lamp-hint::before,
+    .tf-lamp-energy-ring,
+    .tf-lamp-underside::before {
+        animation: none !important;
+    }
+
+    .tf-lamp-overlay *,
+    .tf-lamp-overlay::before,
+    .tf-lamp-overlay::after {
+        transition-duration: 240ms !important;
+    }
+}
+
+/* ========================================================================== 
+   TECHFORGE LAMP — PREMIUM HARDWARE DETAIL PASS
+   Fine mechanical detailing and focus treatment. This final layer intentionally
+   refines the existing drawing rather than changing the layout or interaction.
+   ========================================================================== */
+
+/* The chain's interactive hit area is deliberately invisible. Its focus outline
+   used to surround the entire tall hit target, which looked like a blue tube. */
+.tf-lamp-chain-area,
+.tf-lamp-chain-area:focus,
+.tf-lamp-chain-area:focus-visible {
+    outline: none !important;
+    border: 0;
+    box-shadow: none;
+}
+
+/* Keyboard focus remains available, but it hugs the handle instead of the
+   full invisible drag target. Pointer interaction never displays this cue. */
+.tf-lamp-keyboard-navigation .tf-lamp-chain-area:focus-visible .tf-lamp-handle {
+    box-shadow:
+        0 0 0 2px rgba(0, 223, 255, 0.8),
+        0 0 0 5px rgba(0, 145, 255, 0.20),
+        0 0 18px rgba(0, 223, 255, 0.34),
+        inset 0 2px 4px rgba(255, 255, 255, 0.24),
+        0 4px 12px rgba(0, 0, 0, 0.50);
+}
+
+/* A finer, more engineered surface: brushed graphite with restrained highlights. */
+.tf-lamp-mount {
+    background:
+        linear-gradient(180deg, rgba(215, 243, 255, 0.14), transparent 24%),
+        linear-gradient(90deg, #060a10 0%, #354d60 14%, #111d29 32%, #7890a1 48%, #172532 63%, #516777 83%, #070c13 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(0, 12, 25, 0.9),
+        0 4px 10px rgba(0, 0, 0, 0.46);
+}
+
+.tf-lamp-mount::before {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    left: 4px;
+    height: 2px;
+    content: "";
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, rgba(218, 247, 255, 0.72), transparent);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.40);
+}
+
+.tf-lamp-mount::after {
+    position: absolute;
+    right: 5px;
+    bottom: 4px;
+    left: 5px;
+    height: 2px;
+    content: "";
+    background: linear-gradient(90deg, transparent, rgba(0, 210, 255, 0.35), transparent);
+}
+
+.tf-lamp-neck {
+    background:
+        linear-gradient(180deg, rgba(205, 239, 255, 0.08), transparent 22%),
+        linear-gradient(90deg, #050a10, #647b8c 16%, #192735 35%, #080d13 60%, #526a7b 83%, #060a10);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -4px 7px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(1, 9, 18, 0.9),
+        0 5px 10px rgba(0, 0, 0, 0.42);
+}
+
+.tf-lamp-neck-index {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22px;
+    height: 1px;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(90deg, transparent, rgba(0, 216, 255, 0.58), transparent);
+    box-shadow: 0 0 8px rgba(0, 180, 255, 0.20);
+    pointer-events: none;
+}
+
+/* Make the shade read as machined metal instead of a flat polygon. */
+.tf-lamp-shade {
+    border-top: 1px solid rgba(212, 238, 250, 0.38);
+    background:
+        radial-gradient(circle at 15% 73%, rgba(166, 222, 244, 0.78) 0 1px, transparent 2px),
+        radial-gradient(circle at 85% 73%, rgba(166, 222, 244, 0.72) 0 1px, transparent 2px),
+        linear-gradient(180deg, rgba(205, 234, 248, 0.08), transparent 16%, rgba(0, 0, 0, 0.18) 72%, rgba(0, 0, 0, 0.42)),
+        linear-gradient(105deg,
+            #05090f 0%, #213444 9%, #78909f 15%, #2a4050 19%,
+            #111e2a 30%, #080e17 48%, #1c2b3b 59%, #3d5667 68%,
+            #849aa8 82%, #172532 90%, #05090f 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        inset 0 -9px 15px rgba(0, 0, 0, 0.40),
+        0 1px 0 rgba(0, 217, 255, 0.12);
+}
+
+.tf-lamp-shade::before {
+    z-index: 1;
+    opacity: 0.72;
+    background:
+        linear-gradient(90deg,
+            rgba(0, 220, 255, 0.52),
+            rgba(0, 210, 255, 0.05) 28%,
+            transparent 42%, transparent 58%,
+            rgba(0, 194, 255, 0.045) 73%,
+            rgba(0, 213, 255, 0.40));
+}
+
+.tf-lamp-shade::after {
+    z-index: 3;
+    border-top: 1px solid rgba(224, 249, 255, 0.24);
+    background:
+        linear-gradient(180deg, rgba(222, 248, 255, 0.09), transparent 45%),
+        linear-gradient(90deg, transparent 11%, rgba(0, 205, 255, 0.10) 15%, transparent 19%, transparent 81%, rgba(0, 205, 255, 0.10) 85%, transparent 89%);
+}
+
+.tf-lamp-shade-detail {
+    position: absolute;
+    top: 9%;
+    z-index: 2;
+    width: 1px;
+    height: 76%;
+    background: linear-gradient(180deg, rgba(220, 245, 255, 0.28), rgba(135, 178, 202, 0.10) 34%, rgba(0, 220, 255, 0.21) 74%, transparent);
+    box-shadow: 1px 0 0 rgba(0, 0, 0, 0.24);
+    pointer-events: none;
+}
+
+.tf-lamp-shade-detail--left {
+    left: 29%;
+    transform: rotate(-13deg);
+    transform-origin: top center;
+}
+
+.tf-lamp-shade-detail--right {
+    right: 29%;
+    transform: rotate(13deg);
+    transform-origin: top center;
+}
+
+.tf-lamp-shade-engraving {
+    position: absolute;
+    top: 72%;
+    right: 18%;
+    left: 18%;
+    z-index: 2;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 203, 255, 0.18) 14%, rgba(202, 236, 249, 0.12) 50%, rgba(0, 203, 255, 0.18) 86%, transparent);
+    pointer-events: none;
+}
+
+.tf-lamp-shade-fastener {
+    position: absolute;
+    top: 62%;
+    z-index: 4;
+    width: 4px;
+    height: 4px;
+    border: 1px solid rgba(192, 220, 235, 0.74);
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #d8f3ff, #426072 54%, #07101a 100%);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 0 5px rgba(0, 180, 255, 0.16);
+    pointer-events: none;
+}
+
+.tf-lamp-shade-fastener--left { left: 17%; }
+.tf-lamp-shade-fastener--right { right: 17%; }
+
+.tf-lamp-shade-rim {
+    border-color: #718a9b;
+    background: linear-gradient(180deg, #8599a5 0%, #405767 20%, #1d2d3b 48%, #080e15 78%, #263847 100%);
+    box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.24),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(0, 190, 255, 0.14),
+        0 4px 12px rgba(0, 0, 0, 0.64);
+}
+
+.tf-lamp-rim-index {
+    position: absolute;
+    top: 44%;
+    width: 6%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 225, 255, 0.88), transparent);
+    box-shadow: 0 0 5px rgba(0, 205, 255, 0.45);
+}
+
+.tf-lamp-rim-index--left { left: 12%; }
+.tf-lamp-rim-index--right { right: 12%; }
+
+.tf-lamp-underside {
+    background:
+        radial-gradient(ellipse at 50% 25%, rgba(255, 255, 255, 0.98), rgba(169, 249, 255, 0.93) 9%, rgba(40, 222, 255, 0.90) 25%, rgba(7, 122, 184, 0.92) 61%, rgba(5, 21, 36, 0.98) 100%);
+    border-color: rgba(69, 231, 255, 0.92);
+    box-shadow:
+        0 0 10px rgba(0, 208, 255, 0.31),
+        inset 0 1px 4px rgba(255, 255, 255, 0.76),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.66);
+}
+
+.tf-lamp-optic-core {
+    position: absolute;
+    top: 18%;
+    left: 22%;
+    width: 56%;
+    height: 32%;
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent, rgba(225, 255, 255, 0.50), transparent);
+    box-shadow: 0 0 12px rgba(0, 228, 255, 0.15);
+    opacity: 0.58;
+    pointer-events: none;
+}
+
+.tf-lamp-optic-line {
+    position: absolute;
+    top: 51%;
+    right: 7%;
+    left: 7%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(228, 255, 255, 0.55) 18%, rgba(0, 229, 255, 0.76) 50%, rgba(228, 255, 255, 0.55) 82%, transparent);
+    opacity: 0.72;
+    pointer-events: none;
+}
+
+/* The chain is anchored to the fixture. Pulling lengthens the chain and lowers
+   only the handle, so the top bead never breaks away from the lamp's underside. */
+.tf-lamp-chain-area {
+    transform: translate3d(-50%, 0, 0);
+    border-radius: 0;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.tf-lamp-chain {
+    height: calc(100% - 30px + var(--lamp-pull, 0px));
+    transition: height 640ms cubic-bezier(0.16, 1, 0.3, 1);
+    filter: drop-shadow(0 0 2px rgba(0, 190, 255, 0.22));
+    background:
+        radial-gradient(ellipse at 30% 24%, #ffffff 0%, #bed9e6 13%, #617e91 27%, #192e40 53%, #050c14 77%);
+    background-size: 10px 9px;
+    background-repeat: repeat-y;
+}
+
+.tf-lamp-handle {
+    bottom: calc(0px - var(--lamp-pull, 0px));
+    transition:
+        bottom 640ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 450ms ease,
+        border-color 450ms ease;
+}
+
+.tf-lamp-overlay.tf-lamp-dragging .tf-lamp-chain {
+    transition: none;
+}
+
+.tf-lamp-overlay.tf-lamp-dragging .tf-lamp-handle {
+    transition: box-shadow 220ms ease, border-color 220ms ease;
+}
+
+/* Additional activation details remain cheap to render: opacity and transforms
+   only; no full-screen blur filters or thousands of animated DOM elements. */
+.tf-lamp-fixture::before {
+    position: absolute;
+    top: 14.3%;
+    right: 10%;
+    left: 10%;
+    z-index: 4;
+    height: 1px;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(205, 238, 250, 0.26) 18%, rgba(0, 211, 255, 0.20) 50%, rgba(205, 238, 250, 0.26) 82%, transparent);
+}
+
+.tf-lamp-fixture::after {
+    position: absolute;
+    top: 37.1%;
+    right: 19%;
+    left: 19%;
+    z-index: 5;
+    height: 1px;
+    content: "";
+    pointer-events: none;
+    opacity: 0.38;
+    background: linear-gradient(90deg, transparent, rgba(0, 214, 255, 0.46), transparent);
+    box-shadow: 0 0 8px rgba(0, 187, 255, 0.12);
+}
+
+/* A restrained edge-reflection breath: no moving multi-layer backgrounds. */
+.tf-lamp-shade::before {
+    animation: tf-lamp-shade-reflection 7.8s ease-in-out infinite alternate;
+}
+
+@keyframes tf-lamp-shade-reflection {
+    from { opacity: 0.62; }
+    to   { opacity: 0.88; }
+}
+
+.tf-lamp-overlay.tf-lamp-pulling .tf-lamp-shade {
+    filter: brightness(1.045);
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-fixture {
+    animation: tf-lamp-activation-lift 1050ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes tf-lamp-activation-lift {
+    0% { transform: translate3d(-50%, 0, 0); }
+    38% { transform: translate3d(-50%, 5px, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-shade-fastener {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 0 7px rgba(0, 209, 255, 0.32);
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-optic-core {
+    opacity: 0.95;
+    box-shadow: 0 0 18px rgba(0, 228, 255, 0.30);
+}
+
+@media (max-width: 600px) {
+    .tf-lamp-shade-fastener {
+        width: 3px;
+        height: 3px;
+    }
+
+    .tf-lamp-chain-area {
+        width: 84px;
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tf-lamp-shade::before {
+        animation: none !important;
+    }
+
+    .tf-lamp-fixture::before,
+    .tf-lamp-fixture::after {
+        animation: none !important;
+    }
+}
+
+/* Final restrained VFX pass: visible optical rings, beam strata, and machined slots. */
+.tf-lamp-energy-ring--outer {
+    opacity: 0.20;
+    border-top-color: rgba(0, 214, 255, 0.23);
+    border-right-color: rgba(0, 144, 255, 0.12);
+    border-bottom-color: rgba(0, 128, 255, 0.08);
+}
+
+.tf-lamp-energy-ring--inner {
+    opacity: 0.16;
+    border-top-color: rgba(99, 237, 255, 0.23);
+    border-right-color: rgba(0, 160, 255, 0.11);
+}
+
+.tf-lamp-energy-ring--halo {
+    opacity: 0.17;
+    border-color: rgba(0, 219, 255, 0.15);
+}
+
+.tf-lamp-beam::before,
+.tf-lamp-beam::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+}
+
+.tf-lamp-beam::before {
+    opacity: 0.78;
+    background:
+        linear-gradient(90deg,
+            transparent 0%,
+            transparent 22%,
+            rgba(0, 211, 255, 0.075) 25%,
+            transparent 28%,
+            transparent 46%,
+            rgba(170, 248, 255, 0.055) 49.5%,
+            transparent 52%,
+            transparent 74%,
+            rgba(0, 153, 255, 0.075) 77%,
+            transparent 80%,
+            transparent 100%);
+    transform: scaleX(0.96);
+    animation: tf-lamp-beam-rails 6.6s ease-in-out infinite alternate;
+}
+
+.tf-lamp-beam::after {
+    opacity: 0.72;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(223, 255, 255, 0.17), transparent 28%),
+        linear-gradient(180deg, rgba(0, 215, 255, 0.055), transparent 70%);
+}
+
+@keyframes tf-lamp-beam-rails {
+    from { opacity: 0.42; transform: scaleX(0.94); }
+    to   { opacity: 0.82; transform: scaleX(1.02); }
+}
+
+.tf-lamp-shade-fastener::after {
+    position: absolute;
+    top: 1px;
+    left: 0;
+    width: 2px;
+    height: 1px;
+    content: "";
+    background: rgba(2, 12, 22, 0.85);
+    box-shadow: 0 0 1px rgba(255, 255, 255, 0.24);
+}
+
+.tf-lamp-handle::after {
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 5px;
+    height: 13px;
+    content: "";
+    transform: translateX(-50%);
+    border-right: 1px solid rgba(232, 248, 255, 0.33);
+    border-left: 1px solid rgba(0, 8, 18, 0.56);
+    border-radius: 1px;
+    background: linear-gradient(90deg, rgba(0, 214, 255, 0.10), rgba(2, 11, 20, 0.34));
+    pointer-events: none;
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-beam::before {
+    animation-duration: 3.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tf-lamp-beam::before {
+        animation: none !important;
+    }
+}
+
+
+/* ========================================================================== 
+   FINAL POLISH — invisible interaction target + premium idle lighting
+   The chain button occupies a tall drag zone. It must never render as a box.
+   ========================================================================== */
+
+.tf-lamp-overlay #tfLampChain,
+.tf-lamp-overlay #tfLampChain:focus,
+.tf-lamp-overlay #tfLampChain:focus-visible,
+.tf-lamp-overlay #tfLampChain:active {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    outline: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.tf-lamp-overlay #tfLampChain::before,
+.tf-lamp-overlay #tfLampChain::after {
+    content: none !important;
+    display: none !important;
+}
+
+.tf-lamp-overlay:focus {
+    outline: none;
+}
+
+/* Keyboard users get a small cue on the metal handle only, never around the
+   invisible drag surface. Mouse and touch interaction remain visually clean. */
+.tf-lamp-keyboard-navigation #tfLampChain:focus-visible {
+    outline: none !important;
+}
+
+.tf-lamp-keyboard-navigation #tfLampChain:focus-visible .tf-lamp-handle {
+    box-shadow:
+        0 0 0 2px rgba(0, 223, 255, 0.72),
+        0 0 0 5px rgba(0, 145, 255, 0.16),
+        0 0 16px rgba(0, 223, 255, 0.25),
+        inset 0 2px 4px rgba(255, 255, 255, 0.24),
+        0 4px 12px rgba(0, 0, 0, 0.50);
+}
+
+/* More dimensional idle scene: an extremely soft beam is present before the
+   pull, then the existing .tf-lamp-lit state drives the full light bloom. */
+.tf-lamp-beam {
+    opacity: 0.16;
+    transform: translate3d(-50%, 0, 0) scaleY(0.91);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(188, 251, 255, 0.13), transparent 22%),
+        linear-gradient(90deg,
+            transparent 0%,
+            rgba(0, 157, 255, 0.035) 18%,
+            transparent 34%,
+            transparent 66%,
+            rgba(0, 213, 255, 0.042) 84%,
+            transparent 100%),
+        linear-gradient(to bottom,
+            rgba(146, 250, 255, 0.20) 0%,
+            rgba(0, 211, 255, 0.12) 19%,
+            rgba(0, 151, 255, 0.065) 51%,
+            rgba(0, 93, 255, 0.025) 78%,
+            transparent 100%);
+}
+
+.tf-lamp-overlay:not(.tf-lamp-lit):not(.tf-lamp-reveal) .tf-lamp-underside {
+    animation: tf-lamp-optic-breath 4.6s ease-in-out infinite alternate;
+}
+
+@keyframes tf-lamp-optic-breath {
+    from {
+        filter: brightness(0.93);
+        box-shadow:
+            0 0 8px rgba(0, 208, 255, 0.22),
+            inset 0 1px 4px rgba(255, 255, 255, 0.66),
+            inset 0 -2px 4px rgba(0, 0, 0, 0.62);
+    }
+    to {
+        filter: brightness(1.08);
+        box-shadow:
+            0 0 14px rgba(0, 208, 255, 0.40),
+            0 0 26px rgba(0, 150, 255, 0.12),
+            inset 0 1px 4px rgba(255, 255, 255, 0.80),
+            inset 0 -2px 4px rgba(0, 0, 0, 0.62);
+    }
+}
+
+/* Precisely controlled metal glints; animate opacity only to avoid layout work. */
+.tf-lamp-shade-detail {
+    animation: tf-lamp-metal-edge-breathe 6.8s ease-in-out infinite alternate;
+}
+
+.tf-lamp-shade-detail--right {
+    animation-delay: -3.4s;
+}
+
+.tf-lamp-shade-fastener {
+    transition: box-shadow 520ms ease, border-color 520ms ease;
+}
+
+.tf-lamp-rim-index {
+    animation: tf-lamp-rim-signal 5.2s ease-in-out infinite alternate;
+}
+
+.tf-lamp-rim-index--right {
+    animation-delay: -2.6s;
+}
+
+@keyframes tf-lamp-metal-edge-breathe {
+    from { opacity: 0.38; }
+    to   { opacity: 0.82; }
+}
+
+@keyframes tf-lamp-rim-signal {
+    from { opacity: 0.36; }
+    to   { opacity: 0.94; }
+}
+
+/* Avoid expensive decorative motion while the chain is under direct control. */
+.tf-lamp-overlay.tf-lamp-dragging .tf-lamp-shade-detail,
+.tf-lamp-overlay.tf-lamp-dragging .tf-lamp-rim-index,
+.tf-lamp-overlay.tf-lamp-dragging .tf-lamp-underside {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tf-lamp-overlay:not(.tf-lamp-lit):not(.tf-lamp-reveal) .tf-lamp-underside,
+    .tf-lamp-shade-detail,
+    .tf-lamp-rim-index {
+        animation: none !important;
+    }
+}
+
+
+/* ========================================================================== 
+   PERFORMANCE PASS — LIGHTING WITHOUT CONTINUOUS SHADOW REPAINTS
+   Keeps the detailed lamp appearance while limiting effects that repeatedly
+   repaint large shadows or filters. Motion is concentrated on transform/opacity.
+   ========================================================================== */
+
+/* The fixture retains its layered metallic gradients; avoid animating a large
+   filtered group while the lamp gently sways. The shade keeps its static depth. */
+.tf-lamp-fixture {
+    filter: none;
+}
+
+/* The chain is narrow and very long. Its continuous drop-shadow filter adds
+   little visible detail but can trigger expensive repaints on mobile GPUs. */
+.tf-lamp-chain {
+    filter: none;
+}
+
+/* Keep the optic's dimensional base shadow static. Animate opacity only. */
+.tf-lamp-overlay:not(.tf-lamp-lit):not(.tf-lamp-reveal) .tf-lamp-underside {
+    filter: none;
+    box-shadow:
+        0 0 11px rgba(0, 208, 255,  0.30),
+        inset 0 1px 4px rgba(255, 255, 255, 0.72),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.62);
+    animation: tf-lamp-optic-breathe-efficient 4.6s ease-in-out infinite alternate;
+}
+
+@keyframes tf-lamp-optic-breathe-efficient {
+    from { opacity: 0.60; }
+    to   { opacity: 0.82; }
+}
+
+/* Pulling brightens the optic without running a filter on each frame. */
+.tf-lamp-overlay.tf-lamp-pulling .tf-lamp-underside {
+    filter: none;
+    opacity: 0.98;
+    box-shadow:
+        0 0 16px rgba(0, 229, 255, 0.46),
+        0 0 30px rgba(0, 157, 255, 0.22),
+        inset 0 0 8px rgba(255, 255, 255, 0.72);
+}
+
+/* Keep the line luminous without animating multiple box-shadow values. */
+.tf-lamp-hint::before {
+    box-shadow: 0 0 10px rgba(0, 223, 255, 0.42), 0 0 18px rgba(0, 138, 255, 0.14);
+    animation: tf-lamp-hint-opacity-efficient 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes tf-lamp-hint-opacity-efficient {
+    from { opacity: 0.64; }
+    to   { opacity: 1; }
+}
+
+/* Avoid keeping an unnecessary GPU layer reservation on every optical ring. */
+.tf-lamp-energy-ring {
+    will-change: auto;
+}
+
+/* On compact or coarse-pointer devices, reduce decorative motion overhead while
+   retaining the same layout, detailed drawing, and pull response. */
+@media (max-width: 700px), (pointer: coarse) {
+    .tf-lamp-energy-ring--outer { animation-duration: 24s; }
+    .tf-lamp-energy-ring--inner { animation-duration: 19s; }
+    .tf-lamp-scene::after { animation-duration: 42s; }
+    .tf-lamp-fixture { animation-duration: 10s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tf-lamp-overlay:not(.tf-lamp-lit):not(.tf-lamp-reveal) .tf-lamp-underside,
+    .tf-lamp-hint::before {
+        animation: none !important;
+    }
+}
+
+
+/* Activation glow stays smooth without interpolating large box-shadows. */
+.tf-lamp-underside {
+    filter: none;
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow:
+        0 0 11px rgba(0, 208, 255, 0.30),
+        inset 0 1px 4px rgba(255, 255, 255, 0.72),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.62);
+}
+
+.tf-lamp-overlay.tf-lamp-pulling .tf-lamp-underside,
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-underside {
+    filter: none;
+    box-shadow:
+        0 0 11px rgba(0, 208, 255, 0.30),
+        inset 0 1px 4px rgba(255, 255, 255, 0.72),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.62);
+}
+
+.tf-lamp-overlay.tf-lamp-pulling .tf-lamp-underside::before,
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-underside::before {
+    opacity: 1;
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-underside::before {
+    transform: scaleX(1.08);
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-underside::after {
+    box-shadow: 0 0 18px rgba(0, 220, 255, 0.28);
+}
+
+/* ========================================================================== 
+   OCTOBER 2026 FINAL PASS — QUICK REVEAL + RESPONSIVE PULL FEEDBACK
+
+   This override keeps the detailed lamp artwork but shortens the time between
+   a deliberate pull and the actual portal reveal. Only lightweight opacity
+   and transform transitions run during this final sequence.
+   ========================================================================== */
+
+.tf-lamp-overlay {
+    transition: background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tf-lamp-scene::before,
+.tf-lamp-scene::after {
+    transition: opacity 360ms ease;
+}
+
+.tf-lamp-fixture {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 380ms ease,
+                rotate 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tf-lamp-beam {
+    transition: opacity 340ms ease,
+                transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tf-lamp-vfx-canvas {
+    transition: opacity 300ms ease;
+}
+
+.tf-lamp-energy-ring {
+    transition: opacity 320ms ease, border-color 320ms ease;
+}
+
+.tf-lamp-hint {
+    transition: opacity 220ms ease, transform 260ms ease, color 220ms ease;
+}
+
+/* Pull distance now drives a restrained, real-time response before activation. */
+.tf-lamp-overlay.tf-lamp-pulling .tf-lamp-beam {
+    opacity: 0.54;
+    transform: translate3d(-50%, 0, 0) scaleY(1);
+    transition: opacity 100ms linear, transform 100ms linear;
+}
+
+.tf-lamp-overlay.tf-lamp-pulling .tf-lamp-energy-ring--outer {
+    opacity: 0.55;
+    border-top-color: rgba(0, 214, 255, 0.40);
+}
+
+.tf-lamp-overlay.tf-lamp-pulling .tf-lamp-energy-ring--inner {
+    opacity: 0.50;
+    border-top-color: rgba(99, 237, 255, 0.43);
+}
+
+.tf-lamp-overlay.tf-lamp-pulling .tf-lamp-optic-core {
+    opacity: 0.96;
+}
+
+.tf-lamp-overlay.tf-lamp-pulling .tf-lamp-handle {
+    transform: translateX(-50%) scale(1.035);
+}
+
+/* Do not spend time animating ambient loops once the reveal has begun. */
+.tf-lamp-overlay.tf-lamp-reveal .tf-lamp-scene::after,
+.tf-lamp-overlay.tf-lamp-reveal .tf-lamp-energy-ring,
+.tf-lamp-overlay.tf-lamp-reveal .tf-lamp-shade-detail,
+.tf-lamp-overlay.tf-lamp-reveal .tf-lamp-rim-index,
+.tf-lamp-overlay.tf-lamp-reveal .tf-lamp-hint::before {
+    animation-play-state: paused !important;
+}
+
+@media (max-width: 700px), (pointer: coarse) {
+    .tf-lamp-overlay.tf-lamp-pulling .tf-lamp-fixture {
+        animation-play-state: paused;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tf-lamp-overlay,
+    .tf-lamp-fixture,
+    .tf-lamp-beam,
+    .tf-lamp-vfx-canvas,
+    .tf-lamp-energy-ring,
+    .tf-lamp-hint,
+    .tf-lamp-scene::before,
+    .tf-lamp-scene::after {
+        animation: none !important;
+        transition-duration: 180ms !important;
+    }
+}
+
+
+/* ========================================================================== 
+   PERFORMANCE HANDOFF — PAUSE THE HIDDEN PORTAL, THEN REVEAL CLEANLY
+
+   The lamp previously ran its canvas again during the handoff while the page's
+   background animation and preview video were also running behind the overlay.
+   These rules remove that double workload and limit the handoff to compositor-
+   friendly opacity/transform changes.
+   ========================================================================== */
+
+/* Keep portal motion paused during the intro. The startup guard controls when
+   the underlying portal becomes visible; lamp.js also pauses preview videos. */
+body.tf-lamp-intro-active .background,
+body.tf-lamp-intro-active .background::before,
+body.tf-lamp-intro-active .background::after,
+body.tf-lamp-intro-active .site-header,
+body.tf-lamp-intro-active .site-header *,
+body.tf-lamp-intro-active .site-header *::before,
+body.tf-lamp-intro-active .site-header *::after,
+body.tf-lamp-intro-active .page-layout,
+body.tf-lamp-intro-active .page-layout *,
+body.tf-lamp-intro-active .page-layout *::before,
+body.tf-lamp-intro-active .page-layout *::after,
+body.tf-lamp-intro-active .footer,
+body.tf-lamp-intro-active .footer::before,
+body.tf-lamp-intro-active .footer::after {
+    animation-play-state: paused !important;
+}
+
+/* Do not animate full-screen color changes or heavy shadows on activation. */
+.tf-lamp-overlay {
+    transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.tf-lamp-fixture {
+    filter: none !important;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 220ms ease-out !important;
+}
+
+.tf-lamp-shade,
+.tf-lamp-chain {
+    filter: none !important;
+}
+
+.tf-lamp-energy-ring {
+    will-change: auto !important;
+}
+
+.tf-lamp-vfx-canvas {
+    transition: opacity 180ms linear !important;
+}
+
+/* As soon as the pull succeeds, stop all infinite lamp loops. The canvas is
+   frozen in its last frame; CSS provides the short activation flash. */
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-fixture,
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-scene::after,
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-energy-ring,
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-shade::before,
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-shade-detail,
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-rim-index,
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-hint::before {
+    animation: none !important;
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-scene::before {
+    transition: opacity 130ms ease-out !important;
+}
+
+.tf-lamp-overlay.tf-lamp-lit .tf-lamp-energy-ring {
+    transition: opacity 130ms ease-out, border-color 130ms ease-out !important;
+}
+
+/* Do not tween background-color: it repaints the full viewport. Fade just the
+   overlay layer, moving the lamp away on the same short transform timeline. */
+.tf-lamp-overlay.tf-lamp-reveal {
+    background-color: transparent !important;
+    background-image: none !important;
+    opacity: 0;
+    visibility: visible;
+    pointer-events: none;
+    transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.tf-lamp-overlay.tf-lamp-reveal .tf-lamp-fixture {
+    animation: none !important;
+    filter: none !important;
+    transform: translate3d(-50%, -108%, 0);
+    opacity: 0;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 220ms ease-out !important;
+}
+
+.tf-lamp-overlay.tf-lamp-reveal .tf-lamp-scene::before,
+.tf-lamp-overlay.tf-lamp-reveal .tf-lamp-scene::after,
+.tf-lamp-overlay.tf-lamp-reveal .tf-lamp-vfx-canvas,
+.tf-lamp-overlay.tf-lamp-reveal .tf-lamp-energy-ring,
+.tf-lamp-overlay.tf-lamp-reveal .tf-lamp-beam,
+.tf-lamp-overlay.tf-lamp-reveal .tf-lamp-hint {
+    opacity: 0 !important;
+    animation: none !important;
+    transition: opacity 160ms linear !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tf-lamp-overlay,
+    .tf-lamp-fixture,
+    .tf-lamp-beam,
+    .tf-lamp-vfx-canvas,
+    .tf-lamp-energy-ring,
+    .tf-lamp-hint,
+    .tf-lamp-scene::before,
+    .tf-lamp-scene::after {
+        animation: none !important;
+        transition-duration: 120ms !important;
+    }
+}

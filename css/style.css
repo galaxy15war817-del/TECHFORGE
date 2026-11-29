@@ -1,0 +1,1427 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #070B14;
+    color: #FFFFFF;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+header {
+    padding: 18px 8%;
+    background: #0D1422;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.08);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #00E5FF;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+nav a {
+    color: #8893A5;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.2s;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+nav a:hover,
+nav a.active {
+    color: #00E5FF;
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: none;
+    color: #00E5FF;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 0;
+}
+
+main {
+    flex: 1;
+}
+
+.hero {
+    min-height: 700px;
+    padding: 100px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.page,
+.activities {
+    padding: 80px 10%;
+}
+
+.page-heading {
+    max-width: 900px;
+    margin-bottom: 45px;
+}
+
+.page-description {
+    max-width: 800px;
+    margin-top: 20px;
+    color: #8893A5;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.system {
+    color: #00E5FF;
+    font-family: monospace;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: 55px;
+    line-height: 1.08;
+    letter-spacing: -1px;
+}
+
+h1 span,
+h2 span {
+    color: #00E5FF;
+}
+
+h2 {
+    line-height: 1.2;
+}
+
+h3 {
+    line-height: 1.3;
+}
+
+.intro,
+.card-text,
+.about-box p {
+    color: #8893A5;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+.intro {
+    max-width: 850px;
+    font-size: 18px;
+}
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 22px;
+    background: #00E5FF;
+    color: #070B14;
+    text-decoration: none;
+    transition: 0.2s;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border: 1px solid #00E5FF;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+}
+
+.button.outline {
+    background: #070B14;
+    color: #00E5FF;
+    border: 1px solid #00E5FF;
+}
+
+.button.outline:hover {
+    background: #00E5FF;
+    color: #070B14;
+}
+
+.platform-panel {
+    margin-top: 55px;
+    padding: 35px;
+    background: #0D1422;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+.platform-section {
+    padding: 35px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.platform-section:first-child {
+    padding-top: 0;
+}
+
+.platform-section:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.feature-card {
+    padding: 25px;
+    background: rgba(0, 229, 255, 0.02);
+    border: 1px solid rgba(0, 229, 255, 0.18);
+    transition: 0.2s;
+}
+
+.feature-card:hover {
+    border-color: #00E5FF;
+    transform: translateY(-3px);
+}
+
+.feature-card h3 {
+    margin-top: 12px;
+    font-size: 17px;
+}
+
+.feature-card p {
+    margin-top: 10px;
+    color: #8893A5;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.game-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 20px 25px;
+    margin-bottom: 30px;
+    background: #0D1422;
+    border-left: 2px solid #00E5FF;
+}
+
+.game-status > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.status-label {
+    color: #8893A5;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.game-status strong {
+    font-size: 14px;
+}
+
+.status-online {
+    color: #00E5FF;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.game-card {
+    min-width: 0;
+    padding: 30px;
+    background: #0D1422;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    transition: 0.2s;
+    display: flex;
+    flex-direction: column;
+    min-height: 330px;
+}
+
+.game-card:hover {
+    border-color: #00E5FF;
+    transform: translateY(-4px);
+}
+
+.game-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.number {
+    color: #00E5FF;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.game-status-tag {
+    padding: 5px 9px;
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    color: #00E5FF;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.game-card h3 {
+    font-size: 20px;
+}
+
+.game-type {
+    color: #00E5FF;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.game-card .card-text {
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.game-card-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.game-card-footer span {
+    color: #8893A5;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.play {
+    display: inline-block;
+    color: #00E5FF;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.play:hover {
+    color: #FFFFFF;
+}
+
+.games-info {
+    margin-top: 35px;
+    padding: 30px;
+    background: #0D1422;
+    border: 1px solid rgba(0, 229, 255, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.games-info h2 {
+    margin-top: 8px;
+    font-size: 28px;
+}
+
+.games-info p:not(.small-title) {
+    max-width: 700px;
+    color: #8893A5;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+.development-status {
+    min-width: 190px;
+    padding: 20px;
+    border-left: 1px solid rgba(0, 229, 255, 0.25);
+}
+
+.development-status span {
+    display: block;
+    color: #8893A5;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.development-status strong {
+    display: block;
+    margin-top: 8px;
+    color: #00E5FF;
+    font-size: 13px;
+}
+
+.small-title {
+    color: #00E5FF;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.back {
+    display: inline-block;
+    padding: 10px 15px;
+    margin: 10px;
+    background: #0D1422;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.back:hover {
+    background: #00E5FF;
+    color: #070B14;
+}
+
+.color-game {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px;
+    text-align: center;
+    background: #0D1422;
+    border: 1px solid #00E5FF;
+}
+
+.color-box {
+    width: 180px;
+    height: 180px;
+    margin: 30px auto;
+    background: #00E5FF;
+}
+
+footer {
+    padding: 20px 8%;
+    background: #0D1422;
+    color: #8893A5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    border-top: 1px solid rgba(0, 229, 255, 0.08);
+}
+
+footer span {
+    color: #00E5FF;
+}
+
+.developer-profile {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+    padding: 45px;
+    margin-top: 40px;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    background: #0D1422;
+}
+
+.profile-image-section {
+    text-align: center;
+}
+
+.image-frame {
+    width: 280px;
+    height: 330px;
+    margin: auto;
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    padding: 5px;
+}
+
+.image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.image-label {
+    margin-top: 18px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #00E5FF;
+}
+
+.profile-status {
+    margin-top: 15px;
+    color: #8893A5;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.profile-status span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #00E5FF;
+}
+
+.profile-details {
+    padding-right: 20px;
+}
+
+.profile-details h2 {
+    font-size: 42px;
+    margin: 8px 0 18px;
+}
+
+.line {
+    width: 100%;
+    height: 1px;
+    background: rgba(0, 229, 255, 0.3);
+    margin-bottom: 25px;
+}
+
+.info-list {
+    display: grid;
+    gap: 18px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.info-item span {
+    color: #8893A5;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.info-item strong {
+    color: #FFFFFF;
+    font-size: 13px;
+    text-align: right;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.skill {
+    border: 1px solid #00E5FF;
+    padding: 8px 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #00E5FF;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.about-box {
+    padding: 30px;
+    background: #0D1422;
+    border: 1px solid rgba(0, 229, 255, 0.18);
+}
+
+.about-box h2 {
+    margin-top: 8px;
+    font-size: 25px;
+}
+
+.about-box p {
+    font-size: 14px;
+}
+
+.about-box p + p {
+    margin-top: 15px;
+}
+
+.developer-role {
+    margin-top: 55px;
+}
+
+.section-heading {
+    max-width: 750px;
+}
+
+.section-heading h2 {
+    margin-top: 8px;
+    font-size: 30px;
+}
+
+.section-heading > p:last-child {
+    color: #8893A5;
+    margin-top: 12px;
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.role-item {
+    padding: 25px;
+    border: 1px solid rgba(0, 229, 255, 0.15);
+    background: #0D1422;
+    transition: 0.2s;
+}
+
+.role-item:hover {
+    border-color: #00E5FF;
+    transform: translateY(-3px);
+}
+
+.role-number {
+    color: #00E5FF;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.role-item h3 {
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+.role-item p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #8893A5;
+}
+
+.developer-focus {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.developer-focus h2 {
+    margin-top: 8px;
+    font-size: 30px;
+}
+
+.focus-list {
+    display: grid;
+    gap: 10px;
+}
+
+.focus-list div {
+    padding: 12px 15px;
+    border: 1px solid rgba(0, 229, 255, 0.12);
+    color: #FFFFFF;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.focus-list span {
+    color: #00E5FF;
+    margin-right: 12px;
+}
+
+.account-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-left: 25px;
+    padding: 6px 10px 6px 6px;
+    background: transparent;
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.account-button:hover {
+    border-color: #00E5FF;
+}
+
+.account-avatar-small {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #070B14;
+    border: 1px solid #00E5FF;
+    color: #00E5FF;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.account-avatar-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.account-name-small {
+    color: #FFFFFF;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.account-button .arrow {
+    color: #8893A5;
+    font-size: 10px;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 11, 20, 0.88);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 5000;
+    overflow-y: auto;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.account-modal {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px;
+    background: #0D1422;
+    border: 1px solid #00E5FF;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.account-modal h2 {
+    margin-top: 15px;
+    font-size: 34px;
+}
+
+.account-modal > p:not(.small-title) {
+    color: #8893A5;
+    margin-top: 8px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    width: 35px;
+    height: 35px;
+    background: transparent;
+    border: none;
+    color: #8893A5;
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: #00E5FF;
+}
+
+.auth-form {
+    margin-top: 30px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #FFFFFF;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    background: #070B14;
+    color: #FFFFFF;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    outline: none;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #00E5FF;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #8893A5;
+}
+
+.form-error {
+    margin-top: 8px;
+    color: #00E5FF;
+    font-size: 12px;
+}
+
+.auth-switch {
+    margin-top: 20px;
+    color: #8893A5;
+    font-size: 14px;
+}
+
+.auth-switch button {
+    background: none;
+    border: none;
+    color: #00E5FF;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.auth-switch button:hover {
+    color: #FFFFFF;
+}
+
+.account-avatar {
+    width: 90px;
+    height: 90px;
+    margin: 25px auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #070B14;
+    border: 1px solid #00E5FF;
+    color: #00E5FF;
+    font-size: 26px;
+    font-weight: bold;
+    border-radius: 50%;
+}
+
+.account-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.account-user-name {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.account-user-email {
+    text-align: center;
+    color: #8893A5;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.account-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.account-details div {
+    padding: 15px 10px;
+    background: #070B14;
+    border: 1px solid rgba(0, 229, 255, 0.12);
+    text-align: center;
+}
+
+.account-details span {
+    display: block;
+    color: #8893A5;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.account-details strong {
+    display: block;
+    margin-top: 6px;
+    color: #00E5FF;
+    font-size: 14px;
+}
+
+.account-actions {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.account-actions .button {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+}
+
+.profile-editor {
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.profile-editor-title {
+    color: #00E5FF;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.avatar-upload {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.avatar-upload .account-avatar {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.file-button {
+    display: inline-block;
+    padding: 10px 14px;
+    border: 1px solid rgba(0, 229, 255, 0.4);
+    color: #00E5FF;
+    background: #070B14;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.file-button:hover {
+    background: #00E5FF;
+    color: #070B14;
+}
+
+.file-button input {
+    display: none;
+}
+
+.profile-menu {
+    position: absolute;
+    top: 65px;
+    right: 8%;
+    width: 240px;
+    padding: 10px;
+    background: #0D1422;
+    border: 1px solid #00E5FF;
+    display: none;
+    z-index: 2000;
+}
+
+.profile-menu.show {
+    display: block;
+}
+
+.profile-menu a,
+.profile-menu button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.profile-menu a:hover,
+.profile-menu button:hover {
+    background: #070B14;
+    color: #00E5FF;
+}
+
+.login-required {
+    display: inline-block;
+    padding: 10px 15px;
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    color: #8893A5;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.locked-game {
+    position: relative;
+}
+
+.locked-game .play {
+    opacity: 0.65;
+}
+
+.locked-game .play:hover {
+    opacity: 1;
+}
+
+@media (max-width: 1000px) {
+    .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .role-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .developer-profile {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 800px) {
+    .hero {
+        min-height: 600px;
+    }
+
+    .developer-profile {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 30px 20px;
+    }
+
+    .profile-details {
+        padding-right: 0;
+    }
+
+    .profile-details h2 {
+        font-size: 32px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .developer-focus {
+        grid-template-columns: 1fr;
+    }
+
+    .games-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .development-status {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid rgba(0, 229, 255, 0.25);
+        padding-left: 0;
+        padding-top: 20px;
+    }
+
+    .account-button {
+        margin-left: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 18px 7%;
+        position: relative;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 67px;
+        right: 7%;
+        width: 190px;
+        padding: 10px;
+        background: #0D1422;
+        border: 1px solid #00E5FF;
+        z-index: 2000;
+        flex-direction: column;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    nav a {
+        display: block;
+        margin: 0;
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .account-button {
+        margin: 10px 0 0;
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .hero,
+    .page,
+    .activities {
+        padding: 50px 7%;
+    }
+
+    h1 {
+        font-size: 40px;
+        line-height: 1.15;
+    }
+
+    .intro,
+    .card-text {
+        font-size: 16px;
+    }
+
+    .page-description {
+        font-size: 15px;
+    }
+
+    .buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .button {
+        width: 100%;
+        text-align: center;
+        margin-right: 0;
+    }
+
+    .platform-panel {
+        padding: 20px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-card {
+        min-height: 300px;
+        padding: 22px;
+    }
+
+    .game-status {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .game-card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .games-info {
+        padding: 22px;
+    }
+
+    .games-info h2 {
+        font-size: 24px;
+    }
+
+    .developer-profile {
+        grid-template-columns: 1fr;
+        padding: 25px 15px;
+    }
+
+    .profile-details {
+        padding: 0;
+    }
+
+    .profile-details h2 {
+        font-size: 30px;
+    }
+
+    .info-item {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .info-item strong {
+        text-align: left;
+    }
+
+    .role-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .developer-focus {
+        padding: 22px;
+    }
+
+    .account-modal {
+        padding: 30px 22px;
+        max-height: 92vh;
+    }
+
+    .account-modal h2 {
+        font-size: 28px;
+    }
+
+    .account-details {
+        grid-template-columns: 1fr;
+    }
+
+    .avatar-upload {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-menu {
+        top: 67px;
+        right: 7%;
+        width: 220px;
+    }
+
+    footer {
+        display: block;
+        padding: 25px 7%;
+        margin-top: auto;
+    }
+
+    footer p {
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 400px) {
+    .image-frame {
+        width: 210px;
+        height: 260px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .game-card,
+    .about-box {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .account-modal {
+        padding: 25px 18px;
+    }
+
+    .account-modal h2 {
+        font-size: 24px;
+    }
+}
+
+
+#loginModal,
+#registerModal {
+    background: rgba(3, 7, 17, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    animation: tfAuthBackdropIn 0.28s ease both;
+}
+
+#loginModal .account-modal,
+#registerModal .account-modal {
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+    max-width: 480px;
+    border: 1px solid rgba(0, 229, 255, 0.55);
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        #101e31,
+        #0b1220 55%,
+        #070b14
+    );
+    box-shadow:
+        0 26px 90px rgba(0, 0, 0, 0.55),
+        0 0 40px rgba(0, 229, 255, 0.12);
+    animation: tfAuthCardIn 0.48s
+        cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#loginModal .account-modal::before,
+#registerModal .account-modal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle at 90% 8%,
+            rgba(0, 229, 255, 0.16),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 5% 95%,
+            rgba(24, 89, 200, 0.12),
+            transparent 38%
+        );
+    animation: tfAuthAmbient 8s ease-in-out infinite alternate;
+}
+
+#loginModal .form-group input,
+#registerModal .form-group input {
+    border-radius: 10px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+#loginModal .form-group input:focus,
+#registerModal .form-group input:focus {
+    border-color: #00e5ff;
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12),
+                0 0 20px rgba(0, 229, 255, 0.09);
+}
+
+#loginModal .auth-form button[type="submit"],
+#registerModal .auth-form button[type="submit"] {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 10px;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#loginModal .auth-form button[type="submit"]:hover,
+#registerModal .auth-form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 229, 255, 0.16);
+}
+
+#loginModal .auth-form button[type="submit"]:active,
+#registerModal .auth-form button[type="submit"]:active {
+    transform: translateY(0) scale(0.99);
+}
+
+/* The card entrance animation */
+@keyframes tfAuthBackdropIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes tfAuthCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes tfAuthAmbient {
+    from {
+        opacity: 0.65;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #loginModal,
+    #registerModal,
+    #loginModal .account-modal,
+    #registerModal .account-modal,
+    #loginModal .account-modal::before,
+    #registerModal .account-modal::before {
+        animation: none !important;
+    }
+
+    #loginModal .form-group input,
+    #registerModal .form-group input,
+    #loginModal .auth-form button[type="submit"],
+    #registerModal .auth-form button[type="submit"] {
+        transition: none !important;
+    }
+}
+

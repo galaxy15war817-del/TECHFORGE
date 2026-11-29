@@ -1,0 +1,966 @@
+
+/* =====================================================
+   TECHFORGE AI — SHARED CHATBOT
+   Responsive design for desktop, tablet and mobile.
+===================================================== */
+
+.tf-ai-widget,
+.tf-ai-widget * {
+    box-sizing: border-box;
+}
+
+.tf-ai-widget {
+    --tf-ai-bg: #07111F;
+    --tf-ai-panel: #0B1728;
+    --tf-ai-panel-soft: #102139;
+    --tf-ai-input: #081426;
+    --tf-ai-text: #F5F9FF;
+    --tf-ai-muted: #A5B8D0;
+    --tf-ai-border: rgba(0, 205, 255, 0.25);
+    --tf-ai-accent: #00CFFF;
+    --tf-ai-blue: #087CFF;
+    --tf-ai-user: #075EDB;
+    --tf-ai-shadow: rgba(0, 0, 0, 0.48);
+
+    position: relative;
+    z-index: 99999;
+
+    color: var(--tf-ai-text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.tf-ai-widget button,
+.tf-ai-widget input,
+.tf-ai-widget textarea {
+    font: inherit;
+}
+
+.tf-ai-widget button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tf-ai-widget button:focus-visible,
+.tf-ai-widget input:focus-visible {
+    outline: 2px solid var(--tf-ai-accent);
+    outline-offset: 3px;
+}
+
+.tf-ai-widget button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+/* =====================================================
+   FLOATING ROBOT LAUNCHER
+===================================================== */
+
+.tf-ai-launcher {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+
+    display: grid;
+    place-items: center;
+
+    width: 70px;
+    height: 70px;
+    padding: 5px;
+
+    border: 1px solid rgba(0, 220, 255, 0.78);
+    border-radius: 50%;
+
+    color: #FFFFFF;
+    background:
+        radial-gradient(
+            circle at 35% 25%,
+            #173F6D,
+            #071426 72%
+        );
+
+    box-shadow:
+        0 0 0 5px rgba(0, 174, 255, 0.08),
+        0 0 25px rgba(0, 175, 255, 0.32),
+        0 10px 30px rgba(0, 0, 0, 0.38);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.tf-ai-launcher:hover {
+    transform: translateY(-4px) scale(1.035);
+
+    border-color: #FFFFFF;
+
+    box-shadow:
+        0 0 0 7px rgba(0, 174, 255, 0.09),
+        0 0 36px rgba(0, 205, 255, 0.45),
+        0 14px 35px rgba(0, 0, 0, 0.4);
+}
+
+.tf-ai-launcher:active {
+    transform: scale(0.97);
+}
+
+.tf-ai-launcher img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    background: #07111F;
+}
+
+.tf-ai-launcher-ring {
+    position: absolute;
+    inset: -6px;
+
+    border: 1px solid rgba(0, 205, 255, 0.40);
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    animation: tf-ai-ring 3s ease-in-out infinite;
+}
+
+@keyframes tf-ai-ring {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.98);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+.tf-ai-launcher-dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+
+    width: 13px;
+    height: 13px;
+
+    border: 2px solid #07111F;
+    border-radius: 50%;
+
+    background: #39E6B2;
+    box-shadow: 0 0 9px rgba(57, 230, 178, 0.65);
+}
+
+.tf-ai-launcher[aria-expanded="true"] {
+    transform: scale(0.94);
+}
+
+.tf-ai-launcher-label {
+    position: absolute;
+    right: 83px;
+    bottom: 15px;
+
+    width: max-content;
+    max-width: 190px;
+    padding: 10px 13px;
+
+    border: 1px solid var(--tf-ai-border);
+    border-radius: 10px;
+
+    color: #F5F9FF;
+    background: #0B1728;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(5px);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.tf-ai-launcher:hover .tf-ai-launcher-label {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* =====================================================
+   CHAT WINDOW
+===================================================== */
+
+.tf-ai-panel {
+    position: fixed;
+    right: 24px;
+    bottom: 108px;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 390px;
+    max-width: calc(100vw - 32px);
+
+    height: 570px;
+    max-height: calc(100vh - 140px);
+    max-height: calc(100dvh - 140px);
+
+    overflow: hidden;
+
+    border: 1px solid rgba(0, 205, 255, 0.40);
+    border-radius: 19px;
+
+    color: var(--tf-ai-text);
+    background: var(--tf-ai-bg);
+
+    box-shadow:
+        0 25px 85px var(--tf-ai-shadow),
+        0 0 35px rgba(0, 135, 255, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(15px) scale(0.975);
+    transform-origin: bottom right;
+
+    transition:
+        opacity 0.23s ease,
+        transform 0.23s ease,
+        visibility 0.23s ease;
+
+    isolation: isolate;
+}
+
+.tf-ai-panel.tf-ai-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0) scale(1);
+}
+
+/* =====================================================
+   CHAT HEADER
+===================================================== */
+
+.tf-ai-header {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    min-height: 72px;
+    padding: 13px 15px;
+
+    border-bottom: 1px solid var(--tf-ai-border);
+
+    background:
+        linear-gradient(
+            115deg,
+            rgba(0, 135, 255, 0.13),
+            transparent 68%
+        ),
+        var(--tf-ai-panel);
+}
+
+.tf-ai-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    min-width: 0;
+}
+
+.tf-ai-avatar {
+    display: grid;
+    flex: 0 0 42px;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+    overflow: hidden;
+
+    border: 1px solid rgba(0, 205, 255, 0.45);
+    border-radius: 13px;
+
+    background: #071426;
+
+    box-shadow: 0 0 15px rgba(0, 160, 255, 0.12);
+}
+
+.tf-ai-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tf-ai-heading {
+    min-width: 0;
+}
+
+.tf-ai-heading strong {
+    display: block;
+
+    overflow: hidden;
+
+    color: var(--tf-ai-text);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tf-ai-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-top: 5px;
+
+    color: var(--tf-ai-muted);
+    font-size: 10px;
+}
+
+.tf-ai-status-dot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+
+    border-radius: 50%;
+    background: #3CE4B0;
+}
+
+.tf-ai-header-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 4px;
+}
+
+.tf-ai-icon-button {
+    display: grid;
+    place-items: center;
+
+    width: 35px;
+    height: 35px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    color: var(--tf-ai-muted);
+    background: transparent;
+
+    font-size: 19px;
+    line-height: 1;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.tf-ai-icon-button:hover {
+    color: var(--tf-ai-accent);
+    border-color: var(--tf-ai-border);
+    background: rgba(0, 190, 255, 0.07);
+}
+
+/* =====================================================
+   CONVERSATION AREA
+===================================================== */
+
+.tf-ai-messages {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 17px;
+
+    min-height: 0;
+    padding: 19px 14px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+    scrollbar-color: rgba(0, 195, 255, 0.35) transparent;
+    scrollbar-width: thin;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(0, 115, 255, 0.05),
+            transparent 60%
+        ),
+        var(--tf-ai-bg);
+
+    scroll-behavior: smooth;
+}
+
+.tf-ai-welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 13px 8px 7px;
+    text-align: center;
+}
+
+.tf-ai-welcome img {
+    display: block;
+
+    width: 82px;
+    height: 82px;
+    margin-bottom: 16px;
+
+    border: 1px solid var(--tf-ai-border);
+    border-radius: 50%;
+
+    background: #071426;
+    object-fit: cover;
+
+    box-shadow:
+        0 0 0 6px rgba(0, 185, 255, 0.035),
+        0 0 28px rgba(0, 165, 255, 0.14);
+}
+
+.tf-ai-welcome h3 {
+    margin: 0 0 9px;
+
+    color: var(--tf-ai-text);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.35px;
+}
+
+.tf-ai-welcome p {
+    max-width: 280px;
+    margin: 0;
+
+    color: var(--tf-ai-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.tf-ai-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    margin-top: 17px;
+}
+
+.tf-ai-suggestion {
+    max-width: 100%;
+    padding: 9px 11px;
+
+    border: 1px solid var(--tf-ai-border);
+    border-radius: 10px;
+
+    color: var(--tf-ai-text);
+    background: var(--tf-ai-panel);
+
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: left;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.tf-ai-suggestion:hover {
+    border-color: var(--tf-ai-accent);
+    background: var(--tf-ai-panel-soft);
+    transform: translateY(-1px);
+}
+
+/* =====================================================
+   CHAT MESSAGES
+===================================================== */
+
+.tf-ai-message {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+
+    animation: tf-ai-message-in 0.25s ease both;
+}
+
+@keyframes tf-ai-message-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tf-ai-message.tf-ai-user {
+    justify-content: flex-end;
+}
+
+.tf-ai-message-avatar {
+    display: grid;
+    flex: 0 0 27px;
+    place-items: center;
+
+    width: 27px;
+    height: 27px;
+    overflow: hidden;
+
+    border: 1px solid var(--tf-ai-border);
+    border-radius: 9px;
+
+    background: #071426;
+}
+
+.tf-ai-message-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tf-ai-bubble {
+    max-width: 82%;
+    min-width: 0;
+    padding: 11px 12px;
+
+    border: 1px solid rgba(145, 175, 215, 0.13);
+    border-radius: 13px 13px 13px 4px;
+
+    color: var(--tf-ai-text);
+    background: var(--tf-ai-panel-soft);
+
+    font-size: 12px;
+    line-height: 1.75;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.tf-ai-user .tf-ai-bubble {
+    border-color: rgba(45, 145, 255, 0.24);
+    border-radius: 13px 13px 4px 13px;
+
+    color: #FFFFFF;
+    background: var(--tf-ai-user);
+}
+
+.tf-ai-message-time {
+    display: block;
+    margin-top: 6px;
+
+    color: var(--tf-ai-muted);
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.tf-ai-user .tf-ai-message-time {
+    color: rgba(255, 255, 255, 0.72);
+    text-align: right;
+}
+
+/* =====================================================
+   TYPING INDICATOR
+===================================================== */
+
+.tf-ai-typing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding-left: 35px;
+}
+
+.tf-ai-typing-bubble {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    min-height: 36px;
+    padding: 0 12px;
+
+    border: 1px solid var(--tf-ai-border);
+    border-radius: 12px;
+
+    background: var(--tf-ai-panel);
+}
+
+.tf-ai-typing-bubble span {
+    display: block;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: var(--tf-ai-accent);
+
+    animation: tf-ai-dot 1s ease-in-out infinite;
+}
+
+.tf-ai-typing-bubble span:nth-child(2) {
+    animation-delay: 0.13s;
+}
+
+.tf-ai-typing-bubble span:nth-child(3) {
+    animation-delay: 0.26s;
+}
+
+@keyframes tf-ai-dot {
+    0%, 60%, 100% {
+        opacity: 0.4;
+        transform: translateY(0);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translateY(-4px);
+    }
+}
+
+/* =====================================================
+   COMPOSER / MESSAGE INPUT
+===================================================== */
+
+.tf-ai-composer {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-end;
+    gap: 9px;
+
+    padding: 12px;
+
+    border-top: 1px solid var(--tf-ai-border);
+    background: var(--tf-ai-panel);
+}
+
+.tf-ai-input-wrap {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 46px;
+    padding: 0 12px;
+
+    border: 1px solid var(--tf-ai-border);
+    border-radius: 12px;
+
+    background: var(--tf-ai-input);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.tf-ai-input-wrap:focus-within {
+    border-color: var(--tf-ai-accent);
+
+    box-shadow:
+        0 0 0 3px rgba(0, 190, 255, 0.055),
+        0 0 16px rgba(0, 160, 255, 0.07);
+}
+
+.tf-ai-input {
+    display: block;
+    flex: 1 1 auto;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    max-height: 110px;
+    padding: 11px 0;
+
+    resize: none;
+    overflow-y: auto;
+
+    border: 0;
+    outline: none;
+
+    color: var(--tf-ai-text);
+    background: transparent;
+
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.tf-ai-input::placeholder {
+    color: var(--tf-ai-muted);
+    opacity: 0.8;
+}
+
+.tf-ai-send {
+    display: grid;
+    flex: 0 0 44px;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    border: 1px solid rgba(0, 215, 255, 0.52);
+    border-radius: 12px;
+
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #008DFF, #00CFFF);
+
+    box-shadow: 0 4px 15px rgba(0, 145, 255, 0.17);
+
+    font-size: 21px;
+    line-height: 1;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.tf-ai-send:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(0, 145, 255, 0.28);
+}
+
+.tf-ai-send:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.tf-ai-footer {
+    flex: 0 0 auto;
+
+    padding: 0 12px 11px;
+
+    color: var(--tf-ai-muted);
+    background: var(--tf-ai-panel);
+
+    font-size: 9px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* =====================================================
+   LIGHT MODE
+   JS adds .tf-ai-light to .tf-ai-widget.
+===================================================== */
+
+.tf-ai-widget.tf-ai-light {
+    --tf-ai-bg: #F4F8FD;
+    --tf-ai-panel: #FFFFFF;
+    --tf-ai-panel-soft: #E8F2FF;
+    --tf-ai-input: #F7FAFF;
+    --tf-ai-text: #172B45;
+    --tf-ai-muted: #667D98;
+    --tf-ai-border: rgba(0, 112, 220, 0.21);
+    --tf-ai-accent: #087CFF;
+    --tf-ai-blue: #087CFF;
+    --tf-ai-user: #087CFF;
+    --tf-ai-shadow: rgba(28, 55, 90, 0.19);
+}
+
+.tf-ai-widget.tf-ai-light .tf-ai-launcher {
+    border-color: #087CFF;
+    box-shadow:
+        0 0 0 5px rgba(8, 124, 255, 0.07),
+        0 0 22px rgba(8, 124, 255, 0.21),
+        0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.tf-ai-widget.tf-ai-light .tf-ai-launcher-label {
+    color: #172B45;
+    background: #FFFFFF;
+}
+
+.tf-ai-widget.tf-ai-light .tf-ai-panel {
+    border-color: rgba(0, 112, 220, 0.27);
+
+    background: var(--tf-ai-bg);
+
+    box-shadow:
+        0 24px 70px rgba(28, 55, 90, 0.17),
+        0 0 22px rgba(0, 112, 220, 0.07);
+}
+
+.tf-ai-widget.tf-ai-light .tf-ai-header {
+    background: #FFFFFF;
+}
+
+.tf-ai-widget.tf-ai-light .tf-ai-messages {
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(8, 124, 255, 0.04),
+            transparent 60%
+        ),
+        var(--tf-ai-bg);
+}
+
+.tf-ai-widget.tf-ai-light .tf-ai-avatar,
+.tf-ai-widget.tf-ai-light .tf-ai-message-avatar {
+    background: #E7F3FF;
+}
+
+.tf-ai-widget.tf-ai-light .tf-ai-bubble {
+    border-color: rgba(60, 100, 145, 0.13);
+    background: #E8F2FF;
+}
+
+.tf-ai-widget.tf-ai-light .tf-ai-user .tf-ai-bubble {
+    color: #FFFFFF;
+    border-color: rgba(8, 124, 255, 0.25);
+    background: #087CFF;
+}
+
+.tf-ai-widget.tf-ai-light .tf-ai-user .tf-ai-message-time {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.tf-ai-widget.tf-ai-light .tf-ai-suggestion {
+    background: #FFFFFF;
+}
+
+.tf-ai-widget.tf-ai-light .tf-ai-suggestion:hover {
+    background: #E8F2FF;
+}
+
+.tf-ai-widget.tf-ai-light .tf-ai-input-wrap {
+    background: #F7FAFF;
+}
+
+.tf-ai-widget.tf-ai-light .tf-ai-footer {
+    background: #FFFFFF;
+}
+
+/* =====================================================
+   TABLETS AND SMALLER SCREENS
+===================================================== */
+
+@media (max-width: 600px) {
+    .tf-ai-launcher {
+        right: 16px;
+        bottom: 17px;
+
+        width: 62px;
+        height: 62px;
+    }
+
+    .tf-ai-launcher-label {
+        display: none;
+    }
+
+    .tf-ai-panel {
+        right: 12px;
+        bottom: 91px;
+
+        width: min(390px, calc(100vw - 24px));
+
+        height: min(590px, calc(100vh - 110px));
+        height: min(590px, calc(100dvh - 110px));
+
+        max-height: calc(100vh - 110px);
+        max-height: calc(100dvh - 110px);
+
+        border-radius: 17px;
+        transform-origin: bottom right;
+    }
+
+    .tf-ai-panel.tf-ai-open {
+        transform: translateY(0) scale(1);
+    }
+
+    .tf-ai-header {
+        min-height: 65px;
+        padding: 11px 12px;
+    }
+
+    .tf-ai-messages {
+        padding: 16px 11px;
+    }
+
+    .tf-ai-welcome img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .tf-ai-welcome h3 {
+        font-size: 18px;
+    }
+
+    .tf-ai-composer {
+        padding: 10px;
+    }
+
+    .tf-ai-footer {
+        padding-bottom: 9px;
+    }
+}
+
+/* =====================================================
+   VERY SMALL PHONES
+===================================================== */
+
+@media (max-width: 360px) {
+    .tf-ai-launcher {
+        right: 12px;
+        bottom: 12px;
+
+        width: 56px;
+        height: 56px;
+    }
+
+    .tf-ai-panel {
+        right: 8px;
+        bottom: 77px;
+
+        width: calc(100vw - 16px);
+        max-height: calc(100dvh - 90px);
+    }
+
+    .tf-ai-heading strong {
+        font-size: 12px;
+    }
+
+    .tf-ai-bubble {
+        max-width: 86%;
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+}
+
+/* =====================================================
+   REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .tf-ai-widget *,
+    .tf-ai-widget *::before,
+    .tf-ai-widget *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

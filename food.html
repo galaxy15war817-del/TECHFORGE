@@ -1,0 +1,5224 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script id="techforge-theme-boot">
+(function () {
+    "use strict";
+    var savedTheme = "dark";
+    try { savedTheme = localStorage.getItem("techforgeTheme") === "light" ? "light" : "dark"; }
+    catch (error) { savedTheme = "dark"; }
+    document.documentElement.classList.toggle("tf-light-theme", savedTheme === "light");
+    document.documentElement.setAttribute("data-tf-theme", savedTheme);
+})();
+</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TECH BITE Food Ordering System</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #050b14;
+    color: #ffffff;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(5, 11, 20, 0.96);
+    border-bottom: 1px solid #12304a;
+    backdrop-filter: blur(12px);
+}
+
+.header-inner {
+    width: min(1200px, calc(100% - 30px));
+    min-height: 78px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 12px;
+    border: 1px solid #17486a;
+    background: #08131f;
+    padding: 5px;
+}
+
+.brand-fallback {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    border: 1px solid #00d9ff;
+    color: #00d9ff;
+    font-weight: bold;
+    font-size: 20px;
+    background: #08131f;
+}
+
+.brand-name {
+    margin: 0;
+    font-size: 21px;
+    letter-spacing: 1.5px;
+}
+
+.brand-subtitle {
+    margin: 4px 0 0;
+    color: #6e8ca5;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+}
+
+.cart-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border: 1px solid #164363;
+    border-radius: 30px;
+    background: #091522;
+    color: #b8d9eb;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.cart-count {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #00d9ff;
+    color: #031018;
+}
+
+/* ADDED: TECHFORGE NAVIGATION */
+
+.header-navigation {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.header-navigation nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.header-navigation nav a {
+    color: #8299ad;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.header-navigation nav a:hover {
+    color: #00d9ff;
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: none;
+    color: #00d9ff;
+    font-size: 28px;
+    line-height: 1;
+    padding: 5px;
+}
+
+main {
+    width: min(1200px, calc(100% - 30px));
+    margin: 35px auto 70px;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 270px;
+    display: flex;
+    align-items: center;
+    padding: 42px;
+    border: 1px solid #12304a;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 85% 25%, rgba(0, 217, 255, 0.16), transparent 30%),
+        radial-gradient(circle at 15% 100%, rgba(0, 113, 181, 0.12), transparent 35%),
+        #08111d;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.hero-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    color: #00d9ff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 0.98;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: #00d9ff;
+}
+
+.hero p {
+    max-width: 650px;
+    color: #8299ad;
+    line-height: 1.7;
+    margin: 20px 0 0;
+    font-size: 14px;
+}
+
+.hero-line {
+    width: 80px;
+    height: 3px;
+    margin-top: 24px;
+    background: #00d9ff;
+    border-radius: 5px;
+    box-shadow: 0 0 16px rgba(0, 217, 255, 0.6);
+}
+
+.section {
+    margin-top: 42px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.section-heading p {
+    margin: 0;
+    color: #607b91;
+    font-size: 12px;
+}
+
+.section-title-mark {
+    color: #00d9ff;
+    margin-right: 7px;
+}
+
+.category-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.category-button {
+    padding: 9px 13px;
+    border: 1px solid #164363;
+    border-radius: 20px;
+    background: #091522;
+    color: #8ba2b3;
+    font-size: 11px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.category-button:hover {
+    border-color: #00d9ff;
+    color: #00d9ff;
+}
+
+.category-button.active {
+    border-color: #00d9ff;
+    background: #082030;
+    color: #00d9ff;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.menu-card {
+    overflow: hidden;
+    border: 1px solid #12304a;
+    border-radius: 17px;
+    background: #09131f;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    transition: 0.2s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    border-color: #00a9d1;
+    box-shadow: 0 15px 35px rgba(0, 217, 255, 0.09);
+}
+
+.menu-card.hidden {
+    display: none;
+}
+
+.image-wrap {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+    background: #07101a;
+}
+
+.food-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.menu-card:hover .food-image {
+    transform: scale(1.04);
+}
+
+.category-badge {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    padding: 6px 9px;
+    border: 1px solid rgba(0, 217, 255, 0.45);
+    border-radius: 20px;
+    background: rgba(5, 11, 20, 0.85);
+    color: #00d9ff;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+}
+
+.menu-info {
+    padding: 18px;
+}
+
+.menu-top {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.menu-info h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.menu-price {
+    color: #00d9ff;
+    font-size: 16px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.menu-info p {
+    min-height: 38px;
+    margin: 10px 0 0;
+    color: #71879a;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.select-item {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    border: 1px solid #164363;
+    border-radius: 9px;
+    background: #0b1927;
+    color: #d9f5ff;
+    font-weight: bold;
+    font-size: 12px;
+    transition: 0.2s ease;
+}
+
+.select-item:hover {
+    border-color: #00d9ff;
+    background: #0d2232;
+    color: #00d9ff;
+}
+
+.free-badge {
+    color: #68e8a3;
+}
+
+.family-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.family-card .image-wrap {
+    height: 220px;
+}
+
+.order-panel {
+    margin-top: 45px;
+    border: 1px solid #174363;
+    border-radius: 22px;
+    background: #08121e;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.order-header {
+    padding: 25px 27px;
+    border-bottom: 1px solid #12304a;
+    background: #091725;
+}
+
+.order-header h2 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.order-header p {
+    margin: 7px 0 0;
+    color: #71879a;
+    font-size: 12px;
+}
+
+.order-body {
+    padding: 27px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 150px 145px;
+    gap: 14px;
+    align-items: end;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: #a7bac9;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+input,
+select {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 12px;
+    border: 1px solid #1b3a52;
+    border-radius: 9px;
+    outline: none;
+    background: #050d16;
+    color: white;
+    font-size: 13px;
+}
+
+input::placeholder {
+    color: #536a7d;
+}
+
+input:focus,
+select:focus {
+    border-color: #00d9ff;
+    box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.08);
+}
+
+option,
+optgroup {
+    background: #09131f;
+    color: white;
+}
+
+.add-button,
+.payment-button,
+.print-button,
+.clear-button {
+    min-height: 44px;
+    border-radius: 9px;
+    padding: 10px 13px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.add-button {
+    background: #00d9ff;
+    color: #031018;
+}
+
+.add-button:hover {
+    background: #4be6ff;
+    box-shadow: 0 0 18px rgba(0, 217, 255, 0.2);
+}
+
+.order-table-wrapper {
+    overflow-x: auto;
+    margin-top: 25px;
+    border: 1px solid #12304a;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #122b40;
+}
+
+th {
+    background: #0b1927;
+    color: #6e91a8;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+td {
+    color: #dce8ef;
+    font-size: 13px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.empty-order {
+    text-align: center;
+    padding: 35px;
+    color: #536a7d;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.quantity-button {
+    width: 29px;
+    height: 29px;
+    border: 1px solid #164363;
+    border-radius: 7px;
+    background: #071521;
+    color: #00d9ff;
+    font-weight: bold;
+}
+
+.quantity-button:hover {
+    border-color: #00d9ff;
+}
+
+.remove-button {
+    padding: 7px 9px;
+    border: 1px solid #402b32;
+    border-radius: 7px;
+    background: #170e13;
+    color: #ff8585;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.remove-button:hover {
+    background: #28151b;
+}
+
+.total-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+    padding: 22px 4px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.total-value {
+    color: #00d9ff;
+    font-size: 24px;
+}
+
+.currency-display {
+    color: #7894a8;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.payment-area {
+    margin-top: 10px;
+    padding-top: 25px;
+    border-top: 1px solid #12304a;
+}
+
+.payment-area h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.payment-subtitle {
+    margin: 7px 0 18px;
+    color: #667f93;
+    font-size: 11px;
+}
+
+.payment-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 18px;
+}
+
+.payment-method-panel,
+.payment-detail-panel {
+    padding: 17px;
+    border: 1px solid #12304a;
+    border-radius: 13px;
+    background: #07111c;
+}
+
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+}
+
+.method {
+    position: relative;
+}
+
+.method input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.method label {
+    min-height: 50px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #1b3a52;
+    border-radius: 9px;
+    background: #050d16;
+    color: #8ba2b3;
+    cursor: pointer;
+    font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.method label span {
+    display: block;
+}
+
+.method-name {
+    color: #dce8ef;
+    font-weight: bold;
+}
+
+.method-description {
+    margin-top: 3px;
+    color: #5d7689;
+    font-size: 9px;
+    font-weight: normal;
+}
+
+.method input:checked + label {
+    border-color: #00d9ff;
+    color: #00d9ff;
+    background: #082030;
+    box-shadow: 0 0 12px rgba(0, 217, 255, 0.08);
+}
+
+.payment-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.payment-field-full {
+    grid-column: 1 / -1;
+}
+
+.change-box {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 11px 12px;
+    border: 1px solid #1b3a52;
+    border-radius: 9px;
+    background: #050d16;
+    color: #00d9ff;
+    font-weight: bold;
+}
+
+.payment-help {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 11px 12px;
+    border: 1px solid #1b3a52;
+    border-radius: 9px;
+    background: #050d16;
+    color: #71879a;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.digital-info {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid #174363;
+    border-radius: 9px;
+    background: #071725;
+    color: #7692a7;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.crypto-panel {
+    display: none;
+    margin-top: 14px;
+    padding: 14px;
+    border: 1px solid #174363;
+    border-radius: 10px;
+    background: #06131f;
+}
+
+.crypto-panel.visible {
+    display: block;
+}
+
+.crypto-title {
+    margin: 0 0 12px;
+    color: #00d9ff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.crypto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.crypto-note {
+    margin: 10px 0 0;
+    color: #607b91;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.payment-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.payment-button {
+    background: #0d2435;
+    color: #00d9ff;
+    border-color: #164d6c;
+}
+
+.payment-button:hover {
+    background: #103149;
+}
+
+.print-button {
+    background: #00d9ff;
+    color: #031018;
+}
+
+.print-button:hover {
+    background: #4be6ff;
+}
+
+.clear-button {
+    background: #0c131b;
+    color: #ff7e7e;
+    border-color: #402b32;
+}
+
+.clear-button:hover {
+    background: #26171c;
+}
+
+.message {
+    min-height: 20px;
+    margin: 15px 0 0;
+    color: #00d9ff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.footer-note {
+    margin-top: 25px;
+    text-align: center;
+    color: #40576b;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#receipt {
+    display: none;
+}
+
+@page {
+    size: 80mm 200mm;
+    margin: 0;
+}
+
+#receipt {
+    box-sizing: border-box;
+    width: 80mm;
+    padding: 5mm 4mm;
+    background: white;
+    color: black;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+#receipt h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+#receipt p {
+    margin: 3px 0;
+}
+
+.center {
+    text-align: center;
+}
+
+.line {
+    border-top: 1px dashed black;
+    margin: 8px 0;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 4px 0;
+}
+
+.receipt-row span:last-child,
+.receipt-row strong:last-child {
+    white-space: nowrap;
+}
+
+.receipt-item {
+    margin-bottom: 8px;
+    break-inside: avoid;
+}
+
+.receipt-summary {
+    break-inside: avoid;
+}
+
+#receipt.measuring {
+    display: block;
+    position: absolute;
+    left: -10000px;
+    top: 0;
+}
+
+@media print {
+    html,
+    body {
+        width: 80mm;
+        margin: 0;
+        padding: 0;
+        background: white;
+    }
+
+    header,
+    main {
+        display: none;
+    }
+
+    #receipt {
+        display: block;
+    }
+}
+
+@media (max-width: 1000px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .add-button {
+        width: 100%;
+    }
+
+    .payment-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .header-inner {
+        min-height: 68px;
+    }
+
+    .brand-subtitle {
+        display: none;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .brand-logo,
+    .brand-fallback {
+        width: 42px;
+        height: 42px;
+    }
+
+    .cart-status {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    /* ADDED: MOBILE TOGGLE NAV */
+
+    .header-navigation {
+        gap: 8px;
+    }
+
+    .header-navigation nav {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 20px;
+        background: #050b14;
+        border-bottom: 1px solid #12304a;
+    }
+
+    .header-navigation nav.show {
+        display: flex;
+    }
+
+    .header-navigation nav a {
+        width: 100%;
+        padding: 15px 5px;
+        border-bottom: 1px solid #12304a;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    main {
+        width: min(100% - 18px, 1200px);
+        margin-top: 18px;
+    }
+
+    .hero {
+        min-height: 230px;
+        padding: 27px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .menu-grid,
+    .family-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid,
+    .payment-fields,
+    .payment-actions,
+    .crypto-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-methods {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .order-body,
+    .order-header {
+        padding: 20px;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading p {
+        margin-top: 5px;
+    }
+
+    .total-row {
+        justify-content: space-between;
+    }
+}
+</style>
+<style id="paperSize"></style>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="techforge-food-shared-navigation">
+    /* Shared TECHFORGE header: keep this aligned with index.html and about.html. */
+    header.tf-header {
+        display: block;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        color: var(--cg-text);
+        background: rgba(7, 11, 20, 0.88);
+        border-bottom: 1px solid rgba(0, 229, 255, 0.13);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        line-height: 1.5;
+        overflow: visible;
+        animation: cg-header-enter 0.55s ease both;
+    }
+
+    header.tf-header,
+    header.tf-header *,
+    header.tf-header *::before,
+    header.tf-header *::after {
+        box-sizing: border-box;
+    }
+
+    header.tf-header .tf-header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        width: 100%;
+        max-width: 1500px;
+        min-height: 76px;
+        margin: 0 auto;
+        padding: 0 30px;
+    }
+
+    header.tf-header .tf-logo {
+        display: inline-block;
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        color: #ffffff !important;
+        background: transparent;
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: clamp(20px, 1.65vw, 25px);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+        text-decoration: none;
+        text-transform: none;
+        white-space: nowrap;
+    }
+
+    header.tf-header .tf-logo span {
+        color: #00E5FF;
+    }
+
+    header.tf-header .tf-header-right {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: clamp(14px, 1.6vw, 28px);
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    header.tf-header #mainNav.tf-nav {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: clamp(10px, 1.28vw, 21px);
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    header.tf-header #mainNav.tf-nav > a {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+        min-height: 76px;
+        margin: 0;
+        padding: 0 0 2px;
+        border: 0;
+        border-radius: 0;
+        color: #9AA9BD;
+        background: transparent;
+        box-shadow: none;
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: clamp(9px, 0.68vw, 11px);
+        font-weight: 750;
+        line-height: 1.2;
+        letter-spacing: 0.45px;
+        text-decoration: none;
+        text-transform: none;
+        white-space: nowrap;
+        transition: color 0.22s ease;
+    }
+
+    header.tf-header #mainNav.tf-nav > a::after {
+        position: absolute;
+        right: 0;
+        bottom: 18px;
+        left: 0;
+        width: auto;
+        height: 2px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        content: "";
+        background: #00E5FF;
+        opacity: 1;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.24s ease;
+    }
+
+    header.tf-header #mainNav.tf-nav > a:hover,
+    header.tf-header #mainNav.tf-nav > a:focus-visible,
+    header.tf-header #mainNav.tf-nav > a.active {
+        color: #00E5FF;
+    }
+
+    header.tf-header #mainNav.tf-nav > a.active::after {
+        transform: scaleX(1);
+    }
+
+    header.tf-header #mainNav.tf-nav > a:not(.active)::after {
+        transform: scaleX(0) !important;
+    }
+
+    header.tf-header .tf-account-link {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 9px;
+        max-width: 190px;
+        min-height: 42px;
+        margin: 0;
+        padding: 5px 12px 5px 5px;
+        border: 1px solid rgba(0, 229, 255, 0.23);
+        border-radius: 999px;
+        color: #ffffff !important;
+        background: rgba(8, 18, 32, 0.55);
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 1.3;
+        letter-spacing: 0;
+        text-decoration: none;
+        text-transform: none;
+        white-space: nowrap;
+        transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+    }
+
+    header.tf-header .tf-account-link:hover {
+        border-color: rgba(0, 229, 255, 0.72);
+        background: rgba(0, 229, 255, 0.06);
+        transform: translateY(-1px);
+    }
+
+    header.tf-header .tf-nav-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        color: #06111E;
+        background: #00E5FF;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    /* Keep the closed-navigation avatar visually identical to the account photo. */
+    header.tf-header .tf-nav-avatar > img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        border-radius: inherit;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    header.tf-header #navAccountText {
+        display: inline;
+        overflow: hidden;
+        max-width: 128px;
+        margin: 0;
+        padding: 0;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    header.tf-header .tf-theme-toggle {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 38px;
+        margin: 0;
+        padding: 0 11px;
+        border: 1px solid rgba(0, 229, 255, 0.38);
+        border-radius: 999px;
+        color: #ECFAFF;
+        background: rgba(5, 15, 30, 0.78);
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: 10px;
+        font-weight: 750;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+    }
+
+    header.tf-header .tf-theme-toggle:hover {
+        border-color: rgba(0, 229, 255, 0.9);
+        color: #00E5FF;
+        background: rgba(0, 229, 255, 0.09);
+        box-shadow: 0 0 16px rgba(0, 229, 255, 0.09);
+        transform: translateY(-1px);
+    }
+
+    header.tf-header .tf-theme-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 19px;
+        height: 19px;
+        color: #00E5FF;
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    header.tf-header .tf-theme-label {
+        display: inline-block;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle {
+        display: none;
+        appearance: none;
+        -webkit-appearance: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid rgba(0, 229, 255, 0.35);
+        border-radius: 12px;
+        color: #00E5FF;
+        background: rgba(0, 229, 255, 0.07);
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle > span {
+        display: block;
+        width: 19px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transform-origin: center;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle[aria-expanded="true"] > span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    header.tf-header .tf-mobile-nav-toggle[aria-expanded="true"] > span:nth-child(2) {
+        opacity: 0;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle[aria-expanded="true"] > span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    @media (max-width: 1180px) and (min-width: 1025px) {
+        header.tf-header .tf-header-inner {
+            gap: 16px;
+            padding-inline: 22px;
+        }
+
+        header.tf-header .tf-header-right {
+            gap: 14px;
+        }
+
+        header.tf-header #mainNav.tf-nav {
+            gap: 11px;
+        }
+
+        header.tf-header #mainNav.tf-nav > a {
+            font-size: 9px;
+            letter-spacing: 0.25px;
+        }
+
+        header.tf-header .tf-account-link {
+            gap: 7px;
+            padding-right: 9px;
+            font-size: 11px;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        header.tf-header {
+            overflow: visible;
+        }
+
+        body.tf-food header.tf-header .tf-header-inner {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) max-content 44px !important;
+            grid-template-areas: "brand theme toggle" "menu menu menu" !important;
+            align-items: center;
+            justify-content: initial;
+            gap: 10px 12px;
+            width: 100%;
+            min-width: 0;
+            min-height: 0;
+            padding: 12px 18px;
+        }
+
+        header.tf-header .tf-logo {
+            grid-area: brand;
+            justify-self: start;
+            min-width: 0;
+            max-width: 100%;
+            font-size: clamp(19px, 4.8vw, 23px);
+            line-height: 1.15;
+        }
+
+        header.tf-header .tf-mobile-nav-toggle {
+            display: flex !important;
+            grid-area: toggle;
+            justify-self: end;
+            flex: 0 0 44px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header.tf-header .tf-header-right {
+            display: none !important;
+            grid-area: menu;
+            flex: none;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: 12px;
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header.tf-header.is-mobile-nav-open .tf-header-right {
+            display: flex !important;
+            animation: tf-color-nav-in 0.16s ease-out both;
+        }
+
+        header.tf-header #mainNav.tf-nav {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            justify-content: flex-start !important;
+            flex-wrap: nowrap !important;
+            gap: 0 !important;
+            width: 100% !important;
+            min-width: 0;
+            max-height: calc(100vh - 170px);
+            max-height: calc(100dvh - 170px);
+            margin: 0;
+            padding: 7px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            border-radius: 14px;
+            background: rgba(11, 19, 33, 0.98);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        header.tf-header #mainNav.tf-nav > a {
+            display: flex !important;
+            position: relative;
+            align-items: center;
+            justify-content: flex-start;
+            flex: 0 0 auto;
+            width: 100%;
+            min-width: 0;
+            min-height: 44px;
+            margin: 0;
+            padding: 10px 13px 12px;
+            border: 0;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.25;
+            letter-spacing: 0.55px;
+            text-align: left;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            background: transparent;
+        }
+
+        header.tf-header #mainNav.tf-nav > a:hover,
+        header.tf-header #mainNav.tf-nav > a:focus-visible,
+        header.tf-header #mainNav.tf-nav > a.active {
+            color: #00E5FF;
+            background: rgba(0, 229, 255, 0.055);
+        }
+
+        header.tf-header #mainNav.tf-nav > a::after {
+            right: auto !important;
+            bottom: 4px !important;
+            left: 13px !important;
+            width: 30px !important;
+            transform-origin: left center;
+        }
+
+        header.tf-header #mainNav.tf-nav > a:not(.active)::after {
+            transform: scaleX(0) !important;
+        }
+
+        header.tf-header #mainNav.tf-nav > a.active::after {
+            transform: scaleX(1) !important;
+        }
+
+        header.tf-header .tf-account-link {
+            align-self: flex-start;
+            flex: 0 0 auto;
+            max-width: 100%;
+            min-height: 42px;
+            margin: 0 !important;
+            padding: 5px 13px 5px 5px;
+            font-size: 12px;
+        }
+
+        header.tf-header #navAccountText {
+            max-width: 150px;
+        }
+
+        header.tf-header .tf-theme-toggle {
+            grid-area: theme;
+            justify-self: center;
+            order: initial;
+            min-height: 42px;
+            margin: 0;
+            padding: 0 9px;
+            gap: 5px;
+            font-size: 10px;
+        }
+    }
+
+    @media (max-width: 420px) {
+        body.tf-food header.tf-header .tf-header-inner {
+            padding: 10px 12px;
+            gap: 9px 8px;
+        }
+
+        header.tf-header .tf-logo {
+            font-size: clamp(17px, 5.4vw, 20px);
+            letter-spacing: -0.6px;
+        }
+
+        header.tf-header .tf-theme-label {
+            display: none;
+        }
+
+        header.tf-header .tf-theme-toggle {
+            width: 40px;
+            min-height: 40px;
+            padding: 0;
+        }
+
+        header.tf-header .tf-theme-icon {
+            width: 16px;
+            height: 16px;
+            font-size: 17px;
+        }
+
+        header.tf-header .tf-mobile-nav-toggle {
+            width: 42px;
+            height: 42px;
+            flex-basis: 42px;
+        }
+    }
+
+    @keyframes tf-color-nav-in {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    html.tf-light-theme body.tf-food header.tf-header,
+    body.tf-food.light-theme header.tf-header {
+        background: rgba(248, 251, 255, 0.95);
+        border-bottom-color: rgba(0, 102, 145, 0.2);
+        box-shadow: 0 8px 26px rgba(18, 48, 76, 0.08);
+    }
+
+    html.tf-light-theme body.tf-food header.tf-header .tf-logo,
+    body.tf-food.light-theme header.tf-header .tf-logo {
+        color: #17314A !important;
+    }
+
+    html.tf-light-theme body.tf-food header.tf-header .tf-logo span,
+    body.tf-food.light-theme header.tf-header .tf-logo span {
+        color: #007F9F;
+    }
+
+    html.tf-light-theme body.tf-food header.tf-header #mainNav.tf-nav > a,
+    body.tf-food.light-theme header.tf-header #mainNav.tf-nav > a {
+        color: #526A82;
+    }
+
+    html.tf-light-theme body.tf-food header.tf-header #mainNav.tf-nav > a:hover,
+    html.tf-light-theme body.tf-food header.tf-header #mainNav.tf-nav > a:focus-visible,
+    html.tf-light-theme body.tf-food header.tf-header #mainNav.tf-nav > a.active,
+    body.tf-food.light-theme header.tf-header #mainNav.tf-nav > a:hover,
+    body.tf-food.light-theme header.tf-header #mainNav.tf-nav > a:focus-visible,
+    body.tf-food.light-theme header.tf-header #mainNav.tf-nav > a.active {
+        color: #007F9F;
+    }
+
+    html.tf-light-theme body.tf-food header.tf-header .tf-account-link,
+    body.tf-food.light-theme header.tf-header .tf-account-link {
+        color: #203B53 !important;
+        border-color: rgba(0, 104, 145, 0.24);
+        background: rgba(255, 255, 255, 0.9);
+    }
+
+    html.tf-light-theme body.tf-food header.tf-header .tf-theme-toggle,
+    body.tf-food.light-theme header.tf-header .tf-theme-toggle {
+        color: #203B53;
+        border-color: rgba(0, 104, 145, 0.3);
+        background: #FFFFFF;
+    }
+
+    html.tf-light-theme body.tf-food header.tf-header .tf-theme-icon,
+    body.tf-food.light-theme header.tf-header .tf-theme-icon {
+        color: #007F9F;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        header.tf-header,
+        header.tf-header *,
+        header.tf-header *::before,
+        header.tf-header *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+</style><style id="techforge-food-account-redesign">
+/* Account overlay: isolated from the homepage and shared authentication dialogs. */
+  body.tf-food.tf-modal-open { overflow: hidden !important; }
+  body.tf-food .tf-account-overlay {
+    position: fixed !important;
+    z-index: 3000 !important;
+    inset: 0 !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 18px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    background: rgba(1, 7, 17, .84) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  body.tf-food .tf-account-shell {
+    position: relative !important;
+    isolation: isolate;
+    display: flex !important;
+    flex-direction: column;
+    width: min(1480px, calc(100vw - 36px)) !important;
+    max-width: 1480px !important;
+    max-height: min(940px, calc(100vh - 36px)) !important;
+    max-height: min(940px, calc(100dvh - 36px)) !important;
+    min-height: 0;
+    margin: auto !important;
+    padding: clamp(30px, 3.6vw, 54px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 210, 255, .48) rgba(2, 12, 25, .35);
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #F2F7FF !important;
+    background-color: #06101D !important;
+    background-image: linear-gradient(112deg, rgba(2, 10, 22, .12), rgba(2, 10, 22, .25)), url("images/bgacc.png") !important;
+    background-position: center !important;
+    background-size: cover !important;
+    box-shadow: 0 28px 100px rgba(0, 0, 0, .58) !important;
+    font-family: "Outfit", "Segoe UI", Arial, sans-serif !important;
+  }
+  body.tf-food .tf-account-frame {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    border: 0;
+    background: url("images/borderacc.png") center / 100% 100% no-repeat;
+    mix-blend-mode: screen;
+    opacity: .98;
+    pointer-events: none;
+  }
+  body.tf-food .tf-account-header {
+    position: relative;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    min-height: clamp(66px, 8vh, 88px);
+    padding: 0 clamp(8px, 1.6vw, 24px) 10px;
+  }
+  body.tf-food .tf-account-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    color: #F7FBFF;
+    font-size: clamp(18px, 1.7vw, 26px);
+    font-weight: 850;
+    letter-spacing: -.7px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  body.tf-food .tf-account-brand > span:last-child > span { color: #00E5FF; }
+  body.tf-food .tf-account-brand-mark {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    clip-path: polygon(0 0, 100% 0, 72% 35%, 48% 35%, 48% 100%, 25% 72%, 25% 35%, 0 35%);
+    color: #04111F;
+    background: linear-gradient(145deg, #32F2FF, #008BFF);
+    font-size: 0;
+  }
+  body.tf-food .tf-account-close {
+    position: absolute !important;
+    z-index: 9 !important;
+    top: 2.4% !important;
+    right: 2.1% !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 54px !important;
+    height: 54px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #00E5FF !important;
+    background: rgba(2, 12, 25, .96) !important;
+    box-shadow: 0 0 18px rgba(0, 220, 255, .16) !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 35px !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    opacity: 1;
+  }
+  body.tf-food .tf-account-close:hover { color: #FFFFFF !important; background: rgba(0, 151, 201, .95) !important; }
+  body.tf-food .tf-account-close:focus-visible {
+    outline: 2px solid #00E5FF !important;
+    outline-offset: 3px !important;
+  }
+  body.tf-food .tf-account-layout {
+    position: relative;
+    z-index: 6;
+    display: grid;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    align-items: stretch;
+    gap: clamp(18px, 2.2vw, 32px);
+    min-width: 0;
+    flex: 1 0 auto;
+    padding-top: 8px;
+  }
+  body.tf-food .tf-account-summary,
+  body.tf-food .tf-account-editor { min-width: 0; }
+  body.tf-food .tf-account-summary { display: flex; flex-direction: column; gap: 18px; }
+  body.tf-food .tf-account-profile-card,
+  body.tf-food .tf-account-overview,
+  body.tf-food .tf-account-local-note,
+  body.tf-food .tf-account-photo-panel,
+  body.tf-food .tf-account-fields,
+  body.tf-food .tf-account-preferences {
+    border: 1px solid rgba(0, 208, 255, .38);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(2, 15, 31, .91), rgba(3, 13, 27, .78));
+    box-shadow: inset 0 1px 0 rgba(101, 222, 255, .06), 0 12px 30px rgba(0, 0, 0, .20);
+  }
+  body.tf-food .tf-account-profile-card {
+    display: grid;
+    grid-template-columns: clamp(112px, 15vw, 190px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(16px, 2.4vw, 38px);
+    min-height: clamp(220px, 28vh, 285px);
+    padding: clamp(20px, 2.5vw, 34px);
+    background-image: linear-gradient(140deg, rgba(0, 151, 255, .10), transparent 44%, rgba(0, 221, 255, .06));
+  }
+  body.tf-food .tf-account-avatar {
+    display: grid;
+    place-items: center;
+    width: clamp(112px, 14vw, 176px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 4px solid #00DDF7;
+    border-radius: 50%;
+    color: #00E5FF;
+    background: radial-gradient(circle at 50% 36%, rgba(0, 229, 255, .13), #020A16 70%);
+    box-shadow: 0 0 0 7px rgba(0, 229, 255, .055), 0 0 26px rgba(0, 214, 255, .20);
+    font-size: clamp(48px, 5.5vw, 78px);
+    font-weight: 800;
+    line-height: 1;
+  }
+  body.tf-food .tf-account-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  body.tf-food .tf-account-identity { min-width: 0; }
+  body.tf-food .tf-account-name {
+    margin: 0 0 12px !important;
+    overflow-wrap: anywhere;
+    color: #F6FAFF !important;
+    font-size: clamp(23px, 2.45vw, 36px) !important;
+    font-weight: 800 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.8px;
+  }
+  body.tf-food .tf-account-email {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 15px !important;
+    color: #A9BED8 !important;
+    font-size: clamp(12px, 1.15vw, 17px) !important;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  body.tf-food .tf-account-mail-icon { color: #A9CBEA; font-size: 22px; }
+  body.tf-food .tf-account-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border: 1px solid rgba(0, 220, 174, .34);
+    border-radius: 999px;
+    color: #14E5B5;
+    background: rgba(0, 181, 139, .09);
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+  body.tf-food .tf-account-status > span { width: 9px; height: 9px; border-radius: 50%; background: #00E5A8; box-shadow: 0 0 12px rgba(0, 229, 168, .75); }
+  body.tf-food .tf-account-overview { padding: 20px 22px 18px; }
+  body.tf-food .tf-account-section-title,
+  body.tf-food .tf-account-preferences-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 20px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(0, 205, 255, .22);
+    color: #F2F7FF;
+    font-size: clamp(16px, 1.45vw, 21px);
+    font-weight: 750;
+  }
+  body.tf-food .tf-account-title-icon { color: #00E5FF; font-size: 27px; line-height: 1; }
+  body.tf-food .tf-account-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.tf-food .tf-account-stat { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 4px 9px 2px; text-align: center; }
+  body.tf-food .tf-account-stat + .tf-account-stat { border-left: 1px solid rgba(0, 194, 255, .34); }
+  body.tf-food .tf-account-stat-icon { color: #00E5FF; font-size: 29px; line-height: 1.15; }
+  body.tf-food .tf-account-stat-label { color: #AFC3DC; font-size: 11px; }
+  body.tf-food .tf-account-stat strong { color: #F5F9FF; font-size: clamp(12px, 1vw, 15px); font-weight: 750; overflow-wrap: anywhere; }
+  body.tf-food .tf-account-local-note {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 92px;
+    padding: 18px 22px;
+    background: linear-gradient(110deg, rgba(0, 96, 174, .24), rgba(2, 16, 34, .86));
+  }
+  body.tf-food .tf-account-local-icon { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border: 1px solid rgba(0, 229, 255, .48); border-radius: 10px; color: #041522; background: linear-gradient(145deg, #36F0FF, #00A9E8); box-shadow: 0 0 18px rgba(0, 210, 255, .20); font-size: 18px; font-weight: 900; }
+  body.tf-food .tf-account-local-note strong,
+  body.tf-food .tf-account-local-note span { display: block; }
+  body.tf-food .tf-account-local-note strong { margin-bottom: 4px; color: #F4F8FF; font-size: 13px; }
+  body.tf-food .tf-account-local-note div > span { color: #B0C5DE; font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
+  body.tf-food .tf-account-logout { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; padding: 7px 3px; border: 0; color: #A9BCD3; background: transparent; font: 700 11px "Outfit", sans-serif; letter-spacing: .5px; cursor: pointer; }
+  body.tf-food .tf-account-logout:hover { color: #00E5FF; }
+  body.tf-food .tf-account-logout[hidden] { display: none !important; }
+  body.tf-food .tf-account-logout span { color: #00E5FF; font-size: 20px; }
+  body.tf-food .tf-account-editor { display: flex; flex-direction: column; gap: 14px; }
+  body.tf-food .tf-account-editor-heading { display: flex; align-items: flex-start; gap: 18px; margin: 0 0 2px; padding: 0 4px 6px; }
+  body.tf-food .tf-account-heading-rule { flex: 0 0 7px; width: 7px; height: 66px; border-radius: 5px; background: linear-gradient(180deg, #19F0FF, #008DFF); box-shadow: 0 0 18px rgba(0, 220, 255, .40); }
+  body.tf-food .tf-account-kicker { margin: 0 0 5px !important; color: #00DDF7 !important; font-size: 9px !important; font-weight: 800; letter-spacing: 2px; }
+  body.tf-food .tf-account-editor-heading h1 { margin: 0 0 4px !important; color: #F5F8FF !important; font-size: clamp(25px, 2.35vw, 34px) !important; font-weight: 800 !important; line-height: 1.1 !important; letter-spacing: -.7px; }
+  body.tf-food .tf-account-editor-heading p:last-child { margin: 0 !important; color: #B4C7DF !important; font-size: 12px !important; line-height: 1.5; }
+  body.tf-food .tf-account-form { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  body.tf-food .tf-account-form-main { display: grid; grid-template-columns: minmax(155px, .72fr) minmax(0, 1.28fr); gap: 14px; min-width: 0; }
+  body.tf-food .tf-account-photo-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 17px 12px; text-align: center; }
+  body.tf-food .tf-account-avatar-preview { width: clamp(102px, 11vw, 144px); margin: 0 auto 17px; font-size: 54px; }
+  body.tf-food .tf-account-photo-title { margin: 0 0 3px !important; color: #DCEBFA !important; font-size: 13px !important; }
+  body.tf-food .tf-account-photo-hint { margin: 0 0 14px !important; color: #9FB6D0 !important; font-size: 10px !important; }
+  body.tf-food .tf-account-file-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 1px solid #00CFF3; border-radius: 9px; color: #F3FAFF; background: linear-gradient(135deg, rgba(0, 183, 255, .22), rgba(0, 67, 122, .34)); font-size: 11px; font-weight: 750; cursor: pointer; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+  body.tf-food .tf-account-file-button:hover { border-color: #52F4FF; background: rgba(0, 203, 255, .18); transform: translateY(-1px); }
+  body.tf-food .tf-account-file-input { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+  body.tf-food .tf-account-file-input:focus-visible + .tf-account-file-button { outline: 2px solid #00E5FF; outline-offset: 4px; }
+  body.tf-food .tf-account-file-name { display: block; max-width: 100%; margin-top: 8px; overflow-wrap: anywhere; color: #91A9C4; font-size: 9px; }
+  body.tf-food .tf-account-fields { display: grid; align-content: center; gap: 12px; padding: 16px; }
+  body.tf-food .tf-account-field { min-width: 0; }
+  body.tf-food .tf-account-field label { display: block; margin: 0 0 6px; color: #E6F0FC; font-size: 11px; font-weight: 550; letter-spacing: .1px; }
+  body.tf-food .tf-account-input-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 43px; padding: 0 12px; border: 1px solid rgba(74, 155, 213, .48); border-radius: 10px; background: rgba(1, 10, 23, .78); transition: border-color .18s ease, box-shadow .18s ease; }
+  body.tf-food .tf-account-input-wrap:focus-within { border-color: #00DDF7; box-shadow: 0 0 0 3px rgba(0, 221, 247, .10); }
+  body.tf-food .tf-account-input-wrap > span { flex: 0 0 18px; color: #00DDF7; font-size: 17px; text-align: center; }
+  body.tf-food .tf-account-input-wrap input { width: 100%; min-width: 0; min-height: 40px; margin: 0 !important; padding: 7px 0 !important; border: 0 !important; outline: 0 !important; color: #F3F8FF !important; background: transparent !important; box-shadow: none !important; font: 12px "Outfit", "Segoe UI", Arial, sans-serif !important; }
+  body.tf-food .tf-account-input-wrap input::placeholder { color: #91A8C2 !important; opacity: 1; }
+  body.tf-food .tf-account-input-wrap input[readonly] { color: #AFC4DF !important; cursor: not-allowed; }
+  body.tf-food .tf-account-preferences { padding: 15px 19px 12px; }
+  body.tf-food .tf-account-preferences-title { margin-bottom: 10px; padding-bottom: 0; border: 0; font-size: 14px; }
+  body.tf-food .tf-account-preferences-title > span { color: #00E5FF; font-size: 21px; }
+  body.tf-food .tf-account-preference-row { display: grid; grid-template-columns: minmax(125px, .72fr) minmax(0, 1fr); align-items: center; gap: 10px 16px; padding: 5px 0; }
+  body.tf-food .tf-account-preference-row > label,
+  body.tf-food .tf-account-preference-label { display: flex; align-items: center; gap: 10px; color: #D7E6F7; font-size: 11px; }
+  body.tf-food .tf-account-preference-row > label > span,
+  body.tf-food .tf-account-preference-label > span { color: #9AB5D5; font-size: 17px; }
+  body.tf-food .tf-account-preference-row select { width: 100%; min-width: 0; min-height: 40px; padding: 0 12px; border: 1px solid rgba(74, 155, 213, .48); border-radius: 9px; color: #F2F7FF; background: rgba(1, 10, 23, .8); font: 12px "Outfit", sans-serif; }
+  body.tf-food .tf-account-privacy-row { grid-template-columns: minmax(125px, .72fr) auto; }
+  body.tf-food .tf-account-local-tag { justify-self: start; padding: 5px 8px; border: 1px solid rgba(0, 207, 243, .3); border-radius: 999px; color: #00DDF7; font-size: 8px; font-weight: 800; letter-spacing: .8px; }
+  body.tf-food .tf-account-privacy-row small { grid-column: 2; color: #91A9C4; font-size: 9px; line-height: 1.4; }
+  body.tf-food .tf-account-message { min-height: 16px; margin: 0 2px !important; color: #70F2C8 !important; font-size: 11px !important; line-height: 1.45; }
+  body.tf-food .tf-account-message:empty { display: none; }
+  body.tf-food .tf-account-form-actions { display: grid; grid-template-columns: 1fr .9fr; gap: 13px; }
+  body.tf-food .tf-account-primary,
+  body.tf-food .tf-account-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 11px 17px; border: 1px solid #00DDF7; border-radius: 9px; font: 750 12px "Outfit", "Segoe UI", Arial, sans-serif; letter-spacing: .2px; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease; }
+  body.tf-food .tf-account-primary { color: #04111E; background: linear-gradient(100deg, #16E8F5, #00B9F4); box-shadow: 0 8px 22px rgba(0, 197, 255, .18); }
+  body.tf-food .tf-account-primary:hover { box-shadow: 0 10px 28px rgba(0, 197, 255, .30); transform: translateY(-2px); }
+  body.tf-food .tf-account-secondary { color: #F0F7FF; background: rgba(1, 10, 23, .7); }
+  body.tf-food .tf-account-secondary:hover { color: #00E5FF; background: rgba(0, 208, 255, .08); border-color: #52F4FF; }
+  body.tf-food .tf-account-guest { padding: 20px; border: 1px solid rgba(0, 207, 243, .3); border-radius: 14px; background: rgba(2, 15, 31, .82); }
+  body.tf-food .tf-account-guest[hidden],
+  body.tf-food .tf-account-guest-editor[hidden] { display: none !important; }
+  body.tf-food .tf-account-guest-title { margin: 0 0 8px !important; color: #F5FAFF !important; font-size: 19px !important; font-weight: 800; }
+  body.tf-food .tf-account-guest > p:not(.tf-account-guest-title) { margin: 0 0 18px !important; color: #AFC3DC !important; font-size: 12px !important; line-height: 1.6; }
+  body.tf-food .tf-account-guest-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  body.tf-food .tf-account-guest-editor { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; min-height: 360px; padding: 28px; border: 1px solid rgba(0, 207, 243, .34); border-radius: 16px; background: rgba(2, 15, 31, .82); }
+  body.tf-food .tf-account-guest-editor-mark { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid #00DDF7; border-radius: 14px; color: #00E5FF; background: rgba(0, 221, 247, .08); font-size: 29px; font-weight: 850; }
+  body.tf-food .tf-account-guest-editor h2 { margin: 0 !important; color: #F2F7FF !important; font-size: 23px !important; }
+  body.tf-food .tf-account-guest-editor p { margin: 0 0 8px !important; color: #AFC3DC !important; font-size: 12px !important; line-height: 1.7; }
+  body.tf-food .tf-account-summary.is-guest .tf-account-overview,
+  body.tf-food .tf-account-summary.is-guest .tf-account-local-note,
+  body.tf-food .tf-account-summary.is-guest .tf-account-logout { display: none !important; }
+  body.tf-food .tf-account-summary.is-guest .tf-account-profile-card { min-height: 210px; }
+  body.tf-food .tf-account-editor.is-guest .tf-account-form { display: none !important; }
+  body.tf-food .tf-account-editor.is-guest .tf-account-guest-editor { display: flex !important; }
+  body.tf-food .tf-account-summary.is-authenticated .tf-account-guest { display: none !important; }
+
+  /* Light theme remains readable while preserving the branded cyan frame. */
+  html.tf-light-theme body.tf-food .tf-account-overlay,
+  body.tf-food.light-theme .tf-account-overlay { background: rgba(12, 29, 48, .58) !important; }
+  html.tf-light-theme body.tf-food .tf-account-shell,
+  body.tf-food.light-theme .tf-account-shell { color: #F2F7FF !important; }
+
+  @media (max-width: 1120px) {
+    body.tf-food .tf-account-shell { width: min(900px, calc(100vw - 28px)) !important; max-height: calc(100dvh - 28px) !important; padding: 28px !important; }
+    body.tf-food .tf-account-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    body.tf-food .tf-account-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 13px; }
+    body.tf-food .tf-account-profile-card { grid-column: 1 / -1; min-height: 170px; grid-template-columns: 125px minmax(0, 1fr); }
+    body.tf-food .tf-account-avatar { width: 116px; }
+    body.tf-food .tf-account-overview { padding: 16px; }
+    body.tf-food .tf-account-local-note { min-height: 100%; }
+    body.tf-food .tf-account-logout { grid-column: 1 / -1; }
+    body.tf-food .tf-account-editor { gap: 12px; }
+  }
+  @media (max-width: 680px) {
+    body.tf-food .tf-account-overlay { align-items: flex-start !important; padding: 7px !important; }
+    body.tf-food .tf-account-shell { width: calc(100vw - 14px) !important; max-height: calc(100dvh - 14px) !important; padding: 22px 14px 18px !important; }
+    body.tf-food .tf-account-header { min-height: 56px; padding: 0 6px 8px; }
+    body.tf-food .tf-account-brand { gap: 9px; font-size: 18px; }
+    body.tf-food .tf-account-brand-mark { width: 34px; height: 34px; }
+    body.tf-food .tf-account-close { top: 2% !important; right: 2% !important; width: 42px !important; height: 42px !important; }
+    body.tf-food .tf-account-layout { padding-top: 6px; }
+    body.tf-food .tf-account-summary { grid-template-columns: 1fr; }
+    body.tf-food .tf-account-profile-card { grid-column: auto; grid-template-columns: 92px minmax(0, 1fr); min-height: 132px; gap: 14px; padding: 15px; }
+    body.tf-food .tf-account-avatar { width: 88px; border-width: 3px; font-size: 38px; }
+    body.tf-food .tf-account-name { font-size: 22px !important; }
+    body.tf-food .tf-account-email { font-size: 11px !important; }
+    body.tf-food .tf-account-status { padding: 6px 10px; font-size: 10px; }
+    body.tf-food .tf-account-overview { padding: 14px 12px; }
+    body.tf-food .tf-account-section-title { margin-bottom: 13px; font-size: 15px; }
+    body.tf-food .tf-account-stat { padding-inline: 4px; }
+    body.tf-food .tf-account-stat-icon { font-size: 23px; }
+    body.tf-food .tf-account-stat-label { font-size: 9px; }
+    body.tf-food .tf-account-stat strong { font-size: 11px; }
+    body.tf-food .tf-account-local-note { min-height: 74px; padding: 13px; }
+    body.tf-food .tf-account-editor-heading { gap: 12px; }
+    body.tf-food .tf-account-heading-rule { height: 56px; }
+    body.tf-food .tf-account-editor-heading h1 { font-size: 26px !important; }
+    body.tf-food .tf-account-form-main { grid-template-columns: 1fr; }
+    body.tf-food .tf-account-photo-panel { display: grid; grid-template-columns: 82px minmax(0, 1fr); justify-items: start; justify-content: start; text-align: left; gap: 3px 13px; padding: 13px; }
+    body.tf-food .tf-account-avatar-preview { grid-row: 1 / span 4; width: 76px; margin: 0; font-size: 32px; }
+    body.tf-food .tf-account-photo-title { align-self: end; }
+    body.tf-food .tf-account-photo-hint { margin-bottom: 3px !important; }
+    body.tf-food .tf-account-file-button { min-height: 36px; padding-inline: 12px; }
+    body.tf-food .tf-account-file-name { margin-top: 1px; }
+    body.tf-food .tf-account-fields { padding: 13px; gap: 10px; }
+    body.tf-food .tf-account-preferences { padding: 13px; }
+    body.tf-food .tf-account-preference-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    body.tf-food .tf-account-privacy-row { grid-template-columns: minmax(0, 1fr) auto; }
+    body.tf-food .tf-account-privacy-row small { grid-column: 1 / -1; }
+    body.tf-food .tf-account-form-actions { grid-template-columns: 1fr 1fr; gap: 8px; }
+    body.tf-food .tf-account-primary, body.tf-food .tf-account-secondary { min-height: 44px; padding-inline: 10px; font-size: 11px; }
+  }
+  @media (max-width: 380px) {
+    body.tf-food .tf-account-form-actions { grid-template-columns: 1fr; }
+    body.tf-food .tf-account-photo-panel { grid-template-columns: 68px minmax(0, 1fr); }
+    body.tf-food .tf-account-avatar-preview { width: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.tf-food .tf-account-primary,
+    body.tf-food .tf-account-secondary,
+    body.tf-food .tf-account-file-button { transition: none !important; }
+  }
+
+  body.tf-food .tf-account-overlay.is-open { animation: tfAccountBackdropIn .22s ease-out both; }
+  body.tf-food .tf-account-overlay.is-open .tf-account-shell { animation: tfAccountPanelIn .32s cubic-bezier(.2,.75,.25,1) both; }
+  @keyframes tfAccountBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes tfAccountPanelIn { from { opacity: 0; transform: translateY(12px) scale(.992); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  body.tf-food .tf-account-input-wrap .tf-password-toggle {
+    flex: 0 0 auto;
+    min-width: 42px;
+    padding: 6px 7px;
+    border: 1px solid rgba(0, 205, 245, .24);
+    border-radius: 7px;
+    color: #8FDFF0;
+    background: rgba(0, 150, 190, .08);
+    font: 700 10px "Outfit", "Segoe UI", Arial, sans-serif;
+    letter-spacing: .35px;
+    cursor: pointer;
+    transition: color .18s ease, border-color .18s ease, background .18s ease;
+  }
+  body.tf-food .tf-account-input-wrap .tf-password-toggle:hover,
+  body.tf-food .tf-account-input-wrap .tf-password-toggle:focus-visible {
+    color: #FFFFFF;
+    border-color: #00DDF7;
+    background: rgba(0, 190, 225, .16);
+    outline: none;
+  }
+  body.tf-food .tf-account-local-note { align-items: flex-start; }
+  body.tf-food .tf-account-local-note div { min-width: 0; }
+  body.tf-food .tf-account-local-note strong { letter-spacing: .1px; }
+  @media (prefers-reduced-motion: reduce) {
+    body.tf-food .tf-account-shell *,
+    body.tf-food .tf-account-overlay * { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style><style id="techforge-food-account-email-fix">
+body.tf-food .tf-account-email-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; min-width: 0; }
+  body.tf-food .tf-account-email-action { min-height: 39px; padding: 0 12px; border: 1px solid rgba(0,207,243,.42); border-radius: 9px; color: #9FEFFF; background: rgba(0,171,220,.075); font: 700 10px "Outfit", "Segoe UI", Arial, sans-serif; white-space: nowrap; cursor: pointer; transition: background .18s ease,border-color .18s ease,color .18s ease; }
+  body.tf-food .tf-account-email-action:hover, body.tf-food .tf-account-email-action:focus-visible { border-color: #52F4FF; color: #FFFFFF; background: rgba(0,207,243,.15); }
+  body.tf-food .tf-account-email-help, body.tf-food .tf-account-email-verification > small { display: block; margin-top: 6px; color: #8FA9C4; font-size: 9px; line-height: 1.45; }
+  body.tf-food .tf-account-email-verification { display: grid; gap: 6px; margin-top: 10px; padding: 10px; border: 1px solid rgba(0,207,243,.20); border-radius: 9px; background: rgba(0,123,170,.055); }
+  body.tf-food .tf-account-email-verification[hidden] { display: none !important; }
+  body.tf-food .tf-account-email-verification > label { margin: 0; color: #DCEBFA; font-size: 10px; font-weight: 700; }
+  body.tf-food .tf-account-email-field .tf-account-input-wrap input[readonly] { color: #AFC4DF !important; cursor: default; }
+  @media (max-width: 520px) {
+    body.tf-food .tf-account-email-row { grid-template-columns: minmax(0,1fr); }
+    body.tf-food .tf-account-email-action { justify-self: start; min-height: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) { body.tf-food .tf-account-email-action { transition: none !important; } }
+</style><style id="techforge-food-account-auth-and-theme">
+/* TECHFORGE shared navigation + account layer adapted for the root Tech Bite page. */
+:root { --cg-text: #ECF8FF; }
+body.tf-food { --cg-text: #ECF8FF; }
+body.tf-food .tf-header-inner { max-width: 1500px; }
+body.tf-food header.tf-header .brand.tf-food-brand {
+    display: flex; grid-area: brand; align-items: center; gap: 11px; flex: 0 0 auto;
+    margin: 0; color: #fff; text-decoration: none; min-width: 0;
+}
+body.tf-food header.tf-header .brand-logo,
+body.tf-food header.tf-header .brand-fallback {
+    width: 43px; height: 43px; flex: 0 0 43px; border-radius: 11px; object-fit: contain;
+}
+body.tf-food header.tf-header .brand-logo { padding: 4px; border: 1px solid rgba(0,229,255,.28); background: #08131f; }
+body.tf-food header.tf-header .brand-fallback { display: grid; place-items: center; border: 1px solid #00E5FF; color: #00E5FF; background: #08131f; font-weight: 850; }
+body.tf-food header.tf-header .tf-food-brand-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; color: #fff; }
+body.tf-food header.tf-header .tf-food-brand-name { color: #F4FAFF; font-size: clamp(17px,1.45vw,21px); font-weight: 850; letter-spacing: 1px; line-height: 1.1; white-space: nowrap; }
+body.tf-food header.tf-header .tf-food-brand-name b { color: #00E5FF; }
+body.tf-food header.tf-header .brand-subtitle { display: block; margin: 0; color: #8299AD; font-size: 8px; letter-spacing: 1px; white-space: nowrap; }
+body.tf-food header.tf-header .tf-header-cart { flex: 0 0 auto; min-height: 38px; padding: 7px 10px; gap: 7px; font-size: 10px; }
+body.tf-food header.tf-header .tf-header-cart .cart-count { min-width: 22px; height: 22px; font-size: 10px; }
+body.tf-food header.tf-header .tf-account-link { flex: 0 0 auto; }
+body.tf-food header.tf-header .tf-nav-avatar img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 50%; }
+
+/* Login and registration dialogs use the same shared account visual language. */
+body.tf-food .modal-overlay {
+    position: fixed; z-index: 6000; inset: 0; display: none; align-items: center; justify-content: center;
+    padding: 18px; overflow-x: hidden; overflow-y: auto; background: rgba(1,7,17,.82);
+    -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
+}
+body.tf-food .modal-overlay.is-open { display: flex !important; }
+body.tf-food .modal-overlay:not(.tf-account-overlay) .account-modal {
+    position: relative; width: min(100%, 460px); max-height: min(90vh, 760px); max-height: min(90dvh,760px);
+    overflow-y: auto; padding: 34px 28px 27px; color: #ECF8FF;
+    background: linear-gradient(145deg,#0C1B30,#071322); border: 1px solid rgba(0,229,255,.48);
+    border-radius: 16px; box-shadow: 0 22px 65px rgba(0,0,0,.55),0 0 28px rgba(0,180,255,.13);
+    text-align: center; font-family: "Outfit","Segoe UI",Arial,sans-serif;
+}
+body.tf-food .modal-overlay:not(.tf-account-overlay) .modal-close {
+    position: absolute; top: 12px; right: 14px; display: grid; place-items: center;
+    width: 34px; height: 34px; padding: 0; border: 1px solid rgba(0,229,255,.18); border-radius: 50%;
+    color: #9FB6CE; background: rgba(0,229,255,.06); font-size: 23px; line-height: 1; cursor: pointer;
+}
+body.tf-food .modal-overlay:not(.tf-account-overlay) .small-title { margin: 0 0 18px; color: #00E5FF; font-size: 10px; font-weight: 800; letter-spacing: 2.5px; }
+body.tf-food .modal-overlay:not(.tf-account-overlay) h2 { margin: 8px 0; color: #F2FCFF; font-size: 25px; font-weight: 850; }
+body.tf-food .modal-overlay:not(.tf-account-overlay) h2 span { color: #00E5FF; }
+body.tf-food .modal-overlay:not(.tf-account-overlay) .auth-form { display: grid; gap: 14px; margin-top: 20px; text-align: left; }
+body.tf-food .modal-overlay:not(.tf-account-overlay) .form-group { display: grid; gap: 7px; }
+body.tf-food .modal-overlay:not(.tf-account-overlay) .form-group label { color: #A9C6E7; font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+body.tf-food .modal-overlay:not(.tf-account-overlay) .form-group input {
+    width: 100%; min-width: 0; min-height: 43px; padding: 10px 12px; outline: none;
+    color: #F4FBFF; background: #071426; border: 1px solid rgba(0,229,255,.26); border-radius: 8px; font-size: 13px;
+}
+body.tf-food .modal-overlay:not(.tf-account-overlay) .form-group input:focus { border-color: #00E5FF; box-shadow: 0 0 0 2px rgba(0,229,255,.1); }
+body.tf-food .modal-overlay:not(.tf-account-overlay) .form-error { min-height: 16px; margin: 0; color: #FF9B9B; font-size: 11px; line-height: 1.5; }
+body.tf-food .modal-overlay:not(.tf-account-overlay) .button {
+    min-height: 42px; padding: 10px 16px; border: 1px solid #A4FAFF; border-radius: 8px;
+    color: #001621; background: linear-gradient(135deg,#70F5FF,#00BCEB); font-size: 11px; font-weight: 850; cursor: pointer;
+}
+body.tf-food .modal-overlay:not(.tf-account-overlay) .auth-switch { margin: 19px 0 0; color: #9DB4CB; font-size: 12px; }
+body.tf-food .modal-overlay:not(.tf-account-overlay) .auth-switch button { padding: 3px 4px; border: 0; color: #00E5FF; background: transparent; font-size: 11px; font-weight: 850; cursor: pointer; }
+body.tf-food .modal-overlay:not(.tf-account-overlay) .auth-switch button:hover { text-decoration: underline; }
+
+/* Tech Bite light mode for the page content; account imagery retains the shared branded treatment. */
+html.tf-light-theme body.tf-food, body.tf-food.light-theme { --cg-text:#193149; background:#EEF4FB; color:#193149; }
+html.tf-light-theme body.tf-food .hero, body.tf-food.light-theme .hero { border-color:rgba(0,127,159,.22); background:radial-gradient(circle at 85% 25%,rgba(0,184,210,.10),transparent 30%),#fff; box-shadow:0 20px 60px rgba(28,58,84,.10); }
+html.tf-light-theme body.tf-food .hero h1, body.tf-food.light-theme .hero h1,
+html.tf-light-theme body.tf-food .section-heading h2, body.tf-food.light-theme .section-heading h2,
+html.tf-light-theme body.tf-food .menu-info h3, body.tf-food.light-theme .menu-info h3,
+html.tf-light-theme body.tf-food .order-header h2, body.tf-food.light-theme .order-header h2,
+html.tf-light-theme body.tf-food .payment-area h3, body.tf-food.light-theme .payment-area h3 { color:#193149; }
+html.tf-light-theme body.tf-food .hero p, body.tf-food.light-theme .hero p,
+html.tf-light-theme body.tf-food .section-heading p, body.tf-food.light-theme .section-heading p,
+html.tf-light-theme body.tf-food .menu-info p, body.tf-food.light-theme .menu-info p { color:#61788E; }
+html.tf-light-theme body.tf-food .menu-card, body.tf-food.light-theme .menu-card,
+html.tf-light-theme body.tf-food .order-panel, body.tf-food.light-theme .order-panel,
+html.tf-light-theme body.tf-food .payment-method-panel, body.tf-food.light-theme .payment-method-panel,
+html.tf-light-theme body.tf-food .payment-detail-panel, body.tf-food.light-theme .payment-detail-panel { background:#fff; border-color:rgba(0,127,159,.22); box-shadow:0 12px 30px rgba(28,58,84,.08); }
+html.tf-light-theme body.tf-food .order-header, body.tf-food.light-theme .order-header { background:#F4F8FC; border-color:rgba(0,127,159,.16); }
+html.tf-light-theme body.tf-food input, html.tf-light-theme body.tf-food select,
+body.tf-food.light-theme input, body.tf-food.light-theme select { color:#193149; background:#F8FBFE; border-color:rgba(39,83,117,.25); }
+html.tf-light-theme body.tf-food option, html.tf-light-theme body.tf-food optgroup,
+body.tf-food.light-theme option, body.tf-food.light-theme optgroup { color:#193149; background:#fff; }
+html.tf-light-theme body.tf-food th, body.tf-food.light-theme th { color:#47647C; background:#EAF3F9; }
+html.tf-light-theme body.tf-food td, body.tf-food.light-theme td { color:#304B63; border-color:#DFE9F1; }
+html.tf-light-theme body.tf-food .category-button, body.tf-food.light-theme .category-button { color:#526B83; background:#fff; border-color:#D2E0EA; }
+html.tf-light-theme body.tf-food .category-button.active, body.tf-food.light-theme .category-button.active { color:#007F9F; background:#EAF8FC; border-color:#007F9F; }
+html.tf-light-theme body.tf-food .cart-status, body.tf-food.light-theme .cart-status { color:#35546D; background:#fff; border-color:#CFE0EA; }
+
+html.tf-light-theme body.tf-food header.tf-header .tf-food-brand-name,
+body.tf-food.light-theme header.tf-header .tf-food-brand-name { color:#193149; }
+html.tf-light-theme body.tf-food header.tf-header .brand-subtitle,
+body.tf-food.light-theme header.tf-header .brand-subtitle { color:#71879A; }
+html.tf-light-theme body.tf-food header.tf-header .brand-logo,
+body.tf-food.light-theme header.tf-header .brand-logo { background:#FFFFFF; border-color:rgba(0,127,159,.22); }
+html.tf-light-theme body.tf-food header.tf-header .brand-fallback,
+body.tf-food.light-theme header.tf-header .brand-fallback { color:#007F9F; background:#FFFFFF; border-color:rgba(0,127,159,.38); }
+
+html.tf-light-theme body.tf-food .footer-note, body.tf-food.light-theme .footer-note { color:#72879A; }
+@media (max-width: 1024px) {
+    body.tf-food header.tf-header .brand-subtitle { display:none; }
+    body.tf-food header.tf-header .tf-header-cart { align-self:flex-start; }
+}
+@media (max-width: 520px) {
+    body.tf-food .modal-overlay:not(.tf-account-overlay) { align-items:flex-start; padding:8px; }
+    body.tf-food .modal-overlay:not(.tf-account-overlay) .account-modal { margin:auto; padding:30px 18px 22px; }
+}
+</style><style id="tf-account-security-notice-style">
+.tf-account-security-notice { margin: 12px 0; }
+</style>
+
+<style id="techbite-receipt-print-fix">
+@media print {
+    /* The shared site header has a more specific display rule, so hide it explicitly. */
+    header.tf-header,
+    header.tf-account-header,
+    header,
+    main,
+    #accountModal,
+    .tf-account-overlay,
+    .modal-overlay {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    #receipt {
+        display: block !important;
+        position: static !important;
+        left: auto !important;
+        top: auto !important;
+        margin: 0 !important;
+        visibility: visible !important;
+    }
+
+    .receipt-summary {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+}
+</style>
+</head>
+<body class="tf-food">
+<header class="tf-header" id="pageTop" role="banner">
+<div class="tf-header-inner">
+<a aria-label="TECH BITE home" class="brand tf-food-brand" href="games.html">
+<img alt="Tech Bite logo" class="brand-logo" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='grid';" src="images/logo.png"/>
+<span class="brand-fallback" id="logoFallback" style="display:none;">TB</span>
+<span class="tf-food-brand-copy">
+<span class="tf-food-brand-name">TECH <b>BITE</b></span>
+<small class="brand-subtitle">SMART FOOD. SMART ORDER. GOOD CHOICE.</small>
+</span>
+</a>
+<button aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation" class="tf-mobile-nav-toggle" id="mobileNavToggle" type="button">
+<span></span><span></span><span></span>
+</button>
+<div class="tf-header-right">
+<nav aria-label="Main navigation" class="tf-nav" id="mainNav">
+<a href="index.html">HOME</a>
+<a href="about.html#about">ABOUT</a>
+<a href="about.html#education">EDUCATION</a>
+<a href="about.html#projects">PROJECTS</a>
+<a href="about.html#skills">SKILLS</a>
+<a href="about.html#contact">CONTACT</a>
+<a aria-current="page" class="active" href="games.html">GAMES</a>
+</nav>
+<div aria-label="Current cart item count" class="cart-status tf-header-cart">
+<span aria-hidden="true">🛒</span>
+<span class="cart-count" id="cartCount">0</span>
+<span>ITEMS</span>
+</div>
+<a aria-label="Open TECHFORGE account" class="tf-account-link" href="#accountModal" onclick="openAccount(); return false;">
+<span class="tf-nav-avatar" id="navAvatar">TF</span>
+<span id="navAccountText">ACCOUNT</span>
+</a>
+</div>
+<button aria-label="Switch to light mode" aria-pressed="false" class="tf-theme-toggle" id="themeToggle" title="Switch to light mode" type="button">
+<span aria-hidden="true" class="tf-theme-icon" id="themeIcon">☼</span>
+<span class="tf-theme-label" id="themeLabel">Light mode</span>
+</button>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-content">
+<h1>ORDER.<span>EAT.</span>ENJOY.</h1>
+<p>
+                Choose your favorites, build your order, select your payment method,
+                complete the payment simulation, and generate a clean receipt.
+            </p>
+<div class="hero-line"></div>
+</div>
+</section>
+<section class="section">
+<div class="section-heading">
+<h2><span class="section-title-mark">01</span>Food</h2>
+</div>
+<div class="category-bar">
+<button class="category-button active" data-filter="all" type="button">ALL</button>
+<button class="category-button" data-filter="food" type="button">FOOD</button>
+<button class="category-button" data-filter="drink" type="button">DRINKS</button>
+<button class="category-button" data-filter="sweet" type="button">SWEETS</button>
+<button class="category-button" data-filter="family" type="button">FAMILY</button>
+</div>
+<div class="menu-grid">
+<article class="menu-card" data-category="food">
+<div class="image-wrap">
+<img alt="Burger" class="food-image" src="images/burger.jpg"/>
+<span class="category-badge">FOOD</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Burger</h3>
+<span class="menu-price">₱299.00</span>
+</div>
+<p>A satisfying classic burger made for a full and flavorful meal.</p>
+<button class="select-item" onclick="selectFood('burger')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="food">
+<div class="image-wrap">
+<img alt="Fries" class="food-image" src="images/fries.jpg"/>
+<span class="category-badge">FOOD</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Fries</h3>
+<span class="menu-price">₱59.00</span>
+</div>
+<p>Crispy golden fries that work perfectly as a side or snack.</p>
+<button class="select-item" onclick="selectFood('fries')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="food">
+<div class="image-wrap">
+<img alt="Carbonara" class="food-image" src="images/carbonara.jpg"/>
+<span class="category-badge">FOOD</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Carbonara</h3>
+<span class="menu-price">₱99.00</span>
+</div>
+<p>Creamy pasta prepared for a comforting and filling meal.</p>
+<button class="select-item" onclick="selectFood('carbonara')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="food">
+<div class="image-wrap">
+<img alt="Pizza" class="food-image" src="images/pizza.jpg"/>
+<span class="category-badge">FOOD</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Pizza</h3>
+<span class="menu-price">₱199.00</span>
+</div>
+<p>A cheesy favorite designed for sharing or enjoying solo.</p>
+<button class="select-item" onclick="selectFood('pizza')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="food">
+<div class="image-wrap">
+<img alt="Lomi" class="food-image" src="images/lomi.jpg"/>
+<span class="category-badge">FOOD</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Lomi</h3>
+<span class="menu-price">₱99.00</span>
+</div>
+<p>A warm noodle favorite that delivers a hearty local-style meal.</p>
+<button class="select-item" onclick="selectFood('lomi')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="food">
+<div class="image-wrap">
+<img alt="Barbecue" class="food-image" src="images/barbeque.jpg"/>
+<span class="category-badge">FOOD</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Barbecue</h3>
+<span class="menu-price">₱59.00</span>
+</div>
+<p>Grilled barbecue with a savory flavor for a quick meal.</p>
+<button class="select-item" onclick="selectFood('barbeque')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="food">
+<div class="image-wrap">
+<img alt="Sisig" class="food-image" src="images/sisig.jpg"/>
+<span class="category-badge">FOOD</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Sisig</h3>
+<span class="menu-price">₱99.00</span>
+</div>
+<p>A flavorful Filipino favorite with a rich and savory taste.</p>
+<button class="select-item" onclick="selectFood('sisig')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="food">
+<div class="image-wrap">
+<img alt="Siomai" class="food-image" src="images/siomai.jpg"/>
+<span class="category-badge">FOOD</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Siomai</h3>
+<span class="menu-price">₱99.00</span>
+</div>
+<p>Bite-sized dumplings that make a convenient snack or side.</p>
+<button class="select-item" onclick="selectFood('siomai')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="food">
+<div class="image-wrap">
+<img alt="Meal 1" class="food-image" src="images/meal1.jpg"/>
+<span class="category-badge">FOOD</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Meal 1</h3>
+<span class="menu-price">₱199.00</span>
+</div>
+<p>A complete meal option prepared for customers who want more.</p>
+<button class="select-item" onclick="selectFood('meal1')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="food">
+<div class="image-wrap">
+<img alt="Rice" class="food-image" src="images/rice.jpg"/>
+<span class="category-badge">FOOD</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Rice</h3>
+<span class="menu-price">₱10.00</span>
+</div>
+<p>A simple rice add-on for meals that need an extra serving.</p>
+<button class="select-item" onclick="selectFood('rice')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="drink">
+<div class="image-wrap">
+<img alt="Coke" class="food-image" src="images/coke.jpg"/>
+<span class="category-badge">DRINK</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Coke</h3>
+<span class="menu-price">₱39.00</span>
+</div>
+<p>A classic chilled soft drink for a refreshing pairing.</p>
+<button class="select-item" onclick="selectFood('coke')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="drink">
+<div class="image-wrap">
+<img alt="Sprite" class="food-image" src="images/sprite.jpg"/>
+<span class="category-badge">DRINK</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Sprite</h3>
+<span class="menu-price">₱39.00</span>
+</div>
+<p>A crisp lemon-lime drink for a clean and refreshing taste.</p>
+<button class="select-item" onclick="selectFood('sprite')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="drink">
+<div class="image-wrap">
+<img alt="Coke Float" class="food-image" src="images/cokefloat.jpg"/>
+<span class="category-badge">DRINK</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Coke Float</h3>
+<span class="menu-price">₱79.00</span>
+</div>
+<p>A chilled Coke combination with a sweet creamy finish.</p>
+<button class="select-item" onclick="selectFood('cokefloat')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="drink">
+<div class="image-wrap">
+<img alt="Coffee" class="food-image" src="images/coffee.jpg"/>
+<span class="category-badge">DRINK</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Coffee</h3>
+<span class="menu-price">₱49.00</span>
+</div>
+<p>A simple coffee option for customers who want a warm drink.</p>
+<button class="select-item" onclick="selectFood('coffee')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="drink">
+<div class="image-wrap">
+<img alt="Water" class="food-image" src="images/water.jpg"/>
+<span class="category-badge">DRINK</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Water</h3>
+<span class="menu-price free-badge">FREE</span>
+</div>
+<p>Complimentary water included with an order.</p>
+<button class="select-item" onclick="selectFood('water')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card" data-category="sweet">
+<div class="image-wrap">
+<img alt="Ice Cream" class="food-image" src="images/icecream.jpg"/>
+<span class="category-badge">SWEET</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>Ice Cream</h3>
+<span class="menu-price">₱59.00</span>
+</div>
+<p>A cool and sweet dessert to complete your meal.</p>
+<button class="select-item" onclick="selectFood('icecream')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+</div>
+</section>
+<section class="section">
+<div class="section-heading">
+<h2><span class="section-title-mark">02</span>Family Meals</h2>
+</div>
+<div class="menu-grid family-grid">
+<article class="menu-card family-card" data-category="family">
+<div class="image-wrap">
+<img alt="BigaEat" class="food-image" src="images/BigaEat.jpg"/>
+<span class="category-badge">FAMILY</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>BigaEat</h3>
+<span class="menu-price">₱1,999.00</span>
+</div>
+<p>A large family package designed for group dining and sharing.</p>
+<button class="select-item" onclick="selectFood('bigaeat')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card family-card" data-category="family">
+<div class="image-wrap">
+<img alt="BigaEat 1" class="food-image" src="images/BigaEat1.jpg"/>
+<span class="category-badge">FAMILY</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>BigaEat 1</h3>
+<span class="menu-price">₱2,999.00</span>
+</div>
+<p>An extra-large family option for bigger groups and occasions.</p>
+<button class="select-item" onclick="selectFood('bigaeat1')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card family-card" data-category="family">
+<div class="image-wrap">
+<img alt="BigaEat 2" class="food-image" src="images/BigaEat2.jpg"/>
+<span class="category-badge">FAMILY</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>BigaEat 2</h3>
+<span class="menu-price">₱999.00</span>
+</div>
+<p>A family-sized option designed for smaller groups.</p>
+<button class="select-item" onclick="selectFood('bigaeat2')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card family-card" data-category="family">
+<div class="image-wrap">
+<img alt="BigaEat 3" class="food-image" src="images/BigaEat3.jpg"/>
+<span class="category-badge">FAMILY</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>BigaEat 3</h3>
+<span class="menu-price">₱1,999.00</span>
+</div>
+<p>A generous family package made for sharing.</p>
+<button class="select-item" onclick="selectFood('bigaeat3')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+<article class="menu-card family-card" data-category="family">
+<div class="image-wrap">
+<img alt="BigaEat 4" class="food-image" src="images/BigaEat4.jpg"/>
+<span class="category-badge">FAMILY</span>
+</div>
+<div class="menu-info">
+<div class="menu-top">
+<h3>BigaEat 4</h3>
+<span class="menu-price">₱999.00</span>
+</div>
+<p>A practical family package for shared meals.</p>
+<button class="select-item" onclick="selectFood('bigaeat4')" type="button">
+                        ADD TO ORDER +
+                    </button>
+</div>
+</article>
+</div>
+</section>
+<section class="section">
+<div class="section-heading">
+<h2><span class="section-title-mark">03</span>Build Your Order</h2>
+</div>
+<div class="order-panel">
+<div class="order-header">
+<h2>🛒 Order Details</h2>
+<p>Select an item, choose the quantity, and add it to your order.</p>
+</div>
+<div class="order-body">
+<div class="form-grid">
+<div>
+<label for="customerName">CUSTOMER NAME</label>
+<input autocomplete="name" id="customerName" maxlength="60" placeholder="Enter customer name" type="text"/>
+</div>
+<div>
+<label for="food">SELECT ITEM</label>
+<select id="food">
+<optgroup label="Food">
+<option value="burger">Burger — ₱299.00</option>
+<option value="fries">Fries — ₱59.00</option>
+<option value="carbonara">Carbonara — ₱99.00</option>
+<option value="pizza">Pizza — ₱199.00</option>
+<option value="lomi">Lomi — ₱99.00</option>
+<option value="barbeque">Barbecue — ₱59.00</option>
+<option value="sisig">Sisig — ₱99.00</option>
+<option value="siomai">Siomai — ₱99.00</option>
+<option value="meal1">Meal 1 — ₱199.00</option>
+<option value="rice">Rice — ₱10.00</option>
+</optgroup>
+<optgroup label="Drinks">
+<option value="coke">Coke — ₱39.00</option>
+<option value="sprite">Sprite — ₱39.00</option>
+<option value="cokefloat">Coke Float — ₱79.00</option>
+<option value="coffee">Coffee — ₱49.00</option>
+<option value="water">Water — FREE</option>
+</optgroup>
+<optgroup label="Sweets">
+<option value="icecream">Ice Cream — ₱59.00</option>
+</optgroup>
+<optgroup label="Family Meals">
+<option value="bigaeat">BigaEat — ₱1,999.00</option>
+<option value="bigaeat1">BigaEat 1 — ₱2,999.00</option>
+<option value="bigaeat2">BigaEat 2 — ₱999.00</option>
+<option value="bigaeat3">BigaEat 3 — ₱1,999.00</option>
+<option value="bigaeat4">BigaEat 4 — ₱999.00</option>
+</optgroup>
+</select>
+</div>
+<div>
+<label for="quantity">QUANTITY</label>
+<input id="quantity" max="100" min="1" step="1" type="number" value="1"/>
+</div>
+<button class="add-button" id="addOrderButton" type="button">
+                        ＋ ADD ORDER
+                    </button>
+</div>
+<div class="order-table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Unit Price</th>
+<th>Quantity</th>
+<th>Subtotal</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="orderList">
+<tr>
+<td class="empty-order" colspan="5">
+                                    Your order is currently empty.
+                                </td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="total-row">
+<span>TOTAL</span>
+<span class="total-value">
+
+                        ₱<span id="total">0.00</span>
+<span class="currency-display">PHP</span>
+</span>
+</div>
+<div class="payment-area">
+<h3>💳 Payment Method</h3>
+<p class="payment-subtitle">
+                        Choose how the customer is paying. Payment processing is simulated for this school activity.
+                    </p>
+<div class="payment-layout">
+<div class="payment-method-panel">
+<div class="payment-methods">
+<div class="method">
+<input checked="" id="gcash" name="paymentMethod" type="radio" value="GCash"/>
+<label for="gcash">
+<span>📱</span>
+<span>
+<span class="method-name">GCash</span>
+<span class="method-description">
+                                                Mobile wallet
+                                            </span>
+</span>
+</label>
+</div>
+<div class="method">
+<input id="maya" name="paymentMethod" type="radio" value="Maya"/>
+<label for="maya">
+<span>📱</span>
+<span>
+<span class="method-name">Maya</span>
+<span class="method-description">
+                                                Mobile wallet
+                                            </span>
+</span>
+</label>
+</div>
+
+<div class="method">
+<input id="card" name="paymentMethod" type="radio" value="Credit / Debit Card"/>
+<label for="card">
+<span>💳</span>
+<span>
+<span class="method-name">
+                                                Credit / Debit Card
+                                            </span>
+<span class="method-description">
+                                                Card payment
+                                            </span>
+</span>
+</label>
+</div>
+<div class="method">
+<input id="cash" name="paymentMethod" type="radio" value="Cash"/>
+<label for="cash">
+<span>💵</span>
+<span>
+<span class="method-name">Cash</span>
+<span class="method-description">
+                                                Physical payment
+                                            </span>
+</span>
+</label>
+</div>
+
+</div>
+</div>
+<div class="payment-detail-panel">
+<div class="payment-fields">
+<div id="standardPaymentField">
+<label for="payment">
+                                        AMOUNT RECEIVED (PHP)
+                                    </label>
+<input id="payment" min="0" placeholder="Enter amount received" step="0.01" type="number"/>
+</div>
+<div>
+<label>CHANGE</label>
+<div class="change-box">
+                                        ₱<span id="change">0.00</span>
+</div>
+</div>
+<div class="payment-field-full">
+<label>PAYMENT STATUS</label>
+<div class="payment-help" id="paymentStatus">
+                                        Waiting for payment information.
+                                    </div>
+</div>
+</div>
+<div class="payment-actions">
+<button class="payment-button" id="calculateButton" type="button">
+                                    💰 CALCULATE PAYMENT
+                                </button>
+<button class="print-button" id="printButton" type="button">
+                                    🖨 PRINT RECEIPT
+                                </button>
+<button class="clear-button" id="clearButton" type="button">
+                                    ✕ CLEAR ORDER
+                                </button>
+</div>
+<p aria-live="polite" class="message" id="message"></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<div id="receipt">
+<div class="center">
+<h2>TECH BITE</h2>
+<p>ORDER RECEIPT</p>
+<p id="receiptCustomer"></p>
+<p id="receiptDate"></p>
+<p id="receiptMethod"></p>
+</div>
+<div class="line"></div>
+<div class="receipt-row">
+<strong>ITEM / QTY</strong>
+<strong>AMOUNT</strong>
+</div>
+<div class="line"></div>
+<div id="receiptItems"></div>
+<div class="receipt-summary">
+<div class="line"></div>
+<div class="receipt-row">
+<strong>TOTAL COST</strong>
+<strong id="receiptTotal"></strong>
+</div>
+<div class="receipt-row">
+<span>AMOUNT RECEIVED</span>
+<span id="receiptPayment"></span>
+</div>
+<div class="receipt-row">
+<span>CHANGE DUE</span>
+<span id="receiptChange"></span>
+</div>
+<div class="line"></div>
+<div class="center">
+<p><strong>THANK YOU FOR ORDERING!</strong></p>
+<p>Please come again.</p>
+<p>TECH BITE</p>
+</div>
+</div>
+</div><div aria-hidden="true" class="modal-overlay tf-account-overlay" id="accountModal">
+<section aria-describedby="accountModalDescription" aria-labelledby="accountModalTitle" aria-modal="true" class="account-modal tf-account-shell" role="dialog" tabindex="-1">
+<div aria-hidden="true" class="tf-account-frame"></div>
+<header class="tf-account-header">
+<div aria-label="TECHFORGE" class="tf-account-brand">
+<span aria-hidden="true" class="tf-account-brand-mark">F</span>
+<span>TECH<span>FORGE</span></span>
+</div>
+<button aria-label="Close account dialog" class="modal-close tf-account-close" onclick="closeAccount()" title="Close account" type="button">×</button>
+</header>
+<div class="tf-account-layout">
+<section aria-label="Account overview" class="tf-account-summary">
+<div class="tf-account-profile-card">
+<div aria-label="Account profile picture" class="tf-account-avatar" id="accountAvatar">TF</div>
+<div class="tf-account-identity">
+<h2 class="tf-account-name" id="accountName">ACCOUNT</h2>
+<p class="tf-account-email"><span aria-hidden="true" class="tf-account-mail-icon">✉</span><span id="accountEmail">Not logged in</span></p>
+<span class="tf-account-status" id="accountStatus"><span aria-hidden="true"></span> Guest</span>
+</div>
+</div>
+<div class="tf-account-overview" id="accountOverview">
+<div class="tf-account-section-title"><span aria-hidden="true" class="tf-account-title-icon">▥</span>Account Overview</div>
+<div class="tf-account-stats">
+<div class="tf-account-stat">
+<span aria-hidden="true" class="tf-account-stat-icon">▦</span>
+<span class="tf-account-stat-label">Member Since</span>
+<strong id="accountMemberSince">—</strong>
+</div>
+<div class="tf-account-stat">
+<span aria-hidden="true" class="tf-account-stat-icon">▱</span>
+<span class="tf-account-stat-label">Projects</span>
+<strong id="accountProjectCount">—</strong>
+</div>
+<div class="tf-account-stat">
+<span aria-hidden="true" class="tf-account-stat-icon">◷</span>
+<span class="tf-account-stat-label">Last Login</span>
+<strong id="accountLastLogin">—</strong>
+</div>
+</div>
+</div>
+<div class="tf-account-local-note" id="accountLocalNote">
+<span aria-hidden="true" class="tf-account-local-icon">✓</span>
+<div><strong>Local account storage</strong><span>This is a local demonstration account. Passwords are stored as readable text in this browser, not protected by server-side authentication. Do not reuse a real password or enter sensitive personal information.</span></div>
+</div>
+<button class="tf-account-logout" id="accountLogoutButton" onclick="logout()" type="button">
+<span aria-hidden="true">↪</span> Log Out
+        </button>
+<div class="tf-account-guest" hidden="" id="accountGuestPanel">
+<p class="tf-account-guest-title">Welcome to TECHFORGE</p>
+<p>Sign in to manage your profile, or create an account to get started.</p>
+<div class="tf-account-guest-actions">
+<button class="tf-account-primary" onclick="openLogin()" type="button">Sign In</button>
+<button class="tf-account-secondary" onclick="openRegister()" type="button">Create Account</button>
+</div>
+</div>
+</section>
+<section aria-labelledby="accountModalTitle" class="tf-account-editor">
+<div class="tf-account-editor-heading">
+<span aria-hidden="true" class="tf-account-heading-rule"></span>
+<div>
+<p class="tf-account-kicker">YOUR PERSONAL SPACE</p>
+<h1 id="accountModalTitle">Edit Profile</h1>
+<p id="accountModalDescription">Update your personal information and profile.</p>
+</div>
+</div>
+<form class="tf-account-form" id="accountProfileForm" onsubmit="saveProfile(event)">
+<div class="tf-account-form-main">
+<div class="tf-account-photo-panel">
+<div aria-label="Profile picture preview" class="tf-account-avatar tf-account-avatar-preview" id="profilePreviewAvatar">TF</div>
+<p class="tf-account-photo-title">Change Photo</p>
+<p class="tf-account-photo-hint">JPG, PNG or WebP · Max 1 MB</p>
+<input accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="profilePictureHelp" class="tf-account-file-input" id="profilePicture" type="file"/>
+<label class="tf-account-file-button" for="profilePicture">
+<span aria-hidden="true">▣</span> Choose File
+              </label>
+<span class="tf-account-file-name" id="profilePictureHelp">No file selected</span>
+</div>
+<div class="tf-account-fields">
+<div class="tf-account-field">
+<label for="profileName">Display Name</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">♙</span><input autocomplete="name" id="profileName" maxlength="30" required="" type="text"/></div>
+</div>
+<div class="tf-account-field tf-account-email-field">
+<label for="profileEmail">Email Address</label>
+<div class="tf-account-email-row">
+<div class="tf-account-input-wrap"><span aria-hidden="true">✉</span><input aria-describedby="profileEmailHelp" autocomplete="email" id="profileEmail" maxlength="254" readonly="" required="" type="email"/></div>
+<button aria-controls="emailChangeVerification" aria-expanded="false" class="tf-account-email-action" id="changeEmailButton" onclick="toggleEmailChange()" type="button">Change email</button>
+</div>
+<small class="tf-account-email-help" id="profileEmailHelp">Your email is locked until you choose to change it.</small>
+<div class="tf-account-email-verification" hidden="" id="emailChangeVerification">
+<label for="emailChangePassword">Confirm it's you</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">▣</span><input autocomplete="current-password" id="emailChangePassword" placeholder="Enter your current password" type="password"/><button aria-label="Show current password" aria-pressed="false" class="tf-password-toggle" data-password-target="emailChangePassword" type="button">Show</button></div>
+<small>Enter your current password to authorize this email change.</small>
+</div>
+</div>
+<div class="tf-account-field">
+<label for="profilePassword">New Password</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">▣</span><input autocomplete="new-password" id="profilePassword" minlength="6" placeholder="Leave blank to keep current" type="password"/><button aria-label="Show new password" aria-pressed="false" class="tf-password-toggle" data-password-target="profilePassword" type="button">Show</button></div>
+</div>
+<div class="tf-account-field">
+<label for="profileConfirmPassword">Confirm New Password</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">▣</span><input autocomplete="new-password" id="profileConfirmPassword" minlength="6" placeholder="Confirm new password" type="password"/><button aria-label="Show confirmed password" aria-pressed="false" class="tf-password-toggle" data-password-target="profileConfirmPassword" type="button">Show</button></div>
+</div>
+</div>
+</div>
+<div class="tf-account-preferences">
+<div class="tf-account-preferences-title"><span aria-hidden="true">⚙</span> Profile Settings</div>
+<div class="tf-account-preference-row">
+<label for="accountThemePreference"><span aria-hidden="true">◐</span> Theme Preference</label>
+<select id="accountThemePreference" name="accountThemePreference">
+<option value="dark">Dark Mode</option>
+<option value="light">Light Mode</option>
+</select>
+</div>
+<div class="tf-account-preference-row tf-account-privacy-row">
+<span class="tf-account-preference-label"><span aria-hidden="true">♧</span> Account Storage</span>
+<span class="tf-account-local-tag">LOCAL BROWSER</span>
+<small>Local demo only. Passwords are stored as readable text in this browser; do not reuse a real password or enter sensitive information.</small>
+</div>
+</div>
+<p aria-live="polite" class="tf-account-message" id="profileMessage" role="status"></p>
+<div class="tf-account-form-actions">
+<button class="tf-account-primary tf-account-save" type="submit"><span aria-hidden="true">▣</span> Save Changes</button>
+<button class="tf-account-secondary tf-account-cancel" onclick="closeAccount()" type="button"><span aria-hidden="true">×</span> Cancel</button>
+</div>
+</form>
+<div class="tf-account-guest-editor" hidden="" id="accountGuestEditor">
+<div aria-hidden="true" class="tf-account-guest-editor-mark">F</div>
+<h2>Sign in to edit your profile</h2>
+<p>Your profile details and account settings will appear here after you sign in.</p>
+<button class="tf-account-primary" onclick="openLogin()" type="button">Continue to Login</button>
+</div>
+</section>
+</div>
+</section>
+</div><div aria-hidden="true" class="modal-overlay" id="loginModal">
+<div aria-labelledby="loginModalTitle" aria-modal="true" class="account-modal" role="dialog" tabindex="-1">
+<button aria-label="Close login dialog" class="modal-close" onclick="closeLogin()" type="button">×</button>
+<p class="small-title">ACCOUNT LOGIN</p>
+<h2 id="loginModalTitle">WELCOME <span>BACK</span></h2>
+<form class="auth-form" onsubmit="login(event)">
+<div class="form-group">
+<label for="loginEmail">EMAIL</label>
+<input autocomplete="email" id="loginEmail" placeholder="Enter your email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="loginPassword">PASSWORD</label>
+<input autocomplete="current-password" id="loginPassword" placeholder="Enter your password" required="" type="password"/>
+</div>
+<div class="tf-account-local-note tf-account-security-notice" role="note" aria-label="Demo account security notice">
+    <span class="tf-account-local-icon" aria-hidden="true">!</span>
+    <div><strong>DEMO ACCOUNT ONLY</strong><span>This prototype stores passwords as readable text in this browser's local storage. Do not use a real or reused password, and do not enter sensitive personal information. This is not server-side authentication.</span></div>
+</div>
+<p aria-live="polite" class="form-error" id="loginMessage" role="status"></p>
+<button class="button" type="submit">LOGIN</button>
+</form>
+<p class="auth-switch">
+
+            Don't have an account?
+
+            <button onclick="switchToRegister()" type="button">REGISTER</button>
+</p>
+</div>
+</div><div aria-hidden="true" class="modal-overlay" id="registerModal">
+<div aria-labelledby="registerModalTitle" aria-modal="true" class="account-modal" role="dialog" tabindex="-1">
+<button aria-label="Close registration dialog" class="modal-close" onclick="closeRegister()" type="button">×</button>
+<p class="small-title">CREATE ACCOUNT</p>
+<h2 id="registerModalTitle">JOIN <span>TECHFORGE</span></h2>
+<form class="auth-form" onsubmit="register(event)">
+<div class="form-group">
+<label for="registerName">DISPLAY NAME</label>
+<input autocomplete="name" id="registerName" maxlength="30" placeholder="Enter your name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="registerEmail">EMAIL</label>
+<input autocomplete="email" id="registerEmail" placeholder="Enter your email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="registerPassword">PASSWORD</label>
+<input autocomplete="new-password" id="registerPassword" minlength="6" placeholder="Create a password" required="" type="password"/>
+</div>
+<div class="form-group">
+<label for="registerConfirm">CONFIRM PASSWORD</label>
+<input autocomplete="new-password" id="registerConfirm" minlength="6" placeholder="Confirm your password" required="" type="password"/>
+</div>
+<div class="tf-account-local-note tf-account-security-notice" role="note" aria-label="Demo account security notice">
+    <span class="tf-account-local-icon" aria-hidden="true">!</span>
+    <div><strong>DEMO ACCOUNT ONLY</strong><span>This prototype stores passwords as readable text in this browser's local storage. Do not use a real or reused password, and do not enter sensitive personal information. This is not server-side authentication.</span></div>
+</div>
+<p aria-live="polite" class="form-error" id="registerMessage" role="status"></p>
+<button class="button" type="submit">CREATE ACCOUNT</button>
+</form>
+<p class="auth-switch">
+
+            Already have an account?
+
+            <button onclick="switchToLogin()" type="button">LOGIN</button>
+</p>
+</div>
+</div>
+<script>
+
+"use strict";
+
+const menu = {
+
+    burger: {
+        name: "Burger",
+        price: 29900,
+        category: "Food"
+    },
+
+    fries: {
+        name: "Fries",
+        price: 5900,
+        category: "Food"
+    },
+
+    carbonara: {
+        name: "Carbonara",
+        price: 9900,
+        category: "Food"
+    },
+
+    pizza: {
+        name: "Pizza",
+        price: 19900,
+        category: "Food"
+    },
+
+    lomi: {
+        name: "Lomi",
+        price: 9900,
+        category: "Food"
+    },
+
+    barbeque: {
+        name: "Barbecue",
+        price: 5900,
+        category: "Food"
+    },
+
+    sisig: {
+        name: "Sisig",
+        price: 9900,
+        category: "Food"
+    },
+
+    siomai: {
+        name: "Siomai",
+        price: 9900,
+        category: "Food"
+    },
+
+    meal1: {
+        name: "Meal 1",
+        price: 19900,
+        category: "Food"
+    },
+
+    rice: {
+        name: "Rice",
+        price: 1000,
+        category: "Food"
+    },
+
+    coke: {
+        name: "Coke",
+        price: 3900,
+        category: "Drink"
+    },
+
+    sprite: {
+        name: "Sprite",
+        price: 3900,
+        category: "Drink"
+    },
+
+    cokefloat: {
+        name: "Coke Float",
+        price: 7900,
+        category: "Drink"
+    },
+
+    coffee: {
+        name: "Coffee",
+        price: 4900,
+        category: "Drink"
+    },
+
+    water: {
+        name: "Water",
+        price: 0,
+        category: "Drink"
+    },
+
+    icecream: {
+        name: "Ice Cream",
+        price: 5900,
+        category: "Sweet"
+    },
+
+    bigaeat: {
+        name: "BigaEat",
+        price: 199900,
+        category: "Family"
+    },
+
+    bigaeat1: {
+        name: "BigaEat 1",
+        price: 299900,
+        category: "Family"
+    },
+
+    bigaeat2: {
+        name: "BigaEat 2",
+        price: 99900,
+        category: "Family"
+    },
+
+    bigaeat3: {
+        name: "BigaEat 3",
+        price: 199900,
+        category: "Family"
+    },
+
+    bigaeat4: {
+        name: "BigaEat 4",
+        price: 99900,
+        category: "Family"
+    }
+
+};
+
+const currencyData = {
+
+    PHP: {
+        symbol: "₱",
+        label: "PHP",
+        rate: 1
+    },
+
+    USD: {
+        symbol: "$",
+        label: "USD",
+        rate: 0.0175
+    }
+
+};
+
+let orders = [];
+let total = 0;
+let lastPaymentResult = null;
+
+const elements = {
+
+    customerName: document.getElementById("customerName"),
+    food: document.getElementById("food"),
+    quantity: document.getElementById("quantity"),
+    addOrderButton: document.getElementById("addOrderButton"),
+    orderList: document.getElementById("orderList"),
+    total: document.getElementById("total"),
+    cartCount: document.getElementById("cartCount"),
+    payment: document.getElementById("payment"),
+    change: document.getElementById("change"),
+    paymentStatus: document.getElementById("paymentStatus"),
+    calculateButton: document.getElementById("calculateButton"),
+    printButton: document.getElementById("printButton"),
+    clearButton: document.getElementById("clearButton"),
+    message: document.getElementById("message"),
+    receiptCustomer: document.getElementById("receiptCustomer"),
+    receiptDate: document.getElementById("receiptDate"),
+    receiptMethod: document.getElementById("receiptMethod"),
+    receiptItems: document.getElementById("receiptItems"),
+    receiptTotal: document.getElementById("receiptTotal"),
+    receiptPayment: document.getElementById("receiptPayment"),
+    receiptChange: document.getElementById("receiptChange"),
+    receipt: document.getElementById("receipt"),
+    paperSize: document.getElementById("paperSize")
+
+};
+
+function phpToUsd(value) {
+    return value * currencyData.USD.rate;
+}
+
+function formatPHP(cents) {
+
+    return (cents / 100).toLocaleString("en-PH", {
+
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+
+    });
+
+}
+
+function formatUSDFromPHP(cents) {
+
+    return phpToUsd(cents / 100).toLocaleString("en-US", {
+
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+
+    });
+
+}
+
+function formatCrypto(value) {
+
+    return Number(value).toLocaleString("en-US", {
+
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 8
+
+    });
+
+}
+
+function getPaymentMethod() {
+
+    const selected = document.querySelector(
+        'input[name="paymentMethod"]:checked'
+    );
+
+    if (!selected) {
+        return "GCash";
+    }
+
+    return selected.value;
+
+}
+
+function getCurrencyDisplay(cents) {
+
+    return "₱" +
+        formatPHP(cents) +
+        " / $" +
+        formatUSDFromPHP(cents);
+
+}
+
+function setMessage(text) {
+
+    elements.message.textContent = text;
+
+}
+
+function setStatus(text) {
+
+    elements.paymentStatus.textContent = text;
+
+}
+
+function selectFood(foodKey) {
+
+    if (!menu[foodKey]) {
+        return;
+    }
+
+    elements.food.value = foodKey;
+
+    elements.quantity.focus();
+
+    setMessage(menu[foodKey].name + " selected.");
+
+    document.querySelector(".order-panel").scrollIntoView({
+
+        behavior: "smooth",
+        block: "center"
+
+    });
+
+}
+
+function validateCustomerName() {
+
+    const name = elements.customerName.value.trim();
+
+    if (name === "") {
+
+        setMessage(
+            "Enter the customer name before adding an order."
+        );
+
+        elements.customerName.focus();
+
+        return false;
+
+    }
+
+    if (name.length < 2) {
+
+        setMessage(
+            "Customer name must contain at least 2 characters."
+        );
+
+        elements.customerName.focus();
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+function validateQuantity() {
+
+    const quantity = Number(elements.quantity.value);
+
+    if (!Number.isInteger(quantity)) {
+
+        setMessage("Quantity must be a whole number.");
+
+        elements.quantity.focus();
+
+        return false;
+
+    }
+
+    if (quantity < 1 || quantity > 100) {
+
+        setMessage("Enter a quantity from 1 to 100.");
+
+        elements.quantity.focus();
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+function addOrder() {
+
+    if (!validateCustomerName()) {
+        return;
+    }
+
+    if (!validateQuantity()) {
+        return;
+    }
+
+    const foodKey = elements.food.value;
+    const quantity = Number(elements.quantity.value);
+    const item = menu[foodKey];
+
+    if (!item) {
+
+        setMessage(
+            "The selected item could not be found."
+        );
+
+        return;
+
+    }
+
+    const existing = orders.find(function(order) {
+
+        return order.key === foodKey;
+
+    });
+
+    if (existing) {
+
+        const updatedQuantity = existing.quantity + quantity;
+
+        if (updatedQuantity > 100) {
+
+            const remainingQuantity = 100 - existing.quantity;
+
+            if (remainingQuantity > 0) {
+                setMessage(
+                    "Only " + remainingQuantity + " more " + item.name +
+                    " can be added. The maximum is 100 per item."
+                );
+            } else {
+                setMessage(
+                    item.name + " is already at the 100-item limit. " +
+                    "Remove some from the order before adding more."
+                );
+            }
+
+            elements.quantity.focus();
+            return;
+
+        }
+
+        existing.quantity = updatedQuantity;
+
+    } else {
+
+        orders.push({
+
+            key: foodKey,
+            name: item.name,
+            price: item.price,
+            quantity: quantity,
+            category: item.category
+
+        });
+
+    }
+
+    elements.quantity.value = "1";
+
+    lastPaymentResult = null;
+
+    resetPaymentDisplay();
+
+    renderOrders();
+
+    updateCartCount();
+
+    updateTotalDisplay();
+
+    setMessage(item.name + " added to your order.");
+
+}
+
+function removeOrder(index) {
+
+    if (index < 0 || index >= orders.length) {
+        return;
+    }
+
+    const removed = orders[index];
+
+    orders.splice(index, 1);
+
+    lastPaymentResult = null;
+
+    resetPaymentDisplay();
+
+    renderOrders();
+
+    updateCartCount();
+
+    updateTotalDisplay();
+
+    setMessage(removed.name + " removed from your order.");
+
+}
+
+function changeQuantity(index, amount) {
+
+    if (index < 0 || index >= orders.length) {
+        return;
+    }
+
+    const order = orders[index];
+
+    const newQuantity = order.quantity + amount;
+
+    if (newQuantity < 1) {
+
+        removeOrder(index);
+
+        return;
+
+    }
+
+    if (newQuantity > 100) {
+
+        setMessage(
+            "Maximum quantity for one item is 100."
+        );
+
+        return;
+
+    }
+
+    order.quantity = newQuantity;
+
+    lastPaymentResult = null;
+
+    resetPaymentDisplay();
+
+    renderOrders();
+
+    updateCartCount();
+
+    updateTotalDisplay();
+
+    setMessage(order.name + " quantity updated.");
+
+}
+
+function calculateTotal() {
+
+    let result = 0;
+
+    orders.forEach(function(order) {
+
+        result += order.price * order.quantity;
+
+    });
+
+    return result;
+
+}
+
+function renderOrders() {
+
+    elements.orderList.innerHTML = "";
+
+    if (orders.length === 0) {
+
+        const row = document.createElement("tr");
+
+        const cell = document.createElement("td");
+
+        cell.colSpan = 5;
+
+        cell.className = "empty-order";
+
+        cell.textContent =
+            "Your order is currently empty.";
+
+        row.appendChild(cell);
+
+        elements.orderList.appendChild(row);
+
+        return;
+
+    }
+
+    orders.forEach(function(order, index) {
+
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+
+        const priceCell = document.createElement("td");
+
+        const quantityCell = document.createElement("td");
+
+        const subtotalCell = document.createElement("td");
+
+        const actionCell = document.createElement("td");
+
+        const quantityControls =
+            document.createElement("div");
+
+        const minusButton =
+            document.createElement("button");
+
+        const quantityText =
+            document.createElement("span");
+
+        const plusButton =
+            document.createElement("button");
+
+        const removeButton =
+            document.createElement("button");
+
+        const subtotal =
+            order.price * order.quantity;
+
+        nameCell.textContent = order.name;
+
+        priceCell.textContent =
+            "₱" + formatPHP(order.price);
+
+        subtotalCell.textContent =
+            "₱" + formatPHP(subtotal);
+
+        quantityControls.className =
+            "quantity-controls";
+
+        minusButton.type = "button";
+
+        minusButton.className =
+            "quantity-button";
+
+        minusButton.textContent = "−";
+
+        minusButton.addEventListener(
+            "click",
+            function() {
+                changeQuantity(index, -1);
+            }
+        );
+
+        quantityText.textContent =
+            order.quantity;
+
+        plusButton.type = "button";
+
+        plusButton.className =
+            "quantity-button";
+
+        plusButton.textContent = "+";
+
+        plusButton.addEventListener(
+            "click",
+            function() {
+                changeQuantity(index, 1);
+            }
+        );
+
+        quantityControls.appendChild(
+            minusButton
+        );
+
+        quantityControls.appendChild(
+            quantityText
+        );
+
+        quantityControls.appendChild(
+            plusButton
+        );
+
+        quantityCell.appendChild(
+            quantityControls
+        );
+
+        removeButton.type = "button";
+
+        removeButton.className =
+            "remove-button";
+
+        removeButton.textContent = "REMOVE";
+
+        removeButton.addEventListener(
+            "click",
+            function() {
+                removeOrder(index);
+            }
+        );
+
+        actionCell.appendChild(
+            removeButton
+        );
+
+        row.appendChild(nameCell);
+
+        row.appendChild(priceCell);
+
+        row.appendChild(quantityCell);
+
+        row.appendChild(subtotalCell);
+
+        row.appendChild(actionCell);
+
+        elements.orderList.appendChild(row);
+
+    });
+
+}
+
+function updateCartCount() {
+
+    let count = 0;
+
+    orders.forEach(function(order) {
+
+        count += order.quantity;
+
+    });
+
+    elements.cartCount.textContent = count;
+
+}
+
+function updateTotalDisplay() {
+
+    total = calculateTotal();
+
+    elements.total.textContent =
+        formatPHP(total);
+
+}
+
+function resetPaymentDisplay() {
+
+    elements.change.textContent =
+        "0.00";
+
+    lastPaymentResult = null;
+
+    setStatus(
+        "Waiting for payment information."
+    );
+
+}
+
+function clearPaymentInputs() {
+
+    elements.payment.value = "";
+
+}
+
+function updatePaymentUI() {
+
+    const method = getPaymentMethod();
+
+    if (method === "Cash") {
+        setStatus("Enter the cash amount received. Change will be calculated automatically.");
+    } else if (method === "Credit / Debit Card") {
+        setStatus("Demo only: enter the simulated card payment amount. No card details or real transaction are processed.");
+    } else {
+        setStatus("Demo only: enter the simulated amount received through " + method + ". No wallet transaction is processed.");
+    }
+
+    elements.change.textContent = "0.00";
+    lastPaymentResult = null;
+
+}
+
+function parseStandardPayment() {
+
+    const text =
+        elements.payment.value.trim();
+
+    if (text === "") {
+
+        setMessage(
+            "Enter the amount received."
+        );
+
+        elements.payment.focus();
+
+        return null;
+
+    }
+
+    if (!/^\d+(\.\d{1,2})?$/.test(text)) {
+
+        setMessage(
+            "Enter a valid amount with up to two decimal places."
+        );
+
+        elements.payment.focus();
+
+        return null;
+
+    }
+
+    const amount = Number(text);
+
+    if (!Number.isFinite(amount) || amount < 0) {
+
+        setMessage(
+            "Enter a valid non-negative payment amount."
+        );
+
+        elements.payment.focus();
+
+        return null;
+
+    }
+
+    const cents =
+        Math.round(amount * 100);
+
+    if (!Number.isSafeInteger(cents)) {
+
+        setMessage(
+            "Payment amount is too large."
+        );
+
+        return null;
+
+    }
+
+    return cents;
+
+}
+
+
+function calculateChange() {
+
+    if (orders.length === 0) {
+
+        setMessage(
+            "Please add an order first."
+        );
+
+        return null;
+
+    }
+
+    const method =
+        getPaymentMethod();
+
+    const paymentCents = parseStandardPayment();
+
+    if (paymentCents === null) {
+        elements.change.textContent = "0.00";
+        return null;
+    }
+
+    if (paymentCents < total) {
+
+        const remaining =
+            total - paymentCents;
+
+        elements.change.textContent =
+            "0.00";
+
+        setStatus(
+            "Insufficient payment. Remaining: ₱" +
+            formatPHP(remaining)
+        );
+
+        setMessage(
+            "Insufficient payment. Add ₱" +
+            formatPHP(remaining) +
+            "."
+        );
+
+        return null;
+
+    }
+
+    const changeCents =
+        paymentCents - total;
+
+    elements.change.textContent =
+        formatPHP(changeCents);
+
+    setStatus(
+        "Simulation complete. Amount received: ₱" +
+        formatPHP(paymentCents) +
+        ". Change: ₱" +
+        formatPHP(changeCents) +
+        ". No real transaction was processed."
+    );
+
+    setMessage(
+        "Simulated payment is sufficient. You can print the receipt."
+    );
+
+    lastPaymentResult = {
+
+        method: method,
+        paymentCents: paymentCents,
+        changeCents: changeCents,
+    };
+
+    return lastPaymentResult;
+
+}
+
+function getCustomerName() {
+
+    return elements.customerName.value.trim();
+
+}
+
+function prepareReceipt(result) {
+
+    const customerName =
+        getCustomerName();
+
+    const method =
+        result.method;
+
+    elements.receiptCustomer.textContent =
+        "CUSTOMER: " +
+        customerName;
+
+    elements.receiptDate.textContent =
+        new Date().toLocaleString("en-PH");
+
+    elements.receiptMethod.textContent =
+        "PAYMENT: " +
+        method;
+
+    elements.receiptItems.innerHTML =
+        "";
+
+    orders.forEach(function(order) {
+
+        const itemBox =
+            document.createElement("div");
+
+        const name =
+            document.createElement("p");
+
+        const details =
+            document.createElement("div");
+
+        const quantityPrice =
+            document.createElement("span");
+
+        const subtotal =
+            document.createElement("span");
+
+        const subtotalCents =
+            order.price *
+            order.quantity;
+
+        itemBox.className =
+            "receipt-item";
+
+        details.className =
+            "receipt-row";
+
+        name.textContent =
+            order.name;
+
+        quantityPrice.textContent =
+            order.quantity +
+            " x ₱" +
+            formatPHP(order.price);
+
+        subtotal.textContent =
+            "₱" +
+            formatPHP(subtotalCents);
+
+        details.appendChild(
+            quantityPrice
+        );
+
+        details.appendChild(
+            subtotal
+        );
+
+        itemBox.appendChild(
+            name
+        );
+
+        itemBox.appendChild(
+            details
+        );
+
+        elements.receiptItems.appendChild(
+            itemBox
+        );
+
+    });
+
+    elements.receiptTotal.textContent =
+        "₱" + formatPHP(total);
+
+    elements.receiptPayment.textContent =
+        "PHP " + formatPHP(result.paymentCents);
+
+    elements.receiptChange.textContent =
+        "PHP " +
+        formatPHP(
+            result.changeCents
+        );
+
+}
+
+function setReceiptPaperSize() {
+
+    elements.receipt.classList.add(
+        "measuring"
+    );
+
+    const heightInPixels =
+        elements.receipt.getBoundingClientRect().height;
+
+    const heightInMillimeters =
+        heightInPixels *
+        25.4 /
+        96;
+
+    const paperHeight =
+        Math.max(
+            100,
+            Math.ceil(
+                heightInMillimeters + 5
+            )
+        );
+
+    elements.receipt.classList.remove(
+        "measuring"
+    );
+
+    elements.paperSize.textContent =
+        "@page { size: 80mm " +
+        paperHeight +
+        "mm; margin: 0; }";
+
+}
+
+function printReceipt() {
+
+    if (!validateCustomerName()) {
+        return;
+    }
+
+    if (orders.length === 0) {
+
+        setMessage(
+            "Please add an order first."
+        );
+
+        return;
+
+    }
+
+    const result =
+        calculateChange();
+
+    if (!result) {
+        return;
+    }
+
+    prepareReceipt(result);
+
+    setReceiptPaperSize();
+
+    window.print();
+
+}
+
+function clearOrder() {
+
+    orders = [];
+
+    total = 0;
+
+    lastPaymentResult = null;
+
+    elements.customerName.value =
+        "";
+
+    elements.quantity.value =
+        "1";
+
+    clearPaymentInputs();
+
+    elements.change.textContent =
+        "0.00";
+
+    elements.total.textContent =
+        "0.00";
+
+    elements.receiptItems.innerHTML =
+        "";
+
+    elements.receiptTotal.textContent =
+        "";
+
+    elements.receiptPayment.textContent =
+        "";
+
+    elements.receiptChange.textContent =
+        "";
+
+    elements.receiptCustomer.textContent =
+        "";
+
+    elements.receiptDate.textContent =
+        "";
+
+    elements.receiptMethod.textContent =
+        "";
+
+    document.getElementById(
+        "gcash"
+    ).checked = true;
+
+    renderOrders();
+
+    updateCartCount();
+
+    updatePaymentUI();
+
+    setMessage(
+        "Order cleared."
+    );
+
+}
+
+function applyCategoryFilter(filter) {
+
+    const cards =
+        document.querySelectorAll(
+            ".menu-card"
+        );
+
+    const buttons =
+        document.querySelectorAll(
+            ".category-button"
+        );
+
+    buttons.forEach(function(button) {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.filter === filter
+        );
+
+    });
+
+    cards.forEach(function(card) {
+
+        const category =
+            card.dataset.category;
+
+        const shouldShow =
+            filter === "all" ||
+            category === filter;
+
+        card.classList.toggle(
+            "hidden",
+            !shouldShow
+        );
+
+    });
+
+}
+
+function attachCategoryFilters() {
+
+    const buttons =
+        document.querySelectorAll(
+            ".category-button"
+        );
+
+    buttons.forEach(function(button) {
+
+        button.addEventListener(
+            "click",
+            function() {
+
+                applyCategoryFilter(
+                    button.dataset.filter
+                );
+
+            }
+        );
+
+    });
+
+}
+
+function attachPaymentListeners() {
+
+    const paymentInputs =
+        document.querySelectorAll('input[name="paymentMethod"]');
+
+    paymentInputs.forEach(function(input) {
+        input.addEventListener("change", function() {
+            elements.payment.value = "";
+            resetPaymentDisplay();
+            updatePaymentUI();
+        });
+    });
+
+    elements.payment.addEventListener("input", resetPaymentDisplay);
+
+}
+
+function attachMainListeners() {
+
+    elements.addOrderButton.addEventListener(
+        "click",
+        addOrder
+    );
+
+    elements.calculateButton.addEventListener(
+        "click",
+        calculateChange
+    );
+
+    elements.printButton.addEventListener(
+        "click",
+        printReceipt
+    );
+
+    elements.clearButton.addEventListener(
+        "click",
+        clearOrder
+    );
+
+    elements.food.addEventListener(
+        "change",
+        function() {
+
+            const item =
+                menu[
+                    elements.food.value
+                ];
+
+            if (item) {
+
+                setMessage(
+                    item.name +
+                    " selected — ₱" +
+                    formatPHP(item.price)
+                );
+
+            }
+
+        }
+    );
+
+    elements.quantity.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Enter") {
+                addOrder();
+            }
+
+        }
+    );
+
+    elements.customerName.addEventListener(
+        "input",
+        function() {
+
+            if (
+                elements.customerName.value.trim() !== ""
+            ) {
+
+                if (
+                    elements.message.textContent ===
+                    "Enter the customer name before adding an order."
+                ) {
+
+                    setMessage("");
+
+                }
+
+            }
+
+        }
+    );
+
+}
+
+function initializeSystem() {
+
+    attachCategoryFilters();
+
+    attachPaymentListeners();
+
+    attachMainListeners();
+
+    updatePaymentUI();
+
+    renderOrders();
+
+    updateCartCount();
+
+    updateTotalDisplay();
+
+    setMessage(
+        "Ready for your order."
+    );
+
+}
+
+initializeSystem();
+
+</script>
+<script id="techforge-food-account-controller">
+"use strict";
+
+/* --------------------------------------------------------------------------
+   TECHFORGE account data
+   Uses the existing storage keys and user object format for compatibility.
+   -------------------------------------------------------------------------- */
+
+const USERS_STORAGE_KEY = "techforgeUsers";
+const CURRENT_USER_STORAGE_KEY = "techforgeCurrentUser";
+const MAX_PROFILE_IMAGE_BYTES = 1024 * 1024;
+
+function normalizeEmail(value) {
+    return String(value || "").trim().toLowerCase();
+}
+
+function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function getUsers() {
+    let storedValue;
+
+    try {
+        storedValue = localStorage.getItem(USERS_STORAGE_KEY);
+    } catch (error) {
+        throw new Error("Browser storage is unavailable. Enable local storage and try again.");
+    }
+
+    if (!storedValue) {
+        return [];
+    }
+
+    let users;
+
+    try {
+        users = JSON.parse(storedValue);
+    } catch (error) {
+        throw new Error("Saved account data could not be read. Your existing data was left untouched.");
+    }
+
+    if (!Array.isArray(users)) {
+        throw new Error("Saved account data has an unexpected format. Your existing data was left untouched.");
+    }
+
+    const hasInvalidRecord = users.some(function (user) {
+        return !user || typeof user !== "object" || Array.isArray(user);
+    });
+
+    if (hasInvalidRecord) {
+        throw new Error("Saved account data contains an invalid record. Your existing data was left untouched.");
+    }
+
+    return users;
+}
+
+function saveUsers(users) {
+    try {
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+    } catch (error) {
+        throw new Error("Account data could not be saved. Check available browser storage space.");
+    }
+}
+
+function getCurrentUserEmail() {
+    try {
+        return normalizeEmail(localStorage.getItem(CURRENT_USER_STORAGE_KEY));
+    } catch (error) {
+        throw new Error("The current browser session could not be read.");
+    }
+}
+
+function setCurrentUserEmail(email) {
+    try {
+        localStorage.setItem(CURRENT_USER_STORAGE_KEY, normalizeEmail(email));
+    } catch (error) {
+        throw new Error("Your account was saved, but this browser could not start the session.");
+    }
+}
+
+function getCurrentUserData() {
+    const email = getCurrentUserEmail();
+
+    if (!email) {
+        return null;
+    }
+
+    return getUsers().find(function (user) {
+        return normalizeEmail(user.email) === email;
+    }) || null;
+}
+
+function getInitials(name) {
+    const words = String(name || "").trim().split(/\s+/).filter(Boolean);
+    const initials = words.map(function (word) {
+        return Array.from(word)[0] || "";
+    }).join("");
+
+    return initials.slice(0, 2).toUpperCase() || "TF";
+}
+
+function setAvatar(element, user) {
+    if (!element) {
+        return;
+    }
+
+    element.replaceChildren();
+
+    if (user && typeof user.profilePicture === "string" && user.profilePicture.startsWith("data:image/")) {
+        const image = document.createElement("img");
+        image.src = user.profilePicture;
+        image.alt = "Profile picture";
+        image.addEventListener("error", function () {
+            element.textContent = getInitials(user.name);
+        }, { once: true });
+        element.appendChild(image);
+        return;
+    }
+
+    element.textContent = user ? getInitials(user.name) : "TF";
+}
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = value;
+    }
+}
+
+function formatAccountDate(value) {
+    if (!value) return "—";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "—";
+    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }).format(date);
+}
+
+function formatLastLogin(value) {
+    if (!value) return "Current session";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "Current session";
+    const age = Date.now() - date.getTime();
+    if (age >= 0 && age < 5 * 60 * 1000) return "Just now";
+    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(date);
+}
+
+function showLoggedOutAccountState() {
+    setText("welcomeMessage", "");
+    setText("accountName", "TECHFORGE VISITOR");
+    setText("accountEmail", "Sign in to view your account");
+    setText("accountEmailDetail", "-");
+    setText("accountMemberSince", "—");
+    setText("accountProjectCount", "—");
+    setText("accountLastLogin", "—");
+    setText("navAccountText", "ACCOUNT");
+    setText("accountStatus", "Guest");
+    setAvatar(document.getElementById("accountAvatar"), null);
+    setAvatar(document.getElementById("profilePreviewAvatar"), null);
+    setAvatar(document.getElementById("navAvatar"), null);
+
+    const summary = document.querySelector(".tf-account-summary");
+    const editor = document.querySelector(".tf-account-editor");
+    const guestPanel = document.getElementById("accountGuestPanel");
+    const guestEditor = document.getElementById("accountGuestEditor");
+    const logoutButton = document.getElementById("accountLogoutButton");
+    if (summary) summary.classList.add("is-guest");
+    if (summary) summary.classList.remove("is-authenticated");
+    if (editor) editor.classList.add("is-guest");
+    if (guestPanel) guestPanel.hidden = false;
+    if (guestEditor) guestEditor.hidden = false;
+    if (logoutButton) logoutButton.hidden = true;
+}
+
+function updateAccountUI() {
+    let user = null;
+
+    try {
+        user = getCurrentUserData();
+    } catch (error) {
+        console.error("TECHFORGE account state could not be refreshed:", error);
+    }
+
+    if (!user) {
+        showLoggedOutAccountState();
+        return;
+    }
+
+    setText("welcomeMessage", "WELCOME BACK, " + String(user.name || "USER").toUpperCase());
+    setText("accountName", user.name || "ACCOUNT");
+    setText("accountEmail", user.email || "");
+    setText("accountEmailDetail", user.email || "-");
+    setText("accountMemberSince", formatAccountDate(user.createdAt));
+    setText("accountProjectCount", Number.isFinite(Number(user.projectCount)) ? String(Number(user.projectCount)) : "—");
+    setText("accountLastLogin", formatLastLogin(user.lastLoginAt));
+    setText("navAccountText", user.name || "ACCOUNT");
+    const status = document.getElementById("accountStatus");
+    if (status) {
+        status.replaceChildren();
+        const dot = document.createElement("span");
+        dot.setAttribute("aria-hidden", "true");
+        status.append(dot, document.createTextNode("Active Member"));
+    }
+    setAvatar(document.getElementById("accountAvatar"), user);
+    setAvatar(document.getElementById("profilePreviewAvatar"), user);
+    setAvatar(document.getElementById("navAvatar"), user);
+
+    const summary = document.querySelector(".tf-account-summary");
+    const editor = document.querySelector(".tf-account-editor");
+    const guestPanel = document.getElementById("accountGuestPanel");
+    const guestEditor = document.getElementById("accountGuestEditor");
+    const logoutButton = document.getElementById("accountLogoutButton");
+    if (summary) summary.classList.add("is-authenticated");
+    if (summary) summary.classList.remove("is-guest");
+    if (editor) editor.classList.remove("is-guest");
+    if (guestPanel) guestPanel.hidden = true;
+    if (guestEditor) guestEditor.hidden = true;
+    if (logoutButton) logoutButton.hidden = false;
+}
+
+function showFormMessage(id, message) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = message;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Modal controller: consistent focus handling and keyboard support
+   -------------------------------------------------------------------------- */
+
+const modalIds = ["accountModal", "loginModal", "registerModal"];
+let activeModal = null;
+let modalReturnFocus = null;
+let modalScrollY = 0;
+
+function getModalElement(id) {
+    return document.getElementById(id);
+}
+
+function openModal(id, focusSelector) {
+    const nextModal = getModalElement(id);
+
+    if (!nextModal) {
+        return;
+    }
+
+    if (!activeModal) {
+        modalReturnFocus = document.activeElement;
+        modalScrollY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.classList.add("tf-modal-open");
+        document.body.style.position = "fixed";
+        document.body.style.top = "-" + modalScrollY + "px";
+        document.body.style.left = "0";
+        document.body.style.right = "0";
+        document.body.style.width = "100%";
+    }
+
+    if (activeModal && activeModal !== nextModal) {
+        activeModal.style.display = "none";
+        activeModal.setAttribute("aria-hidden", "true");
+    }
+
+    activeModal = nextModal;
+    document.body.classList.add("tf-modal-open");
+    activeModal.style.display = "flex";
+    activeModal.classList.remove("is-open");
+    void activeModal.offsetWidth;
+    activeModal.classList.add("is-open");
+    activeModal.setAttribute("aria-hidden", "false");
+
+    const dialog = activeModal.querySelector(".account-modal");
+    const focusTarget = (focusSelector && activeModal.querySelector(focusSelector)) ||
+        activeModal.querySelector(".modal-close") || dialog;
+
+    window.requestAnimationFrame(function focusOpenedModal() {
+        if (!activeModal || activeModal !== nextModal || !focusTarget) {
+            return;
+        }
+
+        try {
+            focusTarget.focus({ preventScroll: true });
+        } catch (error) {
+            focusTarget.focus();
+        }
+    });
+}
+
+function closeModal(id, restoreFocus) {
+    const modal = getModalElement(id);
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.remove("is-open");
+    modal.style.display = "none";
+    modal.setAttribute("aria-hidden", "true");
+
+    if (activeModal !== modal) {
+        return;
+    }
+
+    activeModal = null;
+    document.body.classList.remove("tf-modal-open");
+    document.documentElement.classList.remove("tf-modal-open");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    window.scrollTo(0, modalScrollY);
+
+    if (restoreFocus !== false && modalReturnFocus && modalReturnFocus.isConnected) {
+        try {
+            modalReturnFocus.focus({ preventScroll: true });
+        } catch (error) {
+            modalReturnFocus.focus();
+        }
+    }
+
+    modalReturnFocus = null;
+}
+
+function closeActiveModal() {
+    if (activeModal) {
+        closeModal(activeModal.id);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Registration, login, and logout
+   -------------------------------------------------------------------------- */
+
+function register(event) {
+    event.preventDefault();
+    showFormMessage("registerMessage", "");
+
+    const name = document.getElementById("registerName").value.trim();
+    const email = normalizeEmail(document.getElementById("registerEmail").value);
+    const password = document.getElementById("registerPassword").value;
+    const confirmPassword = document.getElementById("registerConfirm").value;
+    const messageId = "registerMessage";
+
+    if (name.length < 2) {
+        showFormMessage(messageId, "Display name must contain at least 2 characters.");
+        return;
+    }
+
+    if (!isValidEmail(email)) {
+        showFormMessage(messageId, "Enter a valid email address.");
+        return;
+    }
+
+    if (password.length < 6) {
+        showFormMessage(messageId, "Password must contain at least 6 characters.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showFormMessage(messageId, "Passwords do not match.");
+        return;
+    }
+
+    try {
+        const users = getUsers();
+        const accountExists = users.some(function (user) {
+            return normalizeEmail(user.email) === email;
+        });
+
+        if (accountExists) {
+            showFormMessage(messageId, "An account with this email already exists.");
+            return;
+        }
+
+        users.push({
+            id: Date.now(),
+            name: name,
+            email: email,
+            password: password,
+            profilePicture: "",
+            createdAt: new Date().toISOString(),
+            lastLoginAt: new Date().toISOString()
+        });
+
+        saveUsers(users);
+
+        try {
+            setCurrentUserEmail(email);
+        } catch (error) {
+            showFormMessage(messageId, error.message);
+            updateAccountUI();
+            return;
+        }
+
+        event.target.reset();
+        try { sessionStorage.removeItem("techforgeShowLoginAfterLogout"); } catch (storageError) {}
+        updateAccountUI();
+        closeAuthenticationDialogsAfterSuccess();
+    } catch (error) {
+        console.error("TECHFORGE registration error:", error);
+        showFormMessage(messageId, error.message || "Your account could not be created.");
+    }
+}
+
+function login(event) {
+    event.preventDefault();
+    showFormMessage("loginMessage", "");
+
+    const email = normalizeEmail(document.getElementById("loginEmail").value);
+    const password = document.getElementById("loginPassword").value;
+
+    if (!isValidEmail(email) || !password) {
+        showFormMessage("loginMessage", "Enter a valid email address and password.");
+        return;
+    }
+
+    try {
+        const users = getUsers();
+        const user = users.find(function (account) {
+            return normalizeEmail(account.email) === email && account.password === password;
+        });
+
+        if (!user) {
+            showFormMessage("loginMessage", "Incorrect email or password.");
+            return;
+        }
+
+        user.lastLoginAt = new Date().toISOString();
+        saveUsers(users);
+        setCurrentUserEmail(user.email);
+        event.target.reset();
+        try { sessionStorage.removeItem("techforgeShowLoginAfterLogout"); } catch (storageError) {}
+        updateAccountUI();
+        closeAuthenticationDialogsAfterSuccess();
+    } catch (error) {
+        console.error("TECHFORGE login error:", error);
+        showFormMessage("loginMessage", error.message || "Your account could not be accessed.");
+    }
+}
+
+function closeAuthenticationDialogsAfterSuccess() {
+    ["loginModal", "registerModal"].forEach(function (id) {
+        const modal = getModalElement(id);
+        if (!modal) return;
+        if (activeModal === modal) {
+            closeModal(id, false);
+        } else {
+            modal.classList.remove("is-open");
+            modal.style.display = "none";
+            modal.setAttribute("aria-hidden", "true");
+        }
+    });
+    try { sessionStorage.removeItem("techforgeShowLoginAfterLogout"); } catch (error) {}
+}
+
+function logout() {
+    try {
+        localStorage.removeItem(CURRENT_USER_STORAGE_KEY);
+        sessionStorage.setItem("techforgeShowLoginAfterLogout", "1");
+    } catch (error) {
+        console.error("TECHFORGE logout error:", error);
+    }
+
+    window.location.reload();
+}
+
+/* --------------------------------------------------------------------------
+   Public modal actions — kept global for the existing inline button hooks
+   -------------------------------------------------------------------------- */
+
+function resetEmailChangeUI(savedEmail) {
+    const emailField = document.getElementById("profileEmail");
+    const passwordField = document.getElementById("emailChangePassword");
+    const verification = document.getElementById("emailChangeVerification");
+    const button = document.getElementById("changeEmailButton");
+    const help = document.getElementById("profileEmailHelp");
+
+    if (emailField) {
+        if (typeof savedEmail === "string") emailField.value = savedEmail;
+        emailField.readOnly = true;
+        emailField.dataset.originalEmail = normalizeEmail(emailField.value);
+    }
+    if (passwordField) { passwordField.value = ""; passwordField.type = "password"; }
+    if (verification) verification.hidden = true;
+    if (button) { button.textContent = "Change email"; button.setAttribute("aria-expanded", "false"); }
+    if (help) help.textContent = "Your email is locked until you choose to change it.";
+    document.querySelectorAll('[data-password-target="emailChangePassword"]').forEach(function (toggle) {
+        toggle.textContent = "Show";
+        toggle.setAttribute("aria-pressed", "false");
+        toggle.setAttribute("aria-label", "Show current password");
+    });
+}
+
+function toggleEmailChange() {
+    const emailField = document.getElementById("profileEmail");
+    const passwordField = document.getElementById("emailChangePassword");
+    const verification = document.getElementById("emailChangeVerification");
+    const button = document.getElementById("changeEmailButton");
+    const help = document.getElementById("profileEmailHelp");
+    if (!emailField || !verification || !button) return;
+
+    const opening = emailField.readOnly;
+    if (opening) {
+        emailField.readOnly = false;
+        verification.hidden = false;
+        button.textContent = "Cancel change";
+        button.setAttribute("aria-expanded", "true");
+        if (help) help.textContent = "Enter the new email address, then confirm with your current password.";
+        emailField.focus();
+    } else {
+        emailField.value = emailField.dataset.originalEmail || emailField.value;
+        resetEmailChangeUI(emailField.value);
+        if (help) help.textContent = "Email change cancelled. Your saved address is unchanged.";
+    }
+}
+
+function populateAccountEditor() {
+    let user = null;
+    try { user = getCurrentUserData(); } catch (error) { console.error(error); }
+
+    if (!user) return;
+    const nameField = document.getElementById("profileName");
+    const emailField = document.getElementById("profileEmail");
+    const passwordField = document.getElementById("profilePassword");
+    const confirmField = document.getElementById("profileConfirmPassword");
+    const pictureField = document.getElementById("profilePicture");
+    const themeField = document.getElementById("accountThemePreference");
+    const fileName = document.getElementById("profilePictureHelp");
+
+    if (nameField) nameField.value = user.name || "";
+    if (emailField) emailField.value = user.email || "";
+    resetEmailChangeUI(user.email || "");
+    if (passwordField) passwordField.value = "";
+    if (confirmField) confirmField.value = "";
+    document.querySelectorAll(".tf-password-toggle").forEach(function (button) {
+        button.textContent = "Show";
+        button.setAttribute("aria-pressed", "false");
+    });
+    if (passwordField) passwordField.type = "password";
+    if (confirmField) confirmField.type = "password";
+    if (pictureField) pictureField.value = "";
+    if (fileName) fileName.textContent = "No file selected";
+    if (themeField) themeField.value = document.documentElement.classList.contains("tf-light-theme") ? "light" : "dark";
+    showFormMessage("profileMessage", "");
+    setAvatar(document.getElementById("profilePreviewAvatar"), user);
+}
+
+function openAccount() {
+    if (typeof game !== "undefined" && game.mode === "playing") {
+        pauseGame();
+    }
+    updateAccountUI();
+    populateAccountEditor();
+    openModal("accountModal");
+}
+
+function closeAccount() {
+    closeModal("accountModal");
+}
+
+function openLogin() {
+    openModal("loginModal", "#loginEmail");
+}
+
+function closeLogin() {
+    closeModal("loginModal");
+}
+
+function openRegister() {
+    openModal("registerModal", "#registerName");
+}
+
+function closeRegister() {
+    closeModal("registerModal");
+}
+
+function switchToRegister() {
+    openRegister();
+}
+
+function switchToLogin() {
+    openLogin();
+}
+
+function openProfileSettings() {
+    let user = null;
+    try { user = getCurrentUserData(); }
+    catch (error) { console.error("TECHFORGE profile access error:", error); }
+
+    if (!user) {
+        openLogin();
+        return;
+    }
+
+    if (!activeModal || activeModal.id !== "accountModal") {
+        openAccount();
+    } else {
+        populateAccountEditor();
+    }
+
+    const nameField = document.getElementById("profileName");
+    if (nameField) {
+        window.requestAnimationFrame(function () {
+            nameField.focus({ preventScroll: true });
+            nameField.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+    }
+}
+
+function closeProfileSettings() {
+    closeAccount();
+}
+
+/* --------------------------------------------------------------------------
+   Profile updates
+   -------------------------------------------------------------------------- */
+
+function finishProfileSave(messageElement) {
+    updateAccountUI();
+    messageElement.textContent = "Your profile changes have been saved.";
+
+    const password = document.getElementById("profilePassword");
+    const confirmPassword = document.getElementById("profileConfirmPassword");
+    const picture = document.getElementById("profilePicture");
+    const fileName = document.getElementById("profilePictureHelp");
+    if (password) password.value = "";
+    if (confirmPassword) confirmPassword.value = "";
+    if (picture) picture.value = "";
+    if (fileName) fileName.textContent = "No file selected";
+    const savedUser = getCurrentUserData();
+    resetEmailChangeUI(savedUser ? savedUser.email : "");
+}
+
+function saveProfile(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("profileMessage");
+    message.textContent = "";
+
+    const newName = document.getElementById("profileName").value.trim();
+    const newEmail = normalizeEmail(document.getElementById("profileEmail").value);
+    const newPassword = document.getElementById("profilePassword").value;
+    const confirmPassword = document.getElementById("profileConfirmPassword").value;
+    const imageFile = document.getElementById("profilePicture").files[0];
+
+    if (newName.length < 2) {
+        message.textContent = "Display name must contain at least 2 characters.";
+        return;
+    }
+
+    if (!isValidEmail(newEmail)) {
+        message.textContent = "Enter a valid email address.";
+        document.getElementById("profileEmail").focus();
+        return;
+    }
+
+    if (newPassword && newPassword.length < 6) {
+        message.textContent = "New password must contain at least 6 characters.";
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        message.textContent = "New passwords do not match.";
+        return;
+    }
+
+    if (imageFile && !imageFile.type.startsWith("image/")) {
+        message.textContent = "Choose a valid image file.";
+        return;
+    }
+
+    if (imageFile && imageFile.size > MAX_PROFILE_IMAGE_BYTES) {
+        message.textContent = "Choose an image smaller than 1 MB to protect browser storage space.";
+        return;
+    }
+
+    try {
+        const currentEmail = getCurrentUserEmail();
+        const users = getUsers();
+        const userIndex = users.findIndex(function (user) {
+            return normalizeEmail(user.email) === currentEmail;
+        });
+
+        if (userIndex < 0) {
+            message.textContent = "Your account could not be found. Please sign in again.";
+            return;
+        }
+
+        const user = users[userIndex];
+        const emailField = document.getElementById("profileEmail");
+        const emailChangeButton = document.getElementById("changeEmailButton");
+        const emailChangeActive = !!(emailChangeButton && emailChangeButton.getAttribute("aria-expanded") === "true");
+        const emailIsChanging = newEmail !== normalizeEmail(user.email);
+        const emailChangePassword = document.getElementById("emailChangePassword");
+
+        if (emailIsChanging && (!emailField || emailField.readOnly || !emailChangeActive)) {
+            message.textContent = "Choose Change email before editing your email address.";
+            return;
+        }
+
+        if (emailIsChanging && (!emailChangePassword || !emailChangePassword.value || emailChangePassword.value !== user.password)) {
+            message.textContent = "For your security, enter your current password to confirm this email change.";
+            if (emailChangePassword) emailChangePassword.focus();
+            return;
+        }
+
+        const emailAlreadyUsed = users.some(function (account, index) {
+            return index !== userIndex && normalizeEmail(account.email) === newEmail;
+        });
+
+        if (emailAlreadyUsed) {
+            message.textContent = "That email address is already connected to another TECHFORGE account.";
+            document.getElementById("profileEmail").focus();
+            return;
+        }
+
+        const previousEmail = normalizeEmail(user.email);
+        user.name = newName;
+        user.email = newEmail;
+
+        if (newPassword) {
+            user.password = newPassword;
+        }
+
+        if (!imageFile) {
+            saveUsers(users);
+            if (previousEmail !== newEmail) setCurrentUserEmail(newEmail);
+            finishProfileSave(message);
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function () {
+            try {
+                user.profilePicture = String(reader.result || "");
+                saveUsers(users);
+                if (previousEmail !== newEmail) setCurrentUserEmail(newEmail);
+                finishProfileSave(message);
+            } catch (error) {
+                console.error("TECHFORGE profile image save error:", error);
+                message.textContent = error.message || "Your profile could not be saved.";
+            }
+        };
+
+        reader.onerror = function () {
+            message.textContent = "The profile picture could not be loaded.";
+        };
+
+        reader.readAsDataURL(imageFile);
+    } catch (error) {
+        console.error("TECHFORGE profile save error:", error);
+        message.textContent = error.message || "Your profile could not be saved.";
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Page events and accessibility
+   -------------------------------------------------------------------------- */
+
+document.addEventListener("click", function handlePasswordVisibility(event) {
+    const toggle = event.target.closest("[data-password-target]");
+    if (!toggle) return;
+
+    const input = document.getElementById(toggle.dataset.passwordTarget);
+    if (!input) return;
+
+    const shouldShow = input.type === "password";
+    input.type = shouldShow ? "text" : "password";
+    toggle.textContent = shouldShow ? "Hide" : "Show";
+    toggle.setAttribute("aria-pressed", String(shouldShow));
+    const passwordDescriptions = {
+        emailChangePassword: "current password",
+        profilePassword: "new password",
+        profileConfirmPassword: "confirmed password"
+    };
+    toggle.setAttribute("aria-label", (shouldShow ? "Hide " : "Show ") +
+        (passwordDescriptions[input.id] || "password"));
+});
+
+window.addEventListener("storage", function handleAccountStorageChange(event) {
+    if (event.key === null || event.key === USERS_STORAGE_KEY || event.key === CURRENT_USER_STORAGE_KEY) {
+        updateAccountUI();
+    }
+});
+
+window.addEventListener("pageshow", updateAccountUI);
+
+document.addEventListener("keydown", function handleModalKeyboard(event) {
+    if (!activeModal) {
+        return;
+    }
+
+    if (event.key === "Escape") {
+        event.preventDefault();
+        closeActiveModal();
+        return;
+    }
+
+    if (event.key !== "Tab") {
+        return;
+    }
+
+    const focusable = Array.from(activeModal.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(function isVisible(element) {
+        return element.getClientRects().length > 0;
+    });
+
+    if (focusable.length === 0) {
+        event.preventDefault();
+        activeModal.querySelector(".account-modal")?.focus();
+        return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+    }
+});
+
+document.querySelectorAll(".modal-overlay").forEach(function bindModalBackdrop(modal) {
+    modal.addEventListener("click", function closeOnBackdrop(event) {
+        if (event.target === modal) {
+            closeModal(modal.id);
+        }
+    });
+});
+
+const profilePictureInput = document.getElementById("profilePicture");
+if (profilePictureInput) {
+    profilePictureInput.addEventListener("change", function previewSelectedProfilePicture() {
+        const file = profilePictureInput.files && profilePictureInput.files[0];
+        const fileName = document.getElementById("profilePictureHelp");
+        if (fileName) fileName.textContent = file ? file.name : "No file selected";
+        if (!file || !file.type.startsWith("image/") || file.size > MAX_PROFILE_IMAGE_BYTES) return;
+
+        const reader = new FileReader();
+        reader.onload = function () {
+            const preview = document.getElementById("profilePreviewAvatar");
+            if (!preview || typeof reader.result !== "string") return;
+            const image = document.createElement("img");
+            image.src = reader.result;
+            image.alt = "Selected profile picture preview";
+            preview.replaceChildren(image);
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+const accountThemePreference = document.getElementById("accountThemePreference");
+if (accountThemePreference) {
+    accountThemePreference.addEventListener("change", function applyAccountThemePreference() {
+        if (typeof window.TECHFORGE_SET_THEME === "function") {
+            window.TECHFORGE_SET_THEME(accountThemePreference.value);
+        }
+    });
+}
+
+const footerYear = document.getElementById("footerYear");
+if (footerYear) {
+    footerYear.textContent = String(new Date().getFullYear());
+}
+
+updateAccountUI();
+</script><script id="techforge-food-account-logout-portal-restore">
+(function () {
+    "use strict";
+    function restoreAccountPortalAfterLogout() {
+        try {
+            if (sessionStorage.getItem("techforgeShowLoginAfterLogout") !== "1") return;
+            sessionStorage.removeItem("techforgeShowLoginAfterLogout");
+            if (getCurrentUserData()) return;
+            openLogin();
+        } catch (error) {
+            console.warn("TECHFORGE could not restore the account portal:", error);
+        }
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", restoreAccountPortalAfterLogout, { once: true });
+    } else {
+        restoreAccountPortalAfterLogout();
+    }
+})();
+</script>
+<script id="techforge-food-shared-theme-navigation">
+(function () {
+    "use strict";
+    var root = document.documentElement;
+    var body = document.body;
+    var button = document.getElementById("themeToggle");
+    var icon = document.getElementById("themeIcon");
+    var label = document.getElementById("themeLabel");
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme, save) {
+        var light = theme === "light";
+        root.classList.toggle("tf-light-theme", light);
+        root.setAttribute("data-tf-theme", light ? "light" : "dark");
+        body.classList.toggle("light-theme", light);
+        if (icon) icon.textContent = light ? "☾" : "☼";
+        if (label) label.textContent = light ? "Dark mode" : "Light mode";
+        if (button) {
+            button.setAttribute("aria-pressed", String(light));
+            button.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+            button.setAttribute("title", light ? "Switch to dark mode" : "Switch to light mode");
+        }
+        if (themeMeta) themeMeta.setAttribute("content", light ? "#eef4fb" : "#050b14");
+        if (save) {
+            try { localStorage.setItem("techforgeTheme", light ? "light" : "dark"); }
+            catch (error) { /* Page remains usable without storage. */ }
+        }
+    }
+
+    window.TECHFORGE_SET_THEME = function (theme) { applyTheme(theme, true); };
+    var initial = root.classList.contains("tf-light-theme") ? "light" : "dark";
+    applyTheme(initial, false);
+    if (button) button.addEventListener("click", function () {
+        applyTheme(root.classList.contains("tf-light-theme") ? "dark" : "light", true);
+    });
+    window.addEventListener("storage", function (event) {
+        if (event.key === "techforgeTheme") applyTheme(event.newValue === "light" ? "light" : "dark", false);
+    });
+
+    var header = document.querySelector(".tf-header");
+    var menuButton = document.getElementById("mobileNavToggle");
+    var navigation = document.getElementById("mainNav");
+    var mobileLayout = window.matchMedia("(max-width: 1024px)");
+    if (!header || !menuButton || !navigation) return;
+
+    function setMenuOpen(open) {
+        var shouldOpen = Boolean(open && mobileLayout.matches);
+        header.classList.toggle("is-mobile-nav-open", shouldOpen);
+        menuButton.setAttribute("aria-expanded", String(shouldOpen));
+        menuButton.setAttribute("aria-label", shouldOpen ? "Close navigation" : "Open navigation");
+    }
+    menuButton.addEventListener("click", function () {
+        setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+    });
+    navigation.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () { setMenuOpen(false); });
+    });
+    var accountLink = header.querySelector(".tf-account-link");
+    if (accountLink) accountLink.addEventListener("click", function () { setMenuOpen(false); });
+    document.addEventListener("click", function (event) {
+        if (mobileLayout.matches && header.classList.contains("is-mobile-nav-open") && !header.contains(event.target)) setMenuOpen(false);
+    });
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") setMenuOpen(false);
+    });
+    var breakpointHandler = function (event) { if (!event.matches) setMenuOpen(false); };
+    if (mobileLayout.addEventListener) mobileLayout.addEventListener("change", breakpointHandler);
+    else if (mobileLayout.addListener) mobileLayout.addListener(breakpointHandler);
+    setMenuOpen(false);
+})();
+</script>
+</body>
+</html>

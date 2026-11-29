@@ -1,0 +1,3723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>TECHFORGE | Student Information Form</title>
+    <meta name="theme-color" content="#070B14">
+    <script id="techforge-theme-boot">
+    (function () {
+        "use strict";
+        var theme = "dark";
+        try { theme = localStorage.getItem("techforgeTheme") === "light" ? "light" : "dark"; }
+        catch (error) { /* Keep the default dark theme when storage is unavailable. */ }
+        document.documentElement.classList.toggle("tf-light-theme", theme === "light");
+        document.documentElement.setAttribute("data-tf-theme", theme);
+    })();
+    </script>
+
+    <link
+        rel="stylesheet"
+        href="../../css/style.css"
+    >
+
+    <style>
+
+        body {
+            font-family: Verdana;
+            margin: 0;
+            background-color: #f5f5f5;
+            line-height: 1.45;
+        }
+
+        .tf-header {
+            margin: 0;
+            width: 100%;
+        }
+
+        .tf-header .logo {
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            background: none;
+            width: auto;
+            height: auto;
+            margin: 0;
+            display: block;
+        }
+
+        .school-logo {
+            display: block;
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            margin: 0 auto 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 4px;
+            background-color: white;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            margin-top: 30px;
+            padding: 8px;
+            background-color: #e6e6e6;
+            border-left: 5px solid #555;
+            color: #333;
+            font-size: 20px;
+            border-radius: 3px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 450px;
+            padding: 5px;
+            border: 1px solid #999;
+            box-sizing: border-box;
+            border-radius: 3px;
+            background-color: #fff;
+        }
+
+        textarea {
+            height: 50px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #555;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 8px 12px;
+            border: 1px solid #777;
+            background-color: #e6e6e6;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #dcdcdc;
+        }
+
+        #record {
+            display: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            background-color: white;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #999;
+        }
+
+        th {
+            padding: 8px;
+            text-align: left;
+            background-color: #e6e6e6;
+        }
+
+        td {
+            padding: 8px;
+            text-align: left;
+        }
+
+        #form {
+            max-width: 1100px;
+            margin: 20px auto;
+            border: 1px solid #d0d0d0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        p[style*="text-align:center"] {
+            color: #666;
+            font-size: 15px;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        #record {
+            max-width: 1100px;
+            margin: 20px auto;
+        }
+
+        #form input.tf-validation-invalid,
+        #form select.tf-validation-invalid,
+        #form textarea.tf-validation-invalid {
+            border: 1px solid #D92D20 !important;
+            box-shadow: 0 0 0 2px rgba(217, 45, 32, 0.12) !important;
+            background-color: #FFF8F7 !important;
+        }
+
+        .tf-validation-error {
+            display: block;
+            margin-top: 5px;
+            color: #C5221F;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .tf-validation-error::before {
+            content: "\26A0 ";
+        }
+
+        #record h1 {
+            margin-bottom: 25px;
+        }
+
+        @media screen and (max-width: 700px) {
+
+            input,
+            select,
+            textarea {
+                width: 100%;
+            }
+
+            #form {
+                margin: 15px;
+                padding: 15px !important;
+            }
+
+            #record {
+                margin: 15px;
+                overflow-x: auto;
+            }
+
+        }
+
+        @media print {
+
+            .tf-header {
+                display: none;
+            }
+
+            #form {
+                display: none;
+            }
+
+            #record {
+                display: block;
+            }
+
+            button {
+                display: none;
+            }
+
+            body {
+                background-color: white;
+                margin: 0;
+            }
+
+            #record {
+                max-width: none;
+                margin: 0;
+            }
+
+        }
+
+    </style>
+
+<style id="midterm-shared-theme">
+:root { --cg-text: #f4f9ff; }
+body.tf-midterm {
+    min-height: 100vh;
+    background: #070B14;
+    color: #FFFFFF;
+    font-family: "Outfit", "Segoe UI", Verdana, Arial, sans-serif;
+    transition: background-color .22s ease, color .22s ease;
+}
+html.tf-light-theme body.tf-midterm,
+body.tf-midterm.light-theme {
+    background: #f5f5f5;
+    color: #222222;
+}
+body.tf-midterm .tf-header { flex: 0 0 auto; }
+@media print {
+    body.tf-midterm .tf-account-overlay,
+    body.tf-midterm #loginModal,
+    body.tf-midterm #registerModal { display: none !important; }
+}
+</style>
+<style id="midterm-shared-navigation">
+
+    /* Shared TECHFORGE header: keep this aligned with index.html and about.html. */
+    header.tf-header {
+        display: block;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        color: var(--cg-text);
+        background: rgba(7, 11, 20, 0.88);
+        border-bottom: 1px solid rgba(0, 229, 255, 0.13);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        line-height: 1.5;
+        overflow: visible;
+        animation: cg-header-enter 0.55s ease both;
+    }
+
+    header.tf-header,
+    header.tf-header *,
+    header.tf-header *::before,
+    header.tf-header *::after {
+        box-sizing: border-box;
+    }
+
+    header.tf-header .tf-header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        width: 100%;
+        max-width: 1500px;
+        min-height: 76px;
+        margin: 0 auto;
+        padding: 0 30px;
+    }
+
+    header.tf-header .tf-logo {
+        display: inline-block;
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        color: #ffffff !important;
+        background: transparent;
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: clamp(20px, 1.65vw, 25px);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+        text-decoration: none;
+        text-transform: none;
+        white-space: nowrap;
+    }
+
+    header.tf-header .tf-logo span {
+        color: #00E5FF;
+    }
+
+    header.tf-header .tf-header-right {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: clamp(14px, 1.6vw, 28px);
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    header.tf-header #mainNav.tf-nav {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: clamp(10px, 1.28vw, 21px);
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    header.tf-header #mainNav.tf-nav > a {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+        min-height: 76px;
+        margin: 0;
+        padding: 0 0 2px;
+        border: 0;
+        border-radius: 0;
+        color: #9AA9BD;
+        background: transparent;
+        box-shadow: none;
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: clamp(9px, 0.68vw, 11px);
+        font-weight: 750;
+        line-height: 1.2;
+        letter-spacing: 0.45px;
+        text-decoration: none;
+        text-transform: none;
+        white-space: nowrap;
+        transition: color 0.22s ease;
+    }
+
+    header.tf-header #mainNav.tf-nav > a::after {
+        position: absolute;
+        right: 0;
+        bottom: 18px;
+        left: 0;
+        width: auto;
+        height: 2px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        content: "";
+        background: #00E5FF;
+        opacity: 1;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.24s ease;
+    }
+
+    header.tf-header #mainNav.tf-nav > a:hover,
+    header.tf-header #mainNav.tf-nav > a:focus-visible,
+    header.tf-header #mainNav.tf-nav > a.active {
+        color: #00E5FF;
+    }
+
+    header.tf-header #mainNav.tf-nav > a.active::after {
+        transform: scaleX(1);
+    }
+
+    header.tf-header #mainNav.tf-nav > a:not(.active)::after {
+        transform: scaleX(0) !important;
+    }
+
+    header.tf-header .tf-account-link {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 9px;
+        max-width: 190px;
+        min-height: 42px;
+        margin: 0;
+        padding: 5px 12px 5px 5px;
+        border: 1px solid rgba(0, 229, 255, 0.23);
+        border-radius: 999px;
+        color: #ffffff !important;
+        background: rgba(8, 18, 32, 0.55);
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 1.3;
+        letter-spacing: 0;
+        text-decoration: none;
+        text-transform: none;
+        white-space: nowrap;
+        transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+    }
+
+    header.tf-header .tf-account-link:hover {
+        border-color: rgba(0, 229, 255, 0.72);
+        background: rgba(0, 229, 255, 0.06);
+        transform: translateY(-1px);
+    }
+
+    header.tf-header .tf-nav-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        color: #06111E;
+        background: #00E5FF;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    /* Keep the closed-navigation avatar visually identical to the account photo. */
+    header.tf-header .tf-nav-avatar > img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        border-radius: inherit;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    header.tf-header #navAccountText {
+        display: inline;
+        overflow: hidden;
+        max-width: 128px;
+        margin: 0;
+        padding: 0;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    header.tf-header .tf-theme-toggle {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 38px;
+        margin: 0;
+        padding: 0 11px;
+        border: 1px solid rgba(0, 229, 255, 0.38);
+        border-radius: 999px;
+        color: #ECFAFF;
+        background: rgba(5, 15, 30, 0.78);
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: 10px;
+        font-weight: 750;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+    }
+
+    header.tf-header .tf-theme-toggle:hover {
+        border-color: rgba(0, 229, 255, 0.9);
+        color: #00E5FF;
+        background: rgba(0, 229, 255, 0.09);
+        box-shadow: 0 0 16px rgba(0, 229, 255, 0.09);
+        transform: translateY(-1px);
+    }
+
+    header.tf-header .tf-theme-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 19px;
+        height: 19px;
+        color: #00E5FF;
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    header.tf-header .tf-theme-label {
+        display: inline-block;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle {
+        display: none;
+        appearance: none;
+        -webkit-appearance: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid rgba(0, 229, 255, 0.35);
+        border-radius: 12px;
+        color: #00E5FF;
+        background: rgba(0, 229, 255, 0.07);
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle > span {
+        display: block;
+        width: 19px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transform-origin: center;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle[aria-expanded="true"] > span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    header.tf-header .tf-mobile-nav-toggle[aria-expanded="true"] > span:nth-child(2) {
+        opacity: 0;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle[aria-expanded="true"] > span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    @media (max-width: 1180px) and (min-width: 1025px) {
+        header.tf-header .tf-header-inner {
+            gap: 16px;
+            padding-inline: 22px;
+        }
+
+        header.tf-header .tf-header-right {
+            gap: 14px;
+        }
+
+        header.tf-header #mainNav.tf-nav {
+            gap: 11px;
+        }
+
+        header.tf-header #mainNav.tf-nav > a {
+            font-size: 9px;
+            letter-spacing: 0.25px;
+        }
+
+        header.tf-header .tf-account-link {
+            gap: 7px;
+            padding-right: 9px;
+            font-size: 11px;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        header.tf-header {
+            overflow: visible;
+        }
+
+        body.tf-midterm header.tf-header .tf-header-inner {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) max-content 44px !important;
+            grid-template-areas: "brand theme toggle" "menu menu menu" !important;
+            align-items: center;
+            justify-content: initial;
+            gap: 10px 12px;
+            width: 100%;
+            min-width: 0;
+            min-height: 0;
+            padding: 12px 18px;
+        }
+
+        header.tf-header .tf-logo {
+            grid-area: brand;
+            justify-self: start;
+            min-width: 0;
+            max-width: 100%;
+            font-size: clamp(19px, 4.8vw, 23px);
+            line-height: 1.15;
+        }
+
+        header.tf-header .tf-mobile-nav-toggle {
+            display: flex !important;
+            grid-area: toggle;
+            justify-self: end;
+            flex: 0 0 44px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header.tf-header .tf-header-right {
+            display: none !important;
+            grid-area: menu;
+            flex: none;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: 12px;
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header.tf-header.is-mobile-nav-open .tf-header-right {
+            display: flex !important;
+            animation: tf-color-nav-in 0.16s ease-out both;
+        }
+
+        header.tf-header #mainNav.tf-nav {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            justify-content: flex-start !important;
+            flex-wrap: nowrap !important;
+            gap: 0 !important;
+            width: 100% !important;
+            min-width: 0;
+            max-height: calc(100vh - 170px);
+            max-height: calc(100dvh - 170px);
+            margin: 0;
+            padding: 7px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            border-radius: 14px;
+            background: rgba(11, 19, 33, 0.98);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        header.tf-header #mainNav.tf-nav > a {
+            display: flex !important;
+            position: relative;
+            align-items: center;
+            justify-content: flex-start;
+            flex: 0 0 auto;
+            width: 100%;
+            min-width: 0;
+            min-height: 44px;
+            margin: 0;
+            padding: 10px 13px 12px;
+            border: 0;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.25;
+            letter-spacing: 0.55px;
+            text-align: left;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            background: transparent;
+        }
+
+        header.tf-header #mainNav.tf-nav > a:hover,
+        header.tf-header #mainNav.tf-nav > a:focus-visible,
+        header.tf-header #mainNav.tf-nav > a.active {
+            color: #00E5FF;
+            background: rgba(0, 229, 255, 0.055);
+        }
+
+        header.tf-header #mainNav.tf-nav > a::after {
+            right: auto !important;
+            bottom: 4px !important;
+            left: 13px !important;
+            width: 30px !important;
+            transform-origin: left center;
+        }
+
+        header.tf-header #mainNav.tf-nav > a:not(.active)::after {
+            transform: scaleX(0) !important;
+        }
+
+        header.tf-header #mainNav.tf-nav > a.active::after {
+            transform: scaleX(1) !important;
+        }
+
+        header.tf-header .tf-account-link {
+            align-self: flex-start;
+            flex: 0 0 auto;
+            max-width: 100%;
+            min-height: 42px;
+            margin: 0 !important;
+            padding: 5px 13px 5px 5px;
+            font-size: 12px;
+        }
+
+        header.tf-header #navAccountText {
+            max-width: 150px;
+        }
+
+        header.tf-header .tf-theme-toggle {
+            grid-area: theme;
+            justify-self: center;
+            order: initial;
+            min-height: 42px;
+            margin: 0;
+            padding: 0 9px;
+            gap: 5px;
+            font-size: 10px;
+        }
+    }
+
+    @media (max-width: 420px) {
+        body.tf-midterm header.tf-header .tf-header-inner {
+            padding: 10px 12px;
+            gap: 9px 8px;
+        }
+
+        header.tf-header .tf-logo {
+            font-size: clamp(17px, 5.4vw, 20px);
+            letter-spacing: -0.6px;
+        }
+
+        header.tf-header .tf-theme-label {
+            display: none;
+        }
+
+        header.tf-header .tf-theme-toggle {
+            width: 40px;
+            min-height: 40px;
+            padding: 0;
+        }
+
+        header.tf-header .tf-theme-icon {
+            width: 16px;
+            height: 16px;
+            font-size: 17px;
+        }
+
+        header.tf-header .tf-mobile-nav-toggle {
+            width: 42px;
+            height: 42px;
+            flex-basis: 42px;
+        }
+    }
+
+    @keyframes tf-color-nav-in {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    html.tf-light-theme body.tf-midterm header.tf-header,
+    body.tf-midterm.light-theme header.tf-header {
+        background: rgba(248, 251, 255, 0.95);
+        border-bottom-color: rgba(0, 102, 145, 0.2);
+        box-shadow: 0 8px 26px rgba(18, 48, 76, 0.08);
+    }
+
+    html.tf-light-theme body.tf-midterm header.tf-header .tf-logo,
+    body.tf-midterm.light-theme header.tf-header .tf-logo {
+        color: #17314A !important;
+    }
+
+    html.tf-light-theme body.tf-midterm header.tf-header .tf-logo span,
+    body.tf-midterm.light-theme header.tf-header .tf-logo span {
+        color: #007F9F;
+    }
+
+    html.tf-light-theme body.tf-midterm header.tf-header #mainNav.tf-nav > a,
+    body.tf-midterm.light-theme header.tf-header #mainNav.tf-nav > a {
+        color: #526A82;
+    }
+
+    html.tf-light-theme body.tf-midterm header.tf-header #mainNav.tf-nav > a:hover,
+    html.tf-light-theme body.tf-midterm header.tf-header #mainNav.tf-nav > a:focus-visible,
+    html.tf-light-theme body.tf-midterm header.tf-header #mainNav.tf-nav > a.active,
+    body.tf-midterm.light-theme header.tf-header #mainNav.tf-nav > a:hover,
+    body.tf-midterm.light-theme header.tf-header #mainNav.tf-nav > a:focus-visible,
+    body.tf-midterm.light-theme header.tf-header #mainNav.tf-nav > a.active {
+        color: #007F9F;
+    }
+
+    html.tf-light-theme body.tf-midterm header.tf-header .tf-account-link,
+    body.tf-midterm.light-theme header.tf-header .tf-account-link {
+        color: #203B53 !important;
+        border-color: rgba(0, 104, 145, 0.24);
+        background: rgba(255, 255, 255, 0.9);
+    }
+
+    html.tf-light-theme body.tf-midterm header.tf-header .tf-theme-toggle,
+    body.tf-midterm.light-theme header.tf-header .tf-theme-toggle {
+        color: #203B53;
+        border-color: rgba(0, 104, 145, 0.3);
+        background: #FFFFFF;
+    }
+
+    html.tf-light-theme body.tf-midterm header.tf-header .tf-theme-icon,
+    body.tf-midterm.light-theme header.tf-header .tf-theme-icon {
+        color: #007F9F;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        header.tf-header,
+        header.tf-header *,
+        header.tf-header *::before,
+        header.tf-header *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+
+</style>
+<style id="midterm-shared-account">
+
+/* Account overlay: isolated from the homepage and shared authentication dialogs. */
+  body.tf-midterm.tf-modal-open { overflow: hidden !important; }
+  body.tf-midterm .tf-account-overlay {
+    position: fixed !important;
+    z-index: 3000 !important;
+    inset: 0 !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 18px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    background: rgba(1, 7, 17, .84) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  body.tf-midterm .tf-account-shell {
+    position: relative !important;
+    isolation: isolate;
+    display: flex !important;
+    flex-direction: column;
+    width: min(1480px, calc(100vw - 36px)) !important;
+    max-width: 1480px !important;
+    max-height: min(940px, calc(100vh - 36px)) !important;
+    max-height: min(940px, calc(100dvh - 36px)) !important;
+    min-height: 0;
+    margin: auto !important;
+    padding: clamp(30px, 3.6vw, 54px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 210, 255, .48) rgba(2, 12, 25, .35);
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #F2F7FF !important;
+    background-color: #06101D !important;
+    background-image: linear-gradient(112deg, rgba(2, 10, 22, .12), rgba(2, 10, 22, .25)), url("../../images/bgacc.png") !important;
+    background-position: center !important;
+    background-size: cover !important;
+    box-shadow: 0 28px 100px rgba(0, 0, 0, .58) !important;
+    font-family: "Outfit", "Segoe UI", Arial, sans-serif !important;
+  }
+  body.tf-midterm .tf-account-frame {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    border: 0;
+    background: url("../../images/borderacc.png") center / 100% 100% no-repeat;
+    mix-blend-mode: screen;
+    opacity: .98;
+    pointer-events: none;
+  }
+  body.tf-midterm .tf-account-header {
+    position: relative;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    min-height: clamp(66px, 8vh, 88px);
+    padding: 0 clamp(8px, 1.6vw, 24px) 10px;
+  }
+  body.tf-midterm .tf-account-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    color: #F7FBFF;
+    font-size: clamp(18px, 1.7vw, 26px);
+    font-weight: 850;
+    letter-spacing: -.7px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  body.tf-midterm .tf-account-brand > span:last-child > span { color: #00E5FF; }
+  body.tf-midterm .tf-account-brand-mark {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    clip-path: polygon(0 0, 100% 0, 72% 35%, 48% 35%, 48% 100%, 25% 72%, 25% 35%, 0 35%);
+    color: #04111F;
+    background: linear-gradient(145deg, #32F2FF, #008BFF);
+    font-size: 0;
+  }
+  body.tf-midterm .tf-account-close {
+    position: absolute !important;
+    z-index: 9 !important;
+    top: 2.4% !important;
+    right: 2.1% !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 54px !important;
+    height: 54px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #00E5FF !important;
+    background: rgba(2, 12, 25, .96) !important;
+    box-shadow: 0 0 18px rgba(0, 220, 255, .16) !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 35px !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    opacity: 1;
+  }
+  body.tf-midterm .tf-account-close:hover { color: #FFFFFF !important; background: rgba(0, 151, 201, .95) !important; }
+  body.tf-midterm .tf-account-close:focus-visible {
+    outline: 2px solid #00E5FF !important;
+    outline-offset: 3px !important;
+  }
+  body.tf-midterm .tf-account-layout {
+    position: relative;
+    z-index: 6;
+    display: grid;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    align-items: stretch;
+    gap: clamp(18px, 2.2vw, 32px);
+    min-width: 0;
+    flex: 1 0 auto;
+    padding-top: 8px;
+  }
+  body.tf-midterm .tf-account-summary,
+  body.tf-midterm .tf-account-editor { min-width: 0; }
+  body.tf-midterm .tf-account-summary { display: flex; flex-direction: column; gap: 18px; }
+  body.tf-midterm .tf-account-profile-card,
+  body.tf-midterm .tf-account-overview,
+  body.tf-midterm .tf-account-local-note,
+  body.tf-midterm .tf-account-photo-panel,
+  body.tf-midterm .tf-account-fields,
+  body.tf-midterm .tf-account-preferences {
+    border: 1px solid rgba(0, 208, 255, .38);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(2, 15, 31, .91), rgba(3, 13, 27, .78));
+    box-shadow: inset 0 1px 0 rgba(101, 222, 255, .06), 0 12px 30px rgba(0, 0, 0, .20);
+  }
+  body.tf-midterm .tf-account-profile-card {
+    display: grid;
+    grid-template-columns: clamp(112px, 15vw, 190px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(16px, 2.4vw, 38px);
+    min-height: clamp(220px, 28vh, 285px);
+    padding: clamp(20px, 2.5vw, 34px);
+    background-image: linear-gradient(140deg, rgba(0, 151, 255, .10), transparent 44%, rgba(0, 221, 255, .06));
+  }
+  body.tf-midterm .tf-account-avatar {
+    display: grid;
+    place-items: center;
+    width: clamp(112px, 14vw, 176px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 4px solid #00DDF7;
+    border-radius: 50%;
+    color: #00E5FF;
+    background: radial-gradient(circle at 50% 36%, rgba(0, 229, 255, .13), #020A16 70%);
+    box-shadow: 0 0 0 7px rgba(0, 229, 255, .055), 0 0 26px rgba(0, 214, 255, .20);
+    font-size: clamp(48px, 5.5vw, 78px);
+    font-weight: 800;
+    line-height: 1;
+  }
+  body.tf-midterm .tf-account-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  body.tf-midterm .tf-account-identity { min-width: 0; }
+  body.tf-midterm .tf-account-name {
+    margin: 0 0 12px !important;
+    overflow-wrap: anywhere;
+    color: #F6FAFF !important;
+    font-size: clamp(23px, 2.45vw, 36px) !important;
+    font-weight: 800 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.8px;
+  }
+  body.tf-midterm .tf-account-email {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 15px !important;
+    color: #A9BED8 !important;
+    font-size: clamp(12px, 1.15vw, 17px) !important;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  body.tf-midterm .tf-account-mail-icon { color: #A9CBEA; font-size: 22px; }
+  body.tf-midterm .tf-account-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border: 1px solid rgba(0, 220, 174, .34);
+    border-radius: 999px;
+    color: #14E5B5;
+    background: rgba(0, 181, 139, .09);
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+  body.tf-midterm .tf-account-status > span { width: 9px; height: 9px; border-radius: 50%; background: #00E5A8; box-shadow: 0 0 12px rgba(0, 229, 168, .75); }
+  body.tf-midterm .tf-account-overview { padding: 20px 22px 18px; }
+  body.tf-midterm .tf-account-section-title,
+  body.tf-midterm .tf-account-preferences-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 20px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(0, 205, 255, .22);
+    color: #F2F7FF;
+    font-size: clamp(16px, 1.45vw, 21px);
+    font-weight: 750;
+  }
+  body.tf-midterm .tf-account-title-icon { color: #00E5FF; font-size: 27px; line-height: 1; }
+  body.tf-midterm .tf-account-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.tf-midterm .tf-account-stat { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 4px 9px 2px; text-align: center; }
+  body.tf-midterm .tf-account-stat + .tf-account-stat { border-left: 1px solid rgba(0, 194, 255, .34); }
+  body.tf-midterm .tf-account-stat-icon { color: #00E5FF; font-size: 29px; line-height: 1.15; }
+  body.tf-midterm .tf-account-stat-label { color: #AFC3DC; font-size: 11px; }
+  body.tf-midterm .tf-account-stat strong { color: #F5F9FF; font-size: clamp(12px, 1vw, 15px); font-weight: 750; overflow-wrap: anywhere; }
+  body.tf-midterm .tf-account-local-note {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 92px;
+    padding: 18px 22px;
+    background: linear-gradient(110deg, rgba(0, 96, 174, .24), rgba(2, 16, 34, .86));
+  }
+  body.tf-midterm .tf-account-local-icon { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border: 1px solid rgba(0, 229, 255, .48); border-radius: 10px; color: #041522; background: linear-gradient(145deg, #36F0FF, #00A9E8); box-shadow: 0 0 18px rgba(0, 210, 255, .20); font-size: 18px; font-weight: 900; }
+  body.tf-midterm .tf-account-local-note strong,
+  body.tf-midterm .tf-account-local-note span { display: block; }
+  body.tf-midterm .tf-account-local-note strong { margin-bottom: 4px; color: #F4F8FF; font-size: 13px; }
+  body.tf-midterm .tf-account-local-note div > span { color: #B0C5DE; font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
+  body.tf-midterm .tf-account-logout { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; padding: 7px 3px; border: 0; color: #A9BCD3; background: transparent; font: 700 11px "Outfit", sans-serif; letter-spacing: .5px; cursor: pointer; }
+  body.tf-midterm .tf-account-logout:hover { color: #00E5FF; }
+  body.tf-midterm .tf-account-logout[hidden] { display: none !important; }
+  body.tf-midterm .tf-account-logout span { color: #00E5FF; font-size: 20px; }
+  body.tf-midterm .tf-account-editor { display: flex; flex-direction: column; gap: 14px; }
+  body.tf-midterm .tf-account-editor-heading { display: flex; align-items: flex-start; gap: 18px; margin: 0 0 2px; padding: 0 4px 6px; }
+  body.tf-midterm .tf-account-heading-rule { flex: 0 0 7px; width: 7px; height: 66px; border-radius: 5px; background: linear-gradient(180deg, #19F0FF, #008DFF); box-shadow: 0 0 18px rgba(0, 220, 255, .40); }
+  body.tf-midterm .tf-account-kicker { margin: 0 0 5px !important; color: #00DDF7 !important; font-size: 9px !important; font-weight: 800; letter-spacing: 2px; }
+  body.tf-midterm .tf-account-editor-heading h1 { margin: 0 0 4px !important; color: #F5F8FF !important; font-size: clamp(25px, 2.35vw, 34px) !important; font-weight: 800 !important; line-height: 1.1 !important; letter-spacing: -.7px; }
+  body.tf-midterm .tf-account-editor-heading p:last-child { margin: 0 !important; color: #B4C7DF !important; font-size: 12px !important; line-height: 1.5; }
+  body.tf-midterm .tf-account-form { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  body.tf-midterm .tf-account-form-main { display: grid; grid-template-columns: minmax(155px, .72fr) minmax(0, 1.28fr); gap: 14px; min-width: 0; }
+  body.tf-midterm .tf-account-photo-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 17px 12px; text-align: center; }
+  body.tf-midterm .tf-account-avatar-preview { width: clamp(102px, 11vw, 144px); margin: 0 auto 17px; font-size: 54px; }
+  body.tf-midterm .tf-account-photo-title { margin: 0 0 3px !important; color: #DCEBFA !important; font-size: 13px !important; }
+  body.tf-midterm .tf-account-photo-hint { margin: 0 0 14px !important; color: #9FB6D0 !important; font-size: 10px !important; }
+  body.tf-midterm .tf-account-file-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 1px solid #00CFF3; border-radius: 9px; color: #F3FAFF; background: linear-gradient(135deg, rgba(0, 183, 255, .22), rgba(0, 67, 122, .34)); font-size: 11px; font-weight: 750; cursor: pointer; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+  body.tf-midterm .tf-account-file-button:hover { border-color: #52F4FF; background: rgba(0, 203, 255, .18); transform: translateY(-1px); }
+  body.tf-midterm .tf-account-file-input { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+  body.tf-midterm .tf-account-file-input:focus-visible + .tf-account-file-button { outline: 2px solid #00E5FF; outline-offset: 4px; }
+  body.tf-midterm .tf-account-file-name { display: block; max-width: 100%; margin-top: 8px; overflow-wrap: anywhere; color: #91A9C4; font-size: 9px; }
+  body.tf-midterm .tf-account-fields { display: grid; align-content: center; gap: 12px; padding: 16px; }
+  body.tf-midterm .tf-account-field { min-width: 0; }
+  body.tf-midterm .tf-account-field label { display: block; margin: 0 0 6px; color: #E6F0FC; font-size: 11px; font-weight: 550; letter-spacing: .1px; }
+  body.tf-midterm .tf-account-input-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 43px; padding: 0 12px; border: 1px solid rgba(74, 155, 213, .48); border-radius: 10px; background: rgba(1, 10, 23, .78); transition: border-color .18s ease, box-shadow .18s ease; }
+  body.tf-midterm .tf-account-input-wrap:focus-within { border-color: #00DDF7; box-shadow: 0 0 0 3px rgba(0, 221, 247, .10); }
+  body.tf-midterm .tf-account-input-wrap > span { flex: 0 0 18px; color: #00DDF7; font-size: 17px; text-align: center; }
+  body.tf-midterm .tf-account-input-wrap input { width: 100%; min-width: 0; min-height: 40px; margin: 0 !important; padding: 7px 0 !important; border: 0 !important; outline: 0 !important; color: #F3F8FF !important; background: transparent !important; box-shadow: none !important; font: 12px "Outfit", "Segoe UI", Arial, sans-serif !important; }
+  body.tf-midterm .tf-account-input-wrap input::placeholder { color: #91A8C2 !important; opacity: 1; }
+  body.tf-midterm .tf-account-input-wrap input[readonly] { color: #AFC4DF !important; cursor: not-allowed; }
+  body.tf-midterm .tf-account-preferences { padding: 15px 19px 12px; }
+  body.tf-midterm .tf-account-preferences-title { margin-bottom: 10px; padding-bottom: 0; border: 0; font-size: 14px; }
+  body.tf-midterm .tf-account-preferences-title > span { color: #00E5FF; font-size: 21px; }
+  body.tf-midterm .tf-account-preference-row { display: grid; grid-template-columns: minmax(125px, .72fr) minmax(0, 1fr); align-items: center; gap: 10px 16px; padding: 5px 0; }
+  body.tf-midterm .tf-account-preference-row > label,
+  body.tf-midterm .tf-account-preference-label { display: flex; align-items: center; gap: 10px; color: #D7E6F7; font-size: 11px; }
+  body.tf-midterm .tf-account-preference-row > label > span,
+  body.tf-midterm .tf-account-preference-label > span { color: #9AB5D5; font-size: 17px; }
+  body.tf-midterm .tf-account-preference-row select { width: 100%; min-width: 0; min-height: 40px; padding: 0 12px; border: 1px solid rgba(74, 155, 213, .48); border-radius: 9px; color: #F2F7FF; background: rgba(1, 10, 23, .8); font: 12px "Outfit", sans-serif; }
+  body.tf-midterm .tf-account-privacy-row { grid-template-columns: minmax(125px, .72fr) auto; }
+  body.tf-midterm .tf-account-local-tag { justify-self: start; padding: 5px 8px; border: 1px solid rgba(0, 207, 243, .3); border-radius: 999px; color: #00DDF7; font-size: 8px; font-weight: 800; letter-spacing: .8px; }
+  body.tf-midterm .tf-account-privacy-row small { grid-column: 2; color: #91A9C4; font-size: 9px; line-height: 1.4; }
+  body.tf-midterm .tf-account-message { min-height: 16px; margin: 0 2px !important; color: #70F2C8 !important; font-size: 11px !important; line-height: 1.45; }
+  body.tf-midterm .tf-account-message:empty { display: none; }
+  body.tf-midterm .tf-account-form-actions { display: grid; grid-template-columns: 1fr .9fr; gap: 13px; }
+  body.tf-midterm .tf-account-primary,
+  body.tf-midterm .tf-account-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 11px 17px; border: 1px solid #00DDF7; border-radius: 9px; font: 750 12px "Outfit", "Segoe UI", Arial, sans-serif; letter-spacing: .2px; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease; }
+  body.tf-midterm .tf-account-primary { color: #04111E; background: linear-gradient(100deg, #16E8F5, #00B9F4); box-shadow: 0 8px 22px rgba(0, 197, 255, .18); }
+  body.tf-midterm .tf-account-primary:hover { box-shadow: 0 10px 28px rgba(0, 197, 255, .30); transform: translateY(-2px); }
+  body.tf-midterm .tf-account-secondary { color: #F0F7FF; background: rgba(1, 10, 23, .7); }
+  body.tf-midterm .tf-account-secondary:hover { color: #00E5FF; background: rgba(0, 208, 255, .08); border-color: #52F4FF; }
+  body.tf-midterm .tf-account-guest { padding: 20px; border: 1px solid rgba(0, 207, 243, .3); border-radius: 14px; background: rgba(2, 15, 31, .82); }
+  body.tf-midterm .tf-account-guest[hidden],
+  body.tf-midterm .tf-account-guest-editor[hidden] { display: none !important; }
+  body.tf-midterm .tf-account-guest-title { margin: 0 0 8px !important; color: #F5FAFF !important; font-size: 19px !important; font-weight: 800; }
+  body.tf-midterm .tf-account-guest > p:not(.tf-account-guest-title) { margin: 0 0 18px !important; color: #AFC3DC !important; font-size: 12px !important; line-height: 1.6; }
+  body.tf-midterm .tf-account-guest-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  body.tf-midterm .tf-account-guest-editor { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; min-height: 360px; padding: 28px; border: 1px solid rgba(0, 207, 243, .34); border-radius: 16px; background: rgba(2, 15, 31, .82); }
+  body.tf-midterm .tf-account-guest-editor-mark { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid #00DDF7; border-radius: 14px; color: #00E5FF; background: rgba(0, 221, 247, .08); font-size: 29px; font-weight: 850; }
+  body.tf-midterm .tf-account-guest-editor h2 { margin: 0 !important; color: #F2F7FF !important; font-size: 23px !important; }
+  body.tf-midterm .tf-account-guest-editor p { margin: 0 0 8px !important; color: #AFC3DC !important; font-size: 12px !important; line-height: 1.7; }
+  body.tf-midterm .tf-account-summary.is-guest .tf-account-overview,
+  body.tf-midterm .tf-account-summary.is-guest .tf-account-local-note,
+  body.tf-midterm .tf-account-summary.is-guest .tf-account-logout { display: none !important; }
+  body.tf-midterm .tf-account-summary.is-guest .tf-account-profile-card { min-height: 210px; }
+  body.tf-midterm .tf-account-editor.is-guest .tf-account-form { display: none !important; }
+  body.tf-midterm .tf-account-editor.is-guest .tf-account-guest-editor { display: flex !important; }
+  body.tf-midterm .tf-account-summary.is-authenticated .tf-account-guest { display: none !important; }
+
+  /* Light theme remains readable while preserving the branded cyan frame. */
+  html.tf-light-theme body.tf-midterm .tf-account-overlay,
+  body.tf-midterm.light-theme .tf-account-overlay { background: rgba(12, 29, 48, .58) !important; }
+  html.tf-light-theme body.tf-midterm .tf-account-shell,
+  body.tf-midterm.light-theme .tf-account-shell { color: #F2F7FF !important; }
+
+  @media (max-width: 1120px) {
+    body.tf-midterm .tf-account-shell { width: min(900px, calc(100vw - 28px)) !important; max-height: calc(100dvh - 28px) !important; padding: 28px !important; }
+    body.tf-midterm .tf-account-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    body.tf-midterm .tf-account-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 13px; }
+    body.tf-midterm .tf-account-profile-card { grid-column: 1 / -1; min-height: 170px; grid-template-columns: 125px minmax(0, 1fr); }
+    body.tf-midterm .tf-account-avatar { width: 116px; }
+    body.tf-midterm .tf-account-overview { padding: 16px; }
+    body.tf-midterm .tf-account-local-note { min-height: 100%; }
+    body.tf-midterm .tf-account-logout { grid-column: 1 / -1; }
+    body.tf-midterm .tf-account-editor { gap: 12px; }
+  }
+  @media (max-width: 680px) {
+    body.tf-midterm .tf-account-overlay { align-items: flex-start !important; padding: 7px !important; }
+    body.tf-midterm .tf-account-shell { width: calc(100vw - 14px) !important; max-height: calc(100dvh - 14px) !important; padding: 22px 14px 18px !important; }
+    body.tf-midterm .tf-account-header { min-height: 56px; padding: 0 6px 8px; }
+    body.tf-midterm .tf-account-brand { gap: 9px; font-size: 18px; }
+    body.tf-midterm .tf-account-brand-mark { width: 34px; height: 34px; }
+    body.tf-midterm .tf-account-close { top: 2% !important; right: 2% !important; width: 42px !important; height: 42px !important; }
+    body.tf-midterm .tf-account-layout { padding-top: 6px; }
+    body.tf-midterm .tf-account-summary { grid-template-columns: 1fr; }
+    body.tf-midterm .tf-account-profile-card { grid-column: auto; grid-template-columns: 92px minmax(0, 1fr); min-height: 132px; gap: 14px; padding: 15px; }
+    body.tf-midterm .tf-account-avatar { width: 88px; border-width: 3px; font-size: 38px; }
+    body.tf-midterm .tf-account-name { font-size: 22px !important; }
+    body.tf-midterm .tf-account-email { font-size: 11px !important; }
+    body.tf-midterm .tf-account-status { padding: 6px 10px; font-size: 10px; }
+    body.tf-midterm .tf-account-overview { padding: 14px 12px; }
+    body.tf-midterm .tf-account-section-title { margin-bottom: 13px; font-size: 15px; }
+    body.tf-midterm .tf-account-stat { padding-inline: 4px; }
+    body.tf-midterm .tf-account-stat-icon { font-size: 23px; }
+    body.tf-midterm .tf-account-stat-label { font-size: 9px; }
+    body.tf-midterm .tf-account-stat strong { font-size: 11px; }
+    body.tf-midterm .tf-account-local-note { min-height: 74px; padding: 13px; }
+    body.tf-midterm .tf-account-editor-heading { gap: 12px; }
+    body.tf-midterm .tf-account-heading-rule { height: 56px; }
+    body.tf-midterm .tf-account-editor-heading h1 { font-size: 26px !important; }
+    body.tf-midterm .tf-account-form-main { grid-template-columns: 1fr; }
+    body.tf-midterm .tf-account-photo-panel { display: grid; grid-template-columns: 82px minmax(0, 1fr); justify-items: start; justify-content: start; text-align: left; gap: 3px 13px; padding: 13px; }
+    body.tf-midterm .tf-account-avatar-preview { grid-row: 1 / span 4; width: 76px; margin: 0; font-size: 32px; }
+    body.tf-midterm .tf-account-photo-title { align-self: end; }
+    body.tf-midterm .tf-account-photo-hint { margin-bottom: 3px !important; }
+    body.tf-midterm .tf-account-file-button { min-height: 36px; padding-inline: 12px; }
+    body.tf-midterm .tf-account-file-name { margin-top: 1px; }
+    body.tf-midterm .tf-account-fields { padding: 13px; gap: 10px; }
+    body.tf-midterm .tf-account-preferences { padding: 13px; }
+    body.tf-midterm .tf-account-preference-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    body.tf-midterm .tf-account-privacy-row { grid-template-columns: minmax(0, 1fr) auto; }
+    body.tf-midterm .tf-account-privacy-row small { grid-column: 1 / -1; }
+    body.tf-midterm .tf-account-form-actions { grid-template-columns: 1fr 1fr; gap: 8px; }
+    body.tf-midterm .tf-account-primary, body.tf-midterm .tf-account-secondary { min-height: 44px; padding-inline: 10px; font-size: 11px; }
+  }
+  @media (max-width: 380px) {
+    body.tf-midterm .tf-account-form-actions { grid-template-columns: 1fr; }
+    body.tf-midterm .tf-account-photo-panel { grid-template-columns: 68px minmax(0, 1fr); }
+    body.tf-midterm .tf-account-avatar-preview { width: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.tf-midterm .tf-account-primary,
+    body.tf-midterm .tf-account-secondary,
+    body.tf-midterm .tf-account-file-button { transition: none !important; }
+  }
+
+  body.tf-midterm .tf-account-overlay.is-open { animation: tfAccountBackdropIn .22s ease-out both; }
+  body.tf-midterm .tf-account-overlay.is-open .tf-account-shell { animation: tfAccountPanelIn .32s cubic-bezier(.2,.75,.25,1) both; }
+  @keyframes tfAccountBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes tfAccountPanelIn { from { opacity: 0; transform: translateY(12px) scale(.992); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  body.tf-midterm .tf-account-input-wrap .tf-password-toggle {
+    flex: 0 0 auto;
+    min-width: 42px;
+    padding: 6px 7px;
+    border: 1px solid rgba(0, 205, 245, .24);
+    border-radius: 7px;
+    color: #8FDFF0;
+    background: rgba(0, 150, 190, .08);
+    font: 700 10px "Outfit", "Segoe UI", Arial, sans-serif;
+    letter-spacing: .35px;
+    cursor: pointer;
+    transition: color .18s ease, border-color .18s ease, background .18s ease;
+  }
+  body.tf-midterm .tf-account-input-wrap .tf-password-toggle:hover,
+  body.tf-midterm .tf-account-input-wrap .tf-password-toggle:focus-visible {
+    color: #FFFFFF;
+    border-color: #00DDF7;
+    background: rgba(0, 190, 225, .16);
+    outline: none;
+  }
+  body.tf-midterm .tf-account-local-note { align-items: flex-start; }
+  body.tf-midterm .tf-account-local-note div { min-width: 0; }
+  body.tf-midterm .tf-account-local-note strong { letter-spacing: .1px; }
+  @media (prefers-reduced-motion: reduce) {
+    body.tf-midterm .tf-account-shell *,
+    body.tf-midterm .tf-account-overlay * { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+
+</style>
+<style id="midterm-shared-account-email">
+
+body.tf-midterm .tf-account-email-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; min-width: 0; }
+  body.tf-midterm .tf-account-email-action { min-height: 39px; padding: 0 12px; border: 1px solid rgba(0,207,243,.42); border-radius: 9px; color: #9FEFFF; background: rgba(0,171,220,.075); font: 700 10px "Outfit", "Segoe UI", Arial, sans-serif; white-space: nowrap; cursor: pointer; transition: background .18s ease,border-color .18s ease,color .18s ease; }
+  body.tf-midterm .tf-account-email-action:hover, body.tf-midterm .tf-account-email-action:focus-visible { border-color: #52F4FF; color: #FFFFFF; background: rgba(0,207,243,.15); }
+  body.tf-midterm .tf-account-email-help, body.tf-midterm .tf-account-email-verification > small { display: block; margin-top: 6px; color: #8FA9C4; font-size: 9px; line-height: 1.45; }
+  body.tf-midterm .tf-account-email-verification { display: grid; gap: 6px; margin-top: 10px; padding: 10px; border: 1px solid rgba(0,207,243,.20); border-radius: 9px; background: rgba(0,123,170,.055); }
+  body.tf-midterm .tf-account-email-verification[hidden] { display: none !important; }
+  body.tf-midterm .tf-account-email-verification > label { margin: 0; color: #DCEBFA; font-size: 10px; font-weight: 700; }
+  body.tf-midterm .tf-account-email-field .tf-account-input-wrap input[readonly] { color: #AFC4DF !important; cursor: default; }
+  @media (max-width: 520px) {
+    body.tf-midterm .tf-account-email-row { grid-template-columns: minmax(0,1fr); }
+    body.tf-midterm .tf-account-email-action { justify-self: start; min-height: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) { body.tf-midterm .tf-account-email-action { transition: none !important; } }
+
+</style>
+
+<style id="tf-midterm-account-name-heading-reset">
+/* The Midterm form uses a global h2 treatment for section headings.
+   Reset it only for the account identity heading. */
+body.tf-midterm .tf-account-identity h2#accountName {
+    display: block;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #F6FAFF !important;
+    text-align: left !important;
+    text-shadow: none !important;
+}
+</style>
+
+</head>
+
+
+<body class="tf-midterm">
+
+
+<header class="tf-header" id="pageTop" role="banner">
+    <div class="tf-header-inner">
+        <a class="tf-logo" href="../../index.html" aria-label="TECHFORGE home">
+            TECH<span>FORGE</span>
+        </a>
+        <button class="tf-mobile-nav-toggle" id="mobileNavToggle" type="button"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="tf-header-right">
+            <nav id="mainNav" class="tf-nav" aria-label="Main navigation">
+                <a href="../../index.html">HOME</a>
+                <a href="../../about.html#about">ABOUT</a>
+                <a href="../../about.html#education">EDUCATION</a>
+                <a href="../../about.html#projects">PROJECTS</a>
+                <a href="../../about.html#skills">SKILLS</a>
+                <a href="../../about.html#contact">CONTACT</a>
+                <a href="../../games.html" class="active" aria-current="page">GAMES</a>
+            </nav>
+            <a href="#accountModal" class="tf-account-link" aria-label="Open TECHFORGE account"
+               onclick="openAccount(); return false;">
+                <span class="tf-nav-avatar" id="navAvatar" aria-hidden="true">TF</span>
+                <span id="navAccountText">ACCOUNT</span>
+            </a>
+        </div>
+        <button class="tf-theme-toggle" id="themeToggle" type="button"
+                aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+            <span class="tf-theme-icon" id="themeIcon" aria-hidden="true">☼</span>
+            <span class="tf-theme-label" id="themeLabel">Light mode</span>
+        </button>
+    </div>
+</header>
+
+
+<div
+    id="form"
+    style="background-color: white; padding: 20px;"
+>
+
+    <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBJN4rxFdMP8H-bne5yF1IEtaV8vh2oZmbKuaoWPUe_w&s=10"
+        alt="School Logo"
+        class="school-logo"
+    >
+
+
+    <h1>
+        STUDENT INFORMATION FORM
+    </h1>
+
+
+    <p style="text-align:center;">
+        College of TechBorg Especialist and Industries
+    </p>
+
+
+    <h2>I. Personal Information</h2>
+
+    <label for="studentNumber">Student Number</label>
+    <input type="text" id="studentNumber" required>
+
+    <label for="lrn">LRN</label>
+    <input type="text" id="lrn" required>
+
+    <label for="lastName">Last Name</label>
+    <input type="text" id="lastName" required>
+
+    <label for="firstName">First Name</label>
+    <input type="text" id="firstName" required>
+
+    <label for="preferredName">Preferred Name</label>
+    <input type="text" id="preferredName" required>
+
+    <label for="middleName">Middle Name</label>
+    <input type="text" id="middleName" required>
+
+    <label for="suffix">Suffix</label>
+    <input type="text" id="suffix" required>
+
+    <label for="birthDate">Birth Date</label>
+    <input type="date" id="birthDate" required>
+
+    <label for="age">Age</label>
+    <input type="number" id="age" required>
+
+    <label for="sex">Sex</label>
+
+    <select id="sex" required>
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Prefer Not To Say</option>
+    </select>
+
+
+    <label for="civilStatus">Civil Status</label>
+
+    <select id="civilStatus" required>
+        <option value="">Select</option>
+        <option>Single</option>
+        <option>Married</option>
+        <option>Separated</option>
+        <option>Divorced</option>
+        <option>Widowed</option>
+    </select>
+
+
+    <label for="birthPlace">Place of Birth</label>
+    <input type="text" id="birthPlace" required>
+
+    <label for="nationality">Nationality</label>
+    <input type="text" id="nationality" required>
+
+    <label for="religion">Religion</label>
+    <input type="text" id="religion" required>
+
+
+    <h2>II. Contact Information</h2>
+
+    <label for="mobile">Mobile Number</label>
+    <input
+        type="text"
+        id="mobile"
+        maxlength="11"
+        inputmode="numeric" required
+    >
+
+    <label for="telephone">Telephone Number</label>
+    <input
+        type="text"
+        id="telephone"
+        maxlength="11"
+        inputmode="numeric" required
+    >
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" required>
+
+    <label for="address">Complete Home Address</label>
+    <textarea id="address" required></textarea>
+
+    <label for="barangay">Barangay</label>
+    <input type="text" id="barangay" required>
+
+    <label for="city">City / Municipality</label>
+    <input type="text" id="city" required>
+
+    <label for="province">Province</label>
+    <input type="text" id="province" required>
+
+    <label for="zip">ZIP Code</label>
+    <input type="text" id="zip" required>
+
+
+    <h2>III. Academic Information</h2>
+
+    <label for="course">Course / Program</label>
+
+    <select id="course" required>
+        <option value="">Select Program</option>
+        <option>BS Computer Science</option>
+        <option>BS Information Technology</option>
+        <option>BS Computer Engineering</option>
+        <option>BS Electrical Engineering</option>
+        <option>BS Civil Engineering</option>
+        <option>BS Electronics Engineering</option>
+    </select>
+
+
+    <label for="yearLevel">Year Level</label>
+
+    <select id="yearLevel" required>
+        <option value="">Select</option>
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+        <option>4th Year</option>
+    </select>
+
+
+    <label for="section">Section</label>
+    <input type="text" id="section" required>
+
+    <label for="schoolYear">School Year</label>
+    <input type="text" id="schoolYear" required>
+
+    <label for="dateEnrolled">Date Enrolled</label>
+    <input type="date" id="dateEnrolled" required>
+
+
+    <label for="semester">Semester</label>
+
+    <select id="semester" required>
+        <option value="">Select</option>
+        <option>First Semester</option>
+        <option>Second Semester</option>
+        <option>Summer</option>
+    </select>
+
+
+    <label for="studentStatus">Student Status</label>
+
+    <select id="studentStatus" required>
+        <option value="">Select</option>
+        <option>New Student</option>
+        <option>Regular Student</option>
+        <option>Irregular Student</option>
+        <option>Transferee</option>
+        <option>Returning Student</option>
+    </select>
+
+
+    <h2>IV. Previous School Information</h2>
+
+    <label for="previousSchool">Name of Previous School</label>
+    <input type="text" id="previousSchool" required>
+
+    <label for="previousAddress">Previous School Address</label>
+    <textarea id="previousAddress" required></textarea>
+
+    <label for="yearGraduated">Year Graduated</label>
+    <input type="text" id="yearGraduated" required>
+
+    <label for="generalAverage">General Average</label>
+    <input type="text" id="generalAverage" required>
+
+
+    <h2>V. Parent / Guardian Information</h2>
+
+    <label for="fatherName">Father's Full Name</label>
+    <input type="text" id="fatherName" required>
+
+    <label for="fatherOccupation">Father's Occupation</label>
+    <input type="text" id="fatherOccupation" required>
+
+    <label for="fatherContact">Father's Contact Number</label>
+
+    <input
+        type="text"
+        id="fatherContact"
+        maxlength="11"
+        inputmode="numeric" required
+    >
+
+
+    <label for="motherName">Mother's Full Name</label>
+    <input type="text" id="motherName" required>
+
+    <label for="motherOccupation">Mother's Occupation</label>
+    <input type="text" id="motherOccupation" required>
+
+    <label for="motherContact">Mother's Contact Number</label>
+
+    <input
+        type="text"
+        id="motherContact"
+        maxlength="11"
+        inputmode="numeric" required
+    >
+
+
+    <label for="guardianName">Guardian's Name</label>
+    <input type="text" id="guardianName" required>
+
+    <label for="relationship">Relationship</label>
+    <input type="text" id="relationship" required>
+
+    <label for="guardianContact">Guardian Contact Number</label>
+
+    <input
+        type="text"
+        id="guardianContact"
+        maxlength="11"
+        inputmode="numeric" required
+    >
+
+
+    <h2>VI. Emergency Contact Information</h2>
+
+    <label for="emergencyName">Emergency Contact Person</label>
+    <input type="text" id="emergencyName" required>
+
+    <label for="emergencyRelationship">Relationship</label>
+    <input type="text" id="emergencyRelationship" required>
+
+    <label for="emergencyContact">Contact Number</label>
+
+    <input
+        type="text"
+        id="emergencyContact"
+        maxlength="11"
+        inputmode="numeric" required
+    >
+
+
+    <label for="alternativeContact">Alternative Contact Number</label>
+
+    <input
+        type="text"
+        id="alternativeContact"
+        maxlength="11"
+        inputmode="numeric" required
+    >
+
+
+    <label for="emergencyAddress">Emergency Contact Address</label>
+    <textarea id="emergencyAddress" required></textarea>
+
+
+    <h2>VII. Basic Health Information</h2>
+
+    <label for="bloodType">Blood Type</label>
+
+    <select id="bloodType" required>
+        <option value="">Select</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+        <option>O+</option>
+        <option>O-</option>
+        <option>Unknown</option>
+    </select>
+
+
+    <label for="height">Height</label>
+    <input type="text" id="height" required>
+
+    <label for="weight">Weight</label>
+    <input type="text" id="weight" required>
+
+    <label for="allergies">Allergies</label>
+    <textarea id="allergies" required></textarea>
+
+    <label for="medical">
+        Medical Conditions / Important Health Information
+    </label>
+
+    <textarea id="medical" required></textarea>
+
+
+    <h2>VIII. Student Background</h2>
+
+    <label for="hobbies">Hobbies / Interests</label>
+    <textarea id="hobbies" required></textarea>
+
+    <label for="skills">Skills / Talents</label>
+    <textarea id="skills" required></textarea>
+
+    <label for="organizations">Organizations / Clubs</label>
+    <textarea id="organizations" required></textarea>
+
+    <label for="scholarship">Scholarship</label>
+    <input type="text" id="scholarship" required>
+
+
+    <h2>IX. Additional Information</h2>
+
+    <label for="learningModality">Learning Modality</label>
+
+    <select id="learningModality" required>
+        <option value="">Select</option>
+        <option>Face-to-Face</option>
+        <option>Online</option>
+        <option>Blended</option>
+    </select>
+
+
+    <label for="studyTime">Preferred Study Time</label>
+
+    <select id="studyTime" required>
+        <option value="">Select</option>
+        <option>Morning</option>
+        <option>Afternoon</option>
+        <option>Evening</option>
+    </select>
+
+
+    <br>
+
+
+    <button onclick="viewRecord()">
+        View Student Record
+    </button>
+
+    <button onclick="printInformation()">
+        Print Information
+    </button>
+
+    <button onclick="clearForm()">
+        Clear Form
+    </button>
+
+</div>
+
+
+<div id="record">
+
+    <h1>
+        STUDENT INFORMATION RECORD
+    </h1>
+
+
+    <table>
+
+        <tr>
+            <th colspan="4">
+                I. PERSONAL INFORMATION
+            </th>
+        </tr>
+
+        <tr>
+            <th>Student Number</th>
+            <td id="rStudentNumber"></td>
+
+            <th>LRN</th>
+            <td id="rLrn"></td>
+        </tr>
+
+        <tr>
+            <th>Full Name</th>
+            <td colspan="3" id="rName"></td>
+        </tr>
+
+        <tr>
+            <th>Preferred Name</th>
+            <td colspan="3" id="rPreferredName"></td>
+        </tr>
+
+        <tr>
+            <th>Birth Date</th>
+            <td id="rBirthDate"></td>
+
+            <th>Age</th>
+            <td id="rAge"></td>
+        </tr>
+
+        <tr>
+            <th>Sex</th>
+            <td id="rSex"></td>
+
+            <th>Civil Status</th>
+            <td id="rCivilStatus"></td>
+        </tr>
+
+        <tr>
+            <th>Place of Birth</th>
+            <td colspan="3" id="rBirthPlace"></td>
+        </tr>
+
+        <tr>
+            <th>Nationality</th>
+            <td id="rNationality"></td>
+
+            <th>Religion</th>
+            <td id="rReligion"></td>
+        </tr>
+
+    </table>
+
+
+    <table>
+
+        <tr>
+            <th colspan="4">
+                II. CONTACT INFORMATION
+            </th>
+        </tr>
+
+        <tr>
+            <th>Mobile Number</th>
+            <td id="rMobile"></td>
+
+            <th>Telephone Number</th>
+            <td id="rTelephone"></td>
+        </tr>
+
+        <tr>
+            <th>Email</th>
+            <td colspan="3" id="rEmail"></td>
+        </tr>
+
+        <tr>
+            <th>Address</th>
+            <td colspan="3" id="rAddress"></td>
+        </tr>
+
+    </table>
+
+
+    <table>
+
+        <tr>
+            <th colspan="4">
+                III. ACADEMIC INFORMATION
+            </th>
+        </tr>
+
+        <tr>
+            <th>Program</th>
+            <td id="rCourse"></td>
+
+            <th>Year Level</th>
+            <td id="rYear"></td>
+        </tr>
+
+        <tr>
+            <th>Section</th>
+            <td id="rSection"></td>
+
+            <th>Status</th>
+            <td id="rStatus"></td>
+        </tr>
+
+        <tr>
+            <th>School Year</th>
+            <td id="rSchoolYear"></td>
+
+            <th>Date Enrolled</th>
+            <td id="rDateEnrolled"></td>
+        </tr>
+
+        <tr>
+            <th>Semester</th>
+            <td colspan="3" id="rSemester"></td>
+        </tr>
+
+    </table>
+
+
+    <table>
+
+        <tr>
+            <th colspan="4">
+                IV. PREVIOUS SCHOOL INFORMATION
+            </th>
+        </tr>
+
+        <tr>
+            <th>School</th>
+            <td colspan="3" id="rPreviousSchool"></td>
+        </tr>
+
+        <tr>
+            <th>Address</th>
+            <td colspan="3" id="rPreviousAddress"></td>
+        </tr>
+
+        <tr>
+            <th>Year Graduated</th>
+            <td id="rYearGraduated"></td>
+
+            <th>General Average</th>
+            <td id="rAverage"></td>
+        </tr>
+
+    </table>
+
+
+    <table>
+
+        <tr>
+            <th colspan="4">
+                V. PARENT / GUARDIAN INFORMATION
+            </th>
+        </tr>
+
+        <tr>
+            <th>Father</th>
+            <td id="rFather"></td>
+
+            <th>Contact</th>
+            <td id="rFatherContact"></td>
+        </tr>
+
+        <tr>
+            <th>Mother</th>
+            <td id="rMother"></td>
+
+            <th>Contact</th>
+            <td id="rMotherContact"></td>
+        </tr>
+
+        <tr>
+            <th>Guardian</th>
+            <td id="rGuardian"></td>
+
+            <th>Contact</th>
+            <td id="rGuardianContact"></td>
+        </tr>
+
+    </table>
+
+
+    <table>
+
+        <tr>
+            <th colspan="4">
+                VI. EMERGENCY CONTACT
+            </th>
+        </tr>
+
+        <tr>
+            <th>Name</th>
+            <td id="rEmergency"></td>
+
+            <th>Relationship</th>
+            <td id="rEmergencyRelationship"></td>
+        </tr>
+
+        <tr>
+            <th>Contact</th>
+            <td id="rEmergencyContact"></td>
+
+            <th>Alternative Contact</th>
+            <td id="rAlternative"></td>
+        </tr>
+
+        <tr>
+            <th>Address</th>
+            <td colspan="3" id="rEmergencyAddress"></td>
+        </tr>
+
+    </table>
+
+
+    <table>
+
+        <tr>
+            <th colspan="4">
+                VII. BASIC HEALTH INFORMATION
+            </th>
+        </tr>
+
+        <tr>
+            <th>Blood Type</th>
+            <td id="rBlood"></td>
+
+            <th>Height / Weight</th>
+            <td id="rHeightWeight"></td>
+        </tr>
+
+        <tr>
+            <th>Allergies</th>
+            <td colspan="3" id="rAllergies"></td>
+        </tr>
+
+        <tr>
+            <th>Medical Information</th>
+            <td colspan="3" id="rMedical"></td>
+        </tr>
+
+    </table>
+
+
+    <table>
+
+        <tr>
+            <th colspan="4">
+                VIII. STUDENT BACKGROUND
+            </th>
+        </tr>
+
+        <tr>
+            <th>Hobbies</th>
+            <td colspan="3" id="rHobbies"></td>
+        </tr>
+
+        <tr>
+            <th>Skills</th>
+            <td colspan="3" id="rSkills"></td>
+        </tr>
+
+        <tr>
+            <th>Organizations</th>
+            <td colspan="3" id="rOrganizations"></td>
+        </tr>
+
+        <tr>
+            <th>Scholarship</th>
+            <td colspan="3" id="rScholarship"></td>
+        </tr>
+
+    </table>
+
+
+    <table>
+
+        <tr>
+            <th colspan="4">
+                IX. ADDITIONAL INFORMATION
+            </th>
+        </tr>
+
+        <tr>
+            <th>Learning Modality</th>
+            <td id="rLearningModality"></td>
+
+            <th>Preferred Study Time</th>
+            <td id="rStudyTime"></td>
+        </tr>
+
+    </table>
+
+
+    <br><br>
+
+    ______________________________
+    <br>
+    Student Signature
+
+    <br><br><br>
+
+    ______________________________
+    <br>
+    Parent / Guardian Signature
+
+    <br><br>
+
+    <button onclick="printInformation()">
+        Print
+    </button>
+
+</div>
+
+
+<!-- Shared TECHFORGE account system -->
+<div aria-hidden="true" class="modal-overlay tf-account-overlay" id="accountModal">
+<section aria-describedby="accountModalDescription" aria-labelledby="accountModalTitle" aria-modal="true" class="account-modal tf-account-shell" role="dialog" tabindex="-1">
+<div aria-hidden="true" class="tf-account-frame"></div>
+<header class="tf-account-header">
+<div aria-label="TECHFORGE" class="tf-account-brand">
+<span aria-hidden="true" class="tf-account-brand-mark">F</span>
+<span>TECH<span>FORGE</span></span>
+</div>
+<button aria-label="Close account dialog" class="modal-close tf-account-close" onclick="closeAccount()" title="Close account" type="button">×</button>
+</header>
+<div class="tf-account-layout">
+<section aria-label="Account overview" class="tf-account-summary">
+<div class="tf-account-profile-card">
+<div aria-label="Account profile picture" class="tf-account-avatar" id="accountAvatar">TF</div>
+<div class="tf-account-identity">
+<h2 class="tf-account-name" id="accountName">ACCOUNT</h2>
+<p class="tf-account-email"><span aria-hidden="true" class="tf-account-mail-icon">✉</span><span id="accountEmail">Not logged in</span></p>
+<span class="tf-account-status" id="accountStatus"><span aria-hidden="true"></span> Guest</span>
+</div>
+</div>
+<div class="tf-account-overview" id="accountOverview">
+<div class="tf-account-section-title"><span aria-hidden="true" class="tf-account-title-icon">▥</span>Account Overview</div>
+<div class="tf-account-stats">
+<div class="tf-account-stat">
+<span aria-hidden="true" class="tf-account-stat-icon">▦</span>
+<span class="tf-account-stat-label">Member Since</span>
+<strong id="accountMemberSince">—</strong>
+</div>
+<div class="tf-account-stat">
+<span aria-hidden="true" class="tf-account-stat-icon">▱</span>
+<span class="tf-account-stat-label">Projects</span>
+<strong id="accountProjectCount">—</strong>
+</div>
+<div class="tf-account-stat">
+<span aria-hidden="true" class="tf-account-stat-icon">◷</span>
+<span class="tf-account-stat-label">Last Login</span>
+<strong id="accountLastLogin">—</strong>
+</div>
+</div>
+</div>
+<div class="tf-account-local-note" id="accountLocalNote">
+<span aria-hidden="true" class="tf-account-local-icon">✓</span>
+<div><strong>Local account storage</strong><span>Your TECHFORGE demo profile is stored on this device and in this browser. It is not synced to a server.</span></div>
+</div>
+<button class="tf-account-logout" id="accountLogoutButton" onclick="logout()" type="button">
+<span aria-hidden="true">↪</span> Log Out
+        </button>
+<div class="tf-account-guest" hidden="" id="accountGuestPanel">
+<p class="tf-account-guest-title">Welcome to TECHFORGE</p>
+<p>Sign in to manage your profile, or create an account to get started.</p>
+<div class="tf-account-guest-actions">
+<button class="tf-account-primary" onclick="openLogin()" type="button">Sign In</button>
+<button class="tf-account-secondary" onclick="openRegister()" type="button">Create Account</button>
+</div>
+</div>
+</section>
+<section aria-labelledby="accountModalTitle" class="tf-account-editor">
+<div class="tf-account-editor-heading">
+<span aria-hidden="true" class="tf-account-heading-rule"></span>
+<div>
+<p class="tf-account-kicker">YOUR PERSONAL SPACE</p>
+<h1 id="accountModalTitle">Edit Profile</h1>
+<p id="accountModalDescription">Update your personal information and profile.</p>
+</div>
+</div>
+<form class="tf-account-form" id="accountProfileForm" onsubmit="saveProfile(event)">
+<div class="tf-account-form-main">
+<div class="tf-account-photo-panel">
+<div aria-label="Profile picture preview" class="tf-account-avatar tf-account-avatar-preview" id="profilePreviewAvatar">TF</div>
+<p class="tf-account-photo-title">Change Photo</p>
+<p class="tf-account-photo-hint">JPG, PNG or WebP · Max 1 MB</p>
+<input accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="profilePictureHelp" class="tf-account-file-input" id="profilePicture" type="file"/>
+<label class="tf-account-file-button" for="profilePicture">
+<span aria-hidden="true">▣</span> Choose File
+              </label>
+<span class="tf-account-file-name" id="profilePictureHelp">No file selected</span>
+</div>
+<div class="tf-account-fields">
+<div class="tf-account-field">
+<label for="profileName">Display Name</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">♙</span><input autocomplete="name" id="profileName" maxlength="30" required="" type="text"/></div>
+</div>
+<div class="tf-account-field tf-account-email-field">
+<label for="profileEmail">Email Address</label>
+<div class="tf-account-email-row">
+<div class="tf-account-input-wrap"><span aria-hidden="true">✉</span><input aria-describedby="profileEmailHelp" autocomplete="email" id="profileEmail" maxlength="254" readonly="" required="" type="email"/></div>
+<button aria-controls="emailChangeVerification" aria-expanded="false" class="tf-account-email-action" id="changeEmailButton" onclick="toggleEmailChange()" type="button">Change email</button>
+</div>
+<small class="tf-account-email-help" id="profileEmailHelp">Your email is locked until you choose to change it.</small>
+<div class="tf-account-email-verification" hidden="" id="emailChangeVerification">
+<label for="emailChangePassword">Confirm it's you</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">▣</span><input autocomplete="current-password" id="emailChangePassword" placeholder="Enter your current password" type="password"/><button aria-label="Show current password" aria-pressed="false" class="tf-password-toggle" data-password-target="emailChangePassword" type="button">Show</button></div>
+<small>Enter your current password to authorize this email change.</small>
+</div>
+</div>
+<div class="tf-account-field">
+<label for="profilePassword">New Password</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">▣</span><input autocomplete="new-password" id="profilePassword" minlength="6" placeholder="Leave blank to keep current" type="password"/><button aria-label="Show new password" aria-pressed="false" class="tf-password-toggle" data-password-target="profilePassword" type="button">Show</button></div>
+</div>
+<div class="tf-account-field">
+<label for="profileConfirmPassword">Confirm New Password</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">▣</span><input autocomplete="new-password" id="profileConfirmPassword" minlength="6" placeholder="Confirm new password" type="password"/><button aria-label="Show confirmed password" aria-pressed="false" class="tf-password-toggle" data-password-target="profileConfirmPassword" type="button">Show</button></div>
+</div>
+</div>
+</div>
+<div class="tf-account-preferences">
+<div class="tf-account-preferences-title"><span aria-hidden="true">⚙</span> Profile Settings</div>
+<div class="tf-account-preference-row">
+<label for="accountThemePreference"><span aria-hidden="true">◐</span> Theme Preference</label>
+<select id="accountThemePreference" name="accountThemePreference">
+<option value="dark">Dark Mode</option>
+<option value="light">Light Mode</option>
+</select>
+</div>
+<div class="tf-account-preference-row tf-account-privacy-row">
+<span class="tf-account-preference-label"><span aria-hidden="true">♧</span> Account Storage</span>
+<span class="tf-account-local-tag">LOCAL BROWSER</span>
+<small>This is a local demonstration account, not a cloud account.</small>
+</div>
+</div>
+<p aria-live="polite" class="tf-account-message" id="profileMessage" role="status"></p>
+<div class="tf-account-form-actions">
+<button class="tf-account-primary tf-account-save" type="submit"><span aria-hidden="true">▣</span> Save Changes</button>
+<button class="tf-account-secondary tf-account-cancel" onclick="closeAccount()" type="button"><span aria-hidden="true">×</span> Cancel</button>
+</div>
+</form>
+<div class="tf-account-guest-editor" hidden="" id="accountGuestEditor">
+<div aria-hidden="true" class="tf-account-guest-editor-mark">F</div>
+<h2>Sign in to edit your profile</h2>
+<p>Your profile details and account settings will appear here after you sign in.</p>
+<button class="tf-account-primary" onclick="openLogin()" type="button">Continue to Login</button>
+</div>
+</section>
+</div>
+</section>
+</div>
+
+<div aria-hidden="true" class="modal-overlay" id="loginModal">
+<div aria-labelledby="loginModalTitle" aria-modal="true" class="account-modal" role="dialog" tabindex="-1">
+<button aria-label="Close login dialog" class="modal-close" onclick="closeLogin()" type="button">×</button>
+<p class="small-title">ACCOUNT LOGIN</p>
+<h2 id="loginModalTitle">WELCOME <span>BACK</span></h2>
+<form class="auth-form" onsubmit="login(event)">
+<div class="form-group">
+<label for="loginEmail">EMAIL</label>
+<input autocomplete="email" id="loginEmail" placeholder="Enter your email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="loginPassword">PASSWORD</label>
+<input autocomplete="current-password" id="loginPassword" placeholder="Enter your password" required="" type="password"/>
+</div>
+<p aria-live="polite" class="form-error" id="loginMessage" role="status"></p>
+<button class="button" type="submit">LOGIN</button>
+</form>
+<p class="auth-switch">
+
+            Don't have an account?
+
+            <button onclick="switchToRegister()" type="button">REGISTER</button>
+</p>
+</div>
+</div>
+
+<div aria-hidden="true" class="modal-overlay" id="registerModal">
+<div aria-labelledby="registerModalTitle" aria-modal="true" class="account-modal" role="dialog" tabindex="-1">
+<button aria-label="Close registration dialog" class="modal-close" onclick="closeRegister()" type="button">×</button>
+<p class="small-title">CREATE ACCOUNT</p>
+<h2 id="registerModalTitle">JOIN <span>TECHFORGE</span></h2>
+<form class="auth-form" onsubmit="register(event)">
+<div class="form-group">
+<label for="registerName">DISPLAY NAME</label>
+<input autocomplete="name" id="registerName" maxlength="30" placeholder="Enter your name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="registerEmail">EMAIL</label>
+<input autocomplete="email" id="registerEmail" placeholder="Enter your email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="registerPassword">PASSWORD</label>
+<input autocomplete="new-password" id="registerPassword" minlength="6" placeholder="Create a password" required="" type="password"/>
+</div>
+<div class="form-group">
+<label for="registerConfirm">CONFIRM PASSWORD</label>
+<input autocomplete="new-password" id="registerConfirm" minlength="6" placeholder="Confirm your password" required="" type="password"/>
+</div>
+<p aria-live="polite" class="form-error" id="registerMessage" role="status"></p>
+<button class="button" type="submit">CREATE ACCOUNT</button>
+</form>
+<p class="auth-switch">
+
+            Already have an account?
+
+            <button onclick="switchToLogin()" type="button">LOGIN</button>
+</p>
+</div>
+</div>
+
+
+
+<script>
+
+function toggleMenu() {
+
+    document
+        .getElementById("mainNav")
+        .classList
+        .toggle("show");
+
+}
+
+
+function clearFieldError(input) {
+    if (!input || input.dataset.validationErrorShown !== "true") {
+        return;
+    }
+
+    input.classList.remove("tf-validation-invalid");
+    input.removeAttribute("aria-invalid");
+
+    const errorElement = document.getElementById("tf-error-" + input.id);
+    if (errorElement) {
+        errorElement.remove();
+    }
+
+    const previousDescription = input.dataset.previousAriaDescribedby;
+    if (previousDescription) {
+        input.setAttribute("aria-describedby", previousDescription);
+    } else {
+        input.removeAttribute("aria-describedby");
+    }
+
+    delete input.dataset.previousAriaDescribedby;
+    delete input.dataset.validationErrorShown;
+}
+
+function showFieldError(input, message) {
+    clearFieldError(input);
+
+    const errorId = "tf-error-" + input.id;
+    const previousDescription = input.getAttribute("aria-describedby") || "";
+    const errorElement = document.createElement("small");
+
+    errorElement.id = errorId;
+    errorElement.className = "tf-validation-error";
+    errorElement.setAttribute("role", "alert");
+    errorElement.textContent = message;
+
+    input.classList.add("tf-validation-invalid");
+    input.setAttribute("aria-invalid", "true");
+    input.dataset.previousAriaDescribedby = previousDescription;
+    input.dataset.validationErrorShown = "true";
+    input.setAttribute("aria-describedby", (previousDescription ? previousDescription + " " : "") + errorId);
+    input.insertAdjacentElement("afterend", errorElement);
+}
+
+document.addEventListener("focusin", function (event) {
+    const input = event.target;
+    if (!input || !input.dataset || input.dataset.validationErrorShown !== "true") {
+        return;
+    }
+
+    if (input.dataset.validationAutoFocus === "true") {
+        delete input.dataset.validationAutoFocus;
+        return;
+    }
+
+    clearFieldError(input);
+});
+
+document.addEventListener("pointerdown", function (event) {
+    const input = event.target;
+    if (input && input.dataset && input.dataset.validationErrorShown === "true") {
+        clearFieldError(input);
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    const input = event.target;
+    if (input && input.dataset && input.dataset.validationErrorShown === "true") {
+        clearFieldError(input);
+    }
+});
+
+function viewRecord() {
+
+    document.querySelectorAll(".tf-validation-invalid").forEach(function (input) {
+        clearFieldError(input);
+    });
+
+    const errors = [];
+    const studentFields = document.querySelectorAll("#form input, #form select, #form textarea");
+
+    studentFields.forEach(function (input) {
+        if (!String(input.value || "").trim()) {
+            const label = document.querySelector('label[for="' + input.id + '"]');
+            const fieldName = label ? label.textContent.trim().replace(/\s+/g, " ") : "this field";
+            errors.push([input, "Please fill in " + fieldName + "."]);
+        }
+    });
+
+    const emailInput = document.getElementById("email");
+    if (emailInput.value.trim() && !emailInput.checkValidity()) {
+        errors.push([emailInput, "Enter a valid email address."]);
+    }
+
+    const birthDateInput = document.getElementById("birthDate");
+    if (birthDateInput.value) {
+        const birthDate = new Date(birthDateInput.value + "T00:00:00");
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        if (birthDate > today) {
+            errors.push([birthDateInput, "Birth date cannot be in the future."]);
+        }
+    }
+
+    const ageInput = document.getElementById("age");
+    if (ageInput.value) {
+        const age = ageInput.valueAsNumber;
+        if (!Number.isInteger(age) || age < 1 || age > 120) {
+            errors.push([ageInput, "Enter an age from 1 to 120."]);
+        }
+    }
+
+    const contactIds = [
+        "mobile",
+        "telephone",
+        "fatherContact",
+        "motherContact",
+        "guardianContact",
+        "emergencyContact",
+        "alternativeContact"
+    ];
+
+    for (const id of contactIds) {
+        const contactInput = document.getElementById(id);
+        const contactValue = contactInput.value.trim();
+        const minimumDigits = id === "telephone" ? 7 : 9;
+
+        if (contactValue && !new RegExp("^\\d{" + minimumDigits + ",11}$").test(contactValue)) {
+            errors.push([contactInput, "Enter " + minimumDigits + " to 11 digits only."]);
+        }
+    }
+
+    if (errors.length) {
+        errors.forEach(function (error) {
+            showFieldError(error[0], error[1]);
+        });
+
+        const firstInvalidInput = errors
+            .map(function (error) { return error[0]; })
+            .sort(function (first, second) {
+                if (first === second) return 0;
+                return first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+            })[0];
+
+        if (firstInvalidInput) {
+            firstInvalidInput.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (document.activeElement !== firstInvalidInput) {
+                firstInvalidInput.dataset.validationAutoFocus = "true";
+                firstInvalidInput.focus({ preventScroll: true });
+            }
+        }
+
+        return false;
+    }
+
+    document.getElementById("rStudentNumber").textContent =
+        document.getElementById("studentNumber").value;
+
+    document.getElementById("rLrn").textContent =
+        document.getElementById("lrn").value;
+
+    document.getElementById("rName").textContent =
+        document.getElementById("lastName").value + " " +
+        document.getElementById("firstName").value + " " +
+        document.getElementById("middleName").value + " " +
+        document.getElementById("suffix").value;
+
+    document.getElementById("rPreferredName").textContent =
+        document.getElementById("preferredName").value;
+
+    document.getElementById("rBirthDate").textContent =
+        document.getElementById("birthDate").value;
+
+    document.getElementById("rAge").textContent =
+        document.getElementById("age").value;
+
+    document.getElementById("rSex").textContent =
+        document.getElementById("sex").value;
+
+    document.getElementById("rCivilStatus").textContent =
+        document.getElementById("civilStatus").value;
+
+    document.getElementById("rBirthPlace").textContent =
+        document.getElementById("birthPlace").value;
+
+    document.getElementById("rNationality").textContent =
+        document.getElementById("nationality").value;
+
+    document.getElementById("rReligion").textContent =
+        document.getElementById("religion").value;
+
+
+    document.getElementById("rMobile").textContent =
+        document.getElementById("mobile").value;
+
+    document.getElementById("rTelephone").textContent =
+        document.getElementById("telephone").value;
+
+    document.getElementById("rEmail").textContent =
+        document.getElementById("email").value;
+
+    document.getElementById("rAddress").textContent =
+        document.getElementById("address").value + " " +
+        document.getElementById("barangay").value + " " +
+        document.getElementById("city").value + " " +
+        document.getElementById("province").value + " " +
+        document.getElementById("zip").value;
+
+
+    document.getElementById("rCourse").textContent =
+        document.getElementById("course").value;
+
+    document.getElementById("rYear").textContent =
+        document.getElementById("yearLevel").value;
+
+    document.getElementById("rSection").textContent =
+        document.getElementById("section").value;
+
+    document.getElementById("rStatus").textContent =
+        document.getElementById("studentStatus").value;
+
+    document.getElementById("rSchoolYear").textContent =
+        document.getElementById("schoolYear").value;
+
+    document.getElementById("rDateEnrolled").textContent =
+        document.getElementById("dateEnrolled").value;
+
+    document.getElementById("rSemester").textContent =
+        document.getElementById("semester").value;
+
+
+    document.getElementById("rPreviousSchool").textContent =
+        document.getElementById("previousSchool").value;
+
+    document.getElementById("rPreviousAddress").textContent =
+        document.getElementById("previousAddress").value;
+
+    document.getElementById("rYearGraduated").textContent =
+        document.getElementById("yearGraduated").value;
+
+    document.getElementById("rAverage").textContent =
+        document.getElementById("generalAverage").value;
+
+
+    document.getElementById("rFather").textContent =
+        document.getElementById("fatherName").value + " " +
+        document.getElementById("fatherOccupation").value;
+
+    document.getElementById("rFatherContact").textContent =
+        document.getElementById("fatherContact").value;
+
+    document.getElementById("rMother").textContent =
+        document.getElementById("motherName").value + " " +
+        document.getElementById("motherOccupation").value;
+
+    document.getElementById("rMotherContact").textContent =
+        document.getElementById("motherContact").value;
+
+    document.getElementById("rGuardian").textContent =
+        document.getElementById("guardianName").value + " " +
+        document.getElementById("relationship").value;
+
+    document.getElementById("rGuardianContact").textContent =
+        document.getElementById("guardianContact").value;
+
+
+    document.getElementById("rEmergency").textContent =
+        document.getElementById("emergencyName").value;
+
+    document.getElementById("rEmergencyRelationship").textContent =
+        document.getElementById("emergencyRelationship").value;
+
+    document.getElementById("rEmergencyContact").textContent =
+        document.getElementById("emergencyContact").value;
+
+    document.getElementById("rAlternative").textContent =
+        document.getElementById("alternativeContact").value;
+
+    document.getElementById("rEmergencyAddress").textContent =
+        document.getElementById("emergencyAddress").value;
+
+
+    document.getElementById("rBlood").textContent =
+        document.getElementById("bloodType").value;
+
+    document.getElementById("rHeightWeight").textContent =
+        document.getElementById("height").value + " " +
+        document.getElementById("weight").value;
+
+    document.getElementById("rAllergies").textContent =
+        document.getElementById("allergies").value;
+
+    document.getElementById("rMedical").textContent =
+        document.getElementById("medical").value;
+
+
+    document.getElementById("rHobbies").textContent =
+        document.getElementById("hobbies").value;
+
+    document.getElementById("rSkills").textContent =
+        document.getElementById("skills").value;
+
+    document.getElementById("rOrganizations").textContent =
+        document.getElementById("organizations").value;
+
+    document.getElementById("rScholarship").textContent =
+        document.getElementById("scholarship").value;
+
+
+    document.getElementById("rLearningModality").textContent =
+        document.getElementById("learningModality").value;
+
+    document.getElementById("rStudyTime").textContent =
+        document.getElementById("studyTime").value;
+
+
+    document.getElementById("record").style.display =
+        "block";
+
+    document.getElementById("record").scrollIntoView();
+
+    return true;
+
+}
+
+
+function printInformation() {
+
+    // Do not open the print dialog unless the record passed validation.
+    if (viewRecord() !== true) {
+        return;
+    }
+
+    window.print();
+
+}
+
+
+function clearForm() {
+
+    document.getElementById("studentNumber").value = "";
+    document.getElementById("lrn").value = "";
+    document.getElementById("lastName").value = "";
+    document.getElementById("firstName").value = "";
+    document.getElementById("preferredName").value = "";
+    document.getElementById("middleName").value = "";
+    document.getElementById("suffix").value = "";
+    document.getElementById("birthDate").value = "";
+    document.getElementById("age").value = "";
+    document.getElementById("sex").value = "";
+    document.getElementById("civilStatus").value = "";
+    document.getElementById("birthPlace").value = "";
+    document.getElementById("nationality").value = "";
+    document.getElementById("religion").value = "";
+
+    document.getElementById("mobile").value = "";
+    document.getElementById("telephone").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("address").value = "";
+    document.getElementById("barangay").value = "";
+    document.getElementById("city").value = "";
+    document.getElementById("province").value = "";
+    document.getElementById("zip").value = "";
+
+    document.getElementById("course").value = "";
+    document.getElementById("yearLevel").value = "";
+    document.getElementById("section").value = "";
+    document.getElementById("schoolYear").value = "";
+    document.getElementById("dateEnrolled").value = "";
+    document.getElementById("semester").value = "";
+    document.getElementById("studentStatus").value = "";
+
+    document.getElementById("previousSchool").value = "";
+    document.getElementById("previousAddress").value = "";
+    document.getElementById("yearGraduated").value = "";
+    document.getElementById("generalAverage").value = "";
+
+    document.getElementById("fatherName").value = "";
+    document.getElementById("fatherOccupation").value = "";
+    document.getElementById("fatherContact").value = "";
+
+    document.getElementById("motherName").value = "";
+    document.getElementById("motherOccupation").value = "";
+    document.getElementById("motherContact").value = "";
+
+    document.getElementById("guardianName").value = "";
+    document.getElementById("relationship").value = "";
+    document.getElementById("guardianContact").value = "";
+
+    document.getElementById("emergencyName").value = "";
+    document.getElementById("emergencyRelationship").value = "";
+    document.getElementById("emergencyContact").value = "";
+    document.getElementById("alternativeContact").value = "";
+    document.getElementById("emergencyAddress").value = "";
+
+    document.getElementById("bloodType").value = "";
+    document.getElementById("height").value = "";
+    document.getElementById("weight").value = "";
+    document.getElementById("allergies").value = "";
+    document.getElementById("medical").value = "";
+
+    document.getElementById("hobbies").value = "";
+    document.getElementById("skills").value = "";
+    document.getElementById("organizations").value = "";
+    document.getElementById("scholarship").value = "";
+
+    document.getElementById("learningModality").value = "";
+    document.getElementById("studyTime").value = "";
+
+    document.getElementById("record").style.display =
+        "none";
+
+}
+
+</script>
+
+
+<script id="techforge-midterm-theme-and-navigation">
+
+/* =========================================================
+           1. THEME TOGGLE
+        ========================================================= */
+
+        (function () {
+            "use strict";
+
+            var root = document.documentElement;
+            var body = document.body;
+            var themeButton = document.getElementById("themeToggle");
+            var themeIcon = document.getElementById("themeIcon");
+            var themeLabel = document.getElementById("themeLabel");
+            var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+            function safeGetTheme() {
+                try {
+                    return localStorage.getItem("techforgeTheme") === "light" ? "light" : "dark";
+                } catch (error) {
+                    return "dark";
+                }
+            }
+
+            function safeSaveTheme(theme) {
+                try {
+                    localStorage.setItem("techforgeTheme", theme);
+                } catch (error) {
+                    // The page still works when browser storage is unavailable.
+                }
+            }
+
+            function applyTheme(theme, savePreference) {
+                var isLight = theme === "light";
+
+                root.classList.toggle("tf-light-theme", isLight);
+                root.setAttribute("data-tf-theme", isLight ? "light" : "dark");
+                body.classList.toggle("light-theme", isLight);
+
+                if (themeButton) {
+                    themeButton.setAttribute("aria-pressed", String(isLight));
+                    themeButton.setAttribute(
+                        "aria-label",
+                        isLight ? "Switch to dark theme" : "Switch to light theme"
+                    );
+                    themeButton.setAttribute(
+                        "title",
+                        isLight ? "Switch to dark theme" : "Switch to light theme"
+                    );
+                }
+
+                if (themeIcon) {
+                    themeIcon.textContent = isLight ? "☾" : "☼";
+                }
+
+                if (themeLabel) {
+                    themeLabel.textContent = isLight ? "Dark mode" : "Light mode";
+                }
+
+                if (themeMeta) {
+                    themeMeta.setAttribute("content", isLight ? "#eef4fb" : "#050b18");
+                }
+
+                if (savePreference) {
+                    safeSaveTheme(isLight ? "light" : "dark");
+                }
+            }
+
+            // Shared account settings call this hook to keep the page theme in sync.
+            window.TECHFORGE_SET_THEME = function (theme) {
+                applyTheme(theme, true);
+            };
+
+            applyTheme(safeGetTheme(), false);
+
+            if (themeButton) {
+                themeButton.addEventListener("click", function () {
+                    var nextTheme = root.classList.contains("tf-light-theme") ? "dark" : "light";
+                    applyTheme(nextTheme, true);
+                });
+            }
+
+            window.addEventListener("storage", function (event) {
+                if (event.key === "techforgeTheme") {
+                    applyTheme(event.newValue === "light" ? "light" : "dark", false);
+                }
+            });
+        })();
+
+        /* =========================================================
+           2. SHARED RESPONSIVE TECHFORGE NAVIGATION
+        ========================================================= */
+
+        (function () {
+            "use strict";
+
+            var header = document.querySelector(".tf-header");
+            var menuButton = document.getElementById("mobileNavToggle");
+            var navigation = document.getElementById("mainNav");
+            var mobileLayout = window.matchMedia("(max-width: 1024px)");
+
+            if (!header || !menuButton || !navigation) {
+                return;
+            }
+
+            function setMenuOpen(open) {
+                var shouldOpen = Boolean(open && mobileLayout.matches);
+
+                header.classList.toggle("is-mobile-nav-open", shouldOpen);
+                menuButton.setAttribute("aria-expanded", String(shouldOpen));
+                menuButton.setAttribute(
+                    "aria-label",
+                    shouldOpen ? "Close navigation" : "Open navigation"
+                );
+            }
+
+            menuButton.addEventListener("click", function () {
+                setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+            });
+
+            navigation.querySelectorAll("a").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    setMenuOpen(false);
+                });
+            });
+
+            var accountLink = header.querySelector(".tf-account-link");
+
+            if (accountLink) {
+                accountLink.addEventListener("click", function () {
+                    setMenuOpen(false);
+                });
+            }
+
+            document.addEventListener("click", function (event) {
+                if (
+                    mobileLayout.matches &&
+                    header.classList.contains("is-mobile-nav-open") &&
+                    !header.contains(event.target)
+                ) {
+                    setMenuOpen(false);
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    setMenuOpen(false);
+                }
+            });
+
+            function handleBreakpointChange(event) {
+                if (!event.matches) {
+                    setMenuOpen(false);
+                }
+            }
+
+            if (typeof mobileLayout.addEventListener === "function") {
+                mobileLayout.addEventListener("change", handleBreakpointChange);
+            } else if (typeof mobileLayout.addListener === "function") {
+                mobileLayout.addListener(handleBreakpointChange);
+            }
+
+            setMenuOpen(false);
+        })();
+
+</script>
+
+<script id="techforge-midterm-account-controller">
+
+
+"use strict";
+
+/* --------------------------------------------------------------------------
+   TECHFORGE account data
+   Uses the existing storage keys and user object format for compatibility.
+   -------------------------------------------------------------------------- */
+
+const USERS_STORAGE_KEY = "techforgeUsers";
+const CURRENT_USER_STORAGE_KEY = "techforgeCurrentUser";
+const MAX_PROFILE_IMAGE_BYTES = 1024 * 1024;
+
+function normalizeEmail(value) {
+    return String(value || "").trim().toLowerCase();
+}
+
+function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function getUsers() {
+    let storedValue;
+
+    try {
+        storedValue = localStorage.getItem(USERS_STORAGE_KEY);
+    } catch (error) {
+        throw new Error("Browser storage is unavailable. Enable local storage and try again.");
+    }
+
+    if (!storedValue) {
+        return [];
+    }
+
+    let users;
+
+    try {
+        users = JSON.parse(storedValue);
+    } catch (error) {
+        throw new Error("Saved account data could not be read. Your existing data was left untouched.");
+    }
+
+    if (!Array.isArray(users)) {
+        throw new Error("Saved account data has an unexpected format. Your existing data was left untouched.");
+    }
+
+    const hasInvalidRecord = users.some(function (user) {
+        return !user || typeof user !== "object" || Array.isArray(user);
+    });
+
+    if (hasInvalidRecord) {
+        throw new Error("Saved account data contains an invalid record. Your existing data was left untouched.");
+    }
+
+    return users;
+}
+
+function saveUsers(users) {
+    try {
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+    } catch (error) {
+        throw new Error("Account data could not be saved. Check available browser storage space.");
+    }
+}
+
+function getCurrentUserEmail() {
+    try {
+        return normalizeEmail(localStorage.getItem(CURRENT_USER_STORAGE_KEY));
+    } catch (error) {
+        throw new Error("The current browser session could not be read.");
+    }
+}
+
+function setCurrentUserEmail(email) {
+    try {
+        localStorage.setItem(CURRENT_USER_STORAGE_KEY, normalizeEmail(email));
+    } catch (error) {
+        throw new Error("Your account was saved, but this browser could not start the session.");
+    }
+}
+
+function getCurrentUserData() {
+    const email = getCurrentUserEmail();
+
+    if (!email) {
+        return null;
+    }
+
+    return getUsers().find(function (user) {
+        return normalizeEmail(user.email) === email;
+    }) || null;
+}
+
+function getInitials(name) {
+    const words = String(name || "").trim().split(/\s+/).filter(Boolean);
+    const initials = words.map(function (word) {
+        return Array.from(word)[0] || "";
+    }).join("");
+
+    return initials.slice(0, 2).toUpperCase() || "TF";
+}
+
+function setAvatar(element, user) {
+    if (!element) {
+        return;
+    }
+
+    element.replaceChildren();
+
+    if (user && typeof user.profilePicture === "string" && user.profilePicture.startsWith("data:image/")) {
+        const image = document.createElement("img");
+        image.src = user.profilePicture;
+        image.alt = "Profile picture";
+        image.addEventListener("error", function () {
+            element.textContent = getInitials(user.name);
+        }, { once: true });
+        element.appendChild(image);
+        return;
+    }
+
+    element.textContent = user ? getInitials(user.name) : "TF";
+}
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = value;
+    }
+}
+
+function formatAccountDate(value) {
+    if (!value) return "—";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "—";
+    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }).format(date);
+}
+
+function formatLastLogin(value) {
+    if (!value) return "Current session";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "Current session";
+    const age = Date.now() - date.getTime();
+    if (age >= 0 && age < 5 * 60 * 1000) return "Just now";
+    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(date);
+}
+
+function showLoggedOutAccountState() {
+    setText("welcomeMessage", "");
+    setText("accountName", "TECHFORGE VISITOR");
+    setText("accountEmail", "Sign in to view your account");
+    setText("accountEmailDetail", "-");
+    setText("accountMemberSince", "—");
+    setText("accountProjectCount", "—");
+    setText("accountLastLogin", "—");
+    setText("navAccountText", "ACCOUNT");
+    setText("accountStatus", "Guest");
+    setAvatar(document.getElementById("accountAvatar"), null);
+    setAvatar(document.getElementById("profilePreviewAvatar"), null);
+    setAvatar(document.getElementById("navAvatar"), null);
+
+    const summary = document.querySelector(".tf-account-summary");
+    const editor = document.querySelector(".tf-account-editor");
+    const guestPanel = document.getElementById("accountGuestPanel");
+    const guestEditor = document.getElementById("accountGuestEditor");
+    const logoutButton = document.getElementById("accountLogoutButton");
+    if (summary) summary.classList.add("is-guest");
+    if (summary) summary.classList.remove("is-authenticated");
+    if (editor) editor.classList.add("is-guest");
+    if (guestPanel) guestPanel.hidden = false;
+    if (guestEditor) guestEditor.hidden = false;
+    if (logoutButton) logoutButton.hidden = true;
+}
+
+function updateAccountUI() {
+    let user = null;
+
+    try {
+        user = getCurrentUserData();
+    } catch (error) {
+        console.error("TECHFORGE account state could not be refreshed:", error);
+    }
+
+    if (!user) {
+        showLoggedOutAccountState();
+        return;
+    }
+
+    setText("welcomeMessage", "WELCOME BACK, " + String(user.name || "USER").toUpperCase());
+    setText("accountName", user.name || "ACCOUNT");
+    setText("accountEmail", user.email || "");
+    setText("accountEmailDetail", user.email || "-");
+    setText("accountMemberSince", formatAccountDate(user.createdAt));
+    setText("accountProjectCount", Number.isFinite(Number(user.projectCount)) ? String(Number(user.projectCount)) : "—");
+    setText("accountLastLogin", formatLastLogin(user.lastLoginAt));
+    setText("navAccountText", user.name || "ACCOUNT");
+    const status = document.getElementById("accountStatus");
+    if (status) {
+        status.replaceChildren();
+        const dot = document.createElement("span");
+        dot.setAttribute("aria-hidden", "true");
+        status.append(dot, document.createTextNode("Active Member"));
+    }
+    setAvatar(document.getElementById("accountAvatar"), user);
+    setAvatar(document.getElementById("profilePreviewAvatar"), user);
+    setAvatar(document.getElementById("navAvatar"), user);
+
+    const summary = document.querySelector(".tf-account-summary");
+    const editor = document.querySelector(".tf-account-editor");
+    const guestPanel = document.getElementById("accountGuestPanel");
+    const guestEditor = document.getElementById("accountGuestEditor");
+    const logoutButton = document.getElementById("accountLogoutButton");
+    if (summary) summary.classList.add("is-authenticated");
+    if (summary) summary.classList.remove("is-guest");
+    if (editor) editor.classList.remove("is-guest");
+    if (guestPanel) guestPanel.hidden = true;
+    if (guestEditor) guestEditor.hidden = true;
+    if (logoutButton) logoutButton.hidden = false;
+}
+
+function showFormMessage(id, message) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = message;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Modal controller: consistent focus handling and keyboard support
+   -------------------------------------------------------------------------- */
+
+const modalIds = ["accountModal", "loginModal", "registerModal"];
+let activeModal = null;
+let modalReturnFocus = null;
+let modalScrollY = 0;
+
+function getModalElement(id) {
+    return document.getElementById(id);
+}
+
+function openModal(id, focusSelector) {
+    const nextModal = getModalElement(id);
+
+    if (!nextModal) {
+        return;
+    }
+
+    if (!activeModal) {
+        modalReturnFocus = document.activeElement;
+        modalScrollY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.classList.add("tf-modal-open");
+        document.body.style.position = "fixed";
+        document.body.style.top = "-" + modalScrollY + "px";
+        document.body.style.left = "0";
+        document.body.style.right = "0";
+        document.body.style.width = "100%";
+    }
+
+    if (activeModal && activeModal !== nextModal) {
+        activeModal.style.display = "none";
+        activeModal.setAttribute("aria-hidden", "true");
+    }
+
+    activeModal = nextModal;
+    document.body.classList.add("tf-modal-open");
+    activeModal.style.display = "flex";
+    activeModal.classList.remove("is-open");
+    void activeModal.offsetWidth;
+    activeModal.classList.add("is-open");
+    activeModal.setAttribute("aria-hidden", "false");
+
+    const dialog = activeModal.querySelector(".account-modal");
+    const focusTarget = (focusSelector && activeModal.querySelector(focusSelector)) ||
+        activeModal.querySelector(".modal-close") || dialog;
+
+    window.requestAnimationFrame(function focusOpenedModal() {
+        if (!activeModal || activeModal !== nextModal || !focusTarget) {
+            return;
+        }
+
+        try {
+            focusTarget.focus({ preventScroll: true });
+        } catch (error) {
+            focusTarget.focus();
+        }
+    });
+}
+
+function closeModal(id, restoreFocus) {
+    const modal = getModalElement(id);
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.remove("is-open");
+    modal.style.display = "none";
+    modal.setAttribute("aria-hidden", "true");
+
+    if (activeModal !== modal) {
+        return;
+    }
+
+    activeModal = null;
+    document.body.classList.remove("tf-modal-open");
+    document.documentElement.classList.remove("tf-modal-open");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    window.scrollTo(0, modalScrollY);
+
+    if (restoreFocus !== false && modalReturnFocus && modalReturnFocus.isConnected) {
+        try {
+            modalReturnFocus.focus({ preventScroll: true });
+        } catch (error) {
+            modalReturnFocus.focus();
+        }
+    }
+
+    modalReturnFocus = null;
+}
+
+function closeActiveModal() {
+    if (activeModal) {
+        closeModal(activeModal.id);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Registration, login, and logout
+   -------------------------------------------------------------------------- */
+
+function register(event) {
+    event.preventDefault();
+    showFormMessage("registerMessage", "");
+
+    const name = document.getElementById("registerName").value.trim();
+    const email = normalizeEmail(document.getElementById("registerEmail").value);
+    const password = document.getElementById("registerPassword").value;
+    const confirmPassword = document.getElementById("registerConfirm").value;
+    const messageId = "registerMessage";
+
+    if (name.length < 2) {
+        showFormMessage(messageId, "Display name must contain at least 2 characters.");
+        return;
+    }
+
+    if (!isValidEmail(email)) {
+        showFormMessage(messageId, "Enter a valid email address.");
+        return;
+    }
+
+    if (password.length < 6) {
+        showFormMessage(messageId, "Password must contain at least 6 characters.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showFormMessage(messageId, "Passwords do not match.");
+        return;
+    }
+
+    try {
+        const users = getUsers();
+        const accountExists = users.some(function (user) {
+            return normalizeEmail(user.email) === email;
+        });
+
+        if (accountExists) {
+            showFormMessage(messageId, "An account with this email already exists.");
+            return;
+        }
+
+        users.push({
+            id: Date.now(),
+            name: name,
+            email: email,
+            password: password,
+            profilePicture: "",
+            createdAt: new Date().toISOString(),
+            lastLoginAt: new Date().toISOString()
+        });
+
+        saveUsers(users);
+
+        try {
+            setCurrentUserEmail(email);
+        } catch (error) {
+            showFormMessage(messageId, error.message);
+            updateAccountUI();
+            return;
+        }
+
+        event.target.reset();
+        try { sessionStorage.removeItem("techforgeShowLoginAfterLogout"); } catch (storageError) {}
+        updateAccountUI();
+        closeAuthenticationDialogsAfterSuccess();
+    } catch (error) {
+        console.error("TECHFORGE registration error:", error);
+        showFormMessage(messageId, error.message || "Your account could not be created.");
+    }
+}
+
+function login(event) {
+    event.preventDefault();
+    showFormMessage("loginMessage", "");
+
+    const email = normalizeEmail(document.getElementById("loginEmail").value);
+    const password = document.getElementById("loginPassword").value;
+
+    if (!isValidEmail(email) || !password) {
+        showFormMessage("loginMessage", "Enter a valid email address and password.");
+        return;
+    }
+
+    try {
+        const users = getUsers();
+        const user = users.find(function (account) {
+            return normalizeEmail(account.email) === email && account.password === password;
+        });
+
+        if (!user) {
+            showFormMessage("loginMessage", "Incorrect email or password.");
+            return;
+        }
+
+        user.lastLoginAt = new Date().toISOString();
+        saveUsers(users);
+        setCurrentUserEmail(user.email);
+        event.target.reset();
+        try { sessionStorage.removeItem("techforgeShowLoginAfterLogout"); } catch (storageError) {}
+        updateAccountUI();
+        closeAuthenticationDialogsAfterSuccess();
+    } catch (error) {
+        console.error("TECHFORGE login error:", error);
+        showFormMessage("loginMessage", error.message || "Your account could not be accessed.");
+    }
+}
+
+function closeAuthenticationDialogsAfterSuccess() {
+    ["loginModal", "registerModal"].forEach(function (id) {
+        const modal = getModalElement(id);
+        if (!modal) return;
+        if (activeModal === modal) {
+            closeModal(id, false);
+        } else {
+            modal.classList.remove("is-open");
+            modal.style.display = "none";
+            modal.setAttribute("aria-hidden", "true");
+        }
+    });
+    try { sessionStorage.removeItem("techforgeShowLoginAfterLogout"); } catch (error) {}
+}
+
+function logout() {
+    try {
+        localStorage.removeItem(CURRENT_USER_STORAGE_KEY);
+        sessionStorage.setItem("techforgeShowLoginAfterLogout", "1");
+    } catch (error) {
+        console.error("TECHFORGE logout error:", error);
+    }
+
+    window.location.reload();
+}
+
+/* --------------------------------------------------------------------------
+   Public modal actions — kept global for the existing inline button hooks
+   -------------------------------------------------------------------------- */
+
+function resetEmailChangeUI(savedEmail) {
+    const emailField = document.getElementById("profileEmail");
+    const passwordField = document.getElementById("emailChangePassword");
+    const verification = document.getElementById("emailChangeVerification");
+    const button = document.getElementById("changeEmailButton");
+    const help = document.getElementById("profileEmailHelp");
+
+    if (emailField) {
+        if (typeof savedEmail === "string") emailField.value = savedEmail;
+        emailField.readOnly = true;
+        emailField.dataset.originalEmail = normalizeEmail(emailField.value);
+    }
+    if (passwordField) { passwordField.value = ""; passwordField.type = "password"; }
+    if (verification) verification.hidden = true;
+    if (button) { button.textContent = "Change email"; button.setAttribute("aria-expanded", "false"); }
+    if (help) help.textContent = "Your email is locked until you choose to change it.";
+    document.querySelectorAll('[data-password-target="emailChangePassword"]').forEach(function (toggle) {
+        toggle.textContent = "Show";
+        toggle.setAttribute("aria-pressed", "false");
+        toggle.setAttribute("aria-label", "Show current password");
+    });
+}
+
+function toggleEmailChange() {
+    const emailField = document.getElementById("profileEmail");
+    const passwordField = document.getElementById("emailChangePassword");
+    const verification = document.getElementById("emailChangeVerification");
+    const button = document.getElementById("changeEmailButton");
+    const help = document.getElementById("profileEmailHelp");
+    if (!emailField || !verification || !button) return;
+
+    const opening = emailField.readOnly;
+    if (opening) {
+        emailField.readOnly = false;
+        verification.hidden = false;
+        button.textContent = "Cancel change";
+        button.setAttribute("aria-expanded", "true");
+        if (help) help.textContent = "Enter the new email address, then confirm with your current password.";
+        emailField.focus();
+    } else {
+        emailField.value = emailField.dataset.originalEmail || emailField.value;
+        resetEmailChangeUI(emailField.value);
+        if (help) help.textContent = "Email change cancelled. Your saved address is unchanged.";
+    }
+}
+
+function populateAccountEditor() {
+    let user = null;
+    try { user = getCurrentUserData(); } catch (error) { console.error(error); }
+
+    if (!user) return;
+    const nameField = document.getElementById("profileName");
+    const emailField = document.getElementById("profileEmail");
+    const passwordField = document.getElementById("profilePassword");
+    const confirmField = document.getElementById("profileConfirmPassword");
+    const pictureField = document.getElementById("profilePicture");
+    const themeField = document.getElementById("accountThemePreference");
+    const fileName = document.getElementById("profilePictureHelp");
+
+    if (nameField) nameField.value = user.name || "";
+    if (emailField) emailField.value = user.email || "";
+    resetEmailChangeUI(user.email || "");
+    if (passwordField) passwordField.value = "";
+    if (confirmField) confirmField.value = "";
+    document.querySelectorAll(".tf-password-toggle").forEach(function (button) {
+        button.textContent = "Show";
+        button.setAttribute("aria-pressed", "false");
+    });
+    if (passwordField) passwordField.type = "password";
+    if (confirmField) confirmField.type = "password";
+    if (pictureField) pictureField.value = "";
+    if (fileName) fileName.textContent = "No file selected";
+    if (themeField) themeField.value = document.documentElement.classList.contains("tf-light-theme") ? "light" : "dark";
+    showFormMessage("profileMessage", "");
+    setAvatar(document.getElementById("profilePreviewAvatar"), user);
+}
+
+function openAccount() {
+    if (typeof game !== "undefined" && game.mode === "playing") {
+        pauseGame();
+    }
+    updateAccountUI();
+    populateAccountEditor();
+    openModal("accountModal");
+}
+
+function closeAccount() {
+    closeModal("accountModal");
+}
+
+function openLogin() {
+    openModal("loginModal", "#loginEmail");
+}
+
+function closeLogin() {
+    closeModal("loginModal");
+}
+
+function openRegister() {
+    openModal("registerModal", "#registerName");
+}
+
+function closeRegister() {
+    closeModal("registerModal");
+}
+
+function switchToRegister() {
+    openRegister();
+}
+
+function switchToLogin() {
+    openLogin();
+}
+
+function openProfileSettings() {
+    let user = null;
+    try { user = getCurrentUserData(); }
+    catch (error) { console.error("TECHFORGE profile access error:", error); }
+
+    if (!user) {
+        openLogin();
+        return;
+    }
+
+    if (!activeModal || activeModal.id !== "accountModal") {
+        openAccount();
+    } else {
+        populateAccountEditor();
+    }
+
+    const nameField = document.getElementById("profileName");
+    if (nameField) {
+        window.requestAnimationFrame(function () {
+            nameField.focus({ preventScroll: true });
+            nameField.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+    }
+}
+
+function closeProfileSettings() {
+    closeAccount();
+}
+
+/* --------------------------------------------------------------------------
+   Profile updates
+   -------------------------------------------------------------------------- */
+
+function finishProfileSave(messageElement) {
+    updateAccountUI();
+    messageElement.textContent = "Your profile changes have been saved.";
+
+    const password = document.getElementById("profilePassword");
+    const confirmPassword = document.getElementById("profileConfirmPassword");
+    const picture = document.getElementById("profilePicture");
+    const fileName = document.getElementById("profilePictureHelp");
+    if (password) password.value = "";
+    if (confirmPassword) confirmPassword.value = "";
+    if (picture) picture.value = "";
+    if (fileName) fileName.textContent = "No file selected";
+    const savedUser = getCurrentUserData();
+    resetEmailChangeUI(savedUser ? savedUser.email : "");
+}
+
+function saveProfile(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("profileMessage");
+    message.textContent = "";
+
+    const newName = document.getElementById("profileName").value.trim();
+    const newEmail = normalizeEmail(document.getElementById("profileEmail").value);
+    const newPassword = document.getElementById("profilePassword").value;
+    const confirmPassword = document.getElementById("profileConfirmPassword").value;
+    const imageFile = document.getElementById("profilePicture").files[0];
+
+    if (newName.length < 2) {
+        message.textContent = "Display name must contain at least 2 characters.";
+        return;
+    }
+
+    if (!isValidEmail(newEmail)) {
+        message.textContent = "Enter a valid email address.";
+        document.getElementById("profileEmail").focus();
+        return;
+    }
+
+    if (newPassword && newPassword.length < 6) {
+        message.textContent = "New password must contain at least 6 characters.";
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        message.textContent = "New passwords do not match.";
+        return;
+    }
+
+    if (imageFile && !imageFile.type.startsWith("image/")) {
+        message.textContent = "Choose a valid image file.";
+        return;
+    }
+
+    if (imageFile && imageFile.size > MAX_PROFILE_IMAGE_BYTES) {
+        message.textContent = "Choose an image smaller than 1 MB to protect browser storage space.";
+        return;
+    }
+
+    try {
+        const currentEmail = getCurrentUserEmail();
+        const users = getUsers();
+        const userIndex = users.findIndex(function (user) {
+            return normalizeEmail(user.email) === currentEmail;
+        });
+
+        if (userIndex < 0) {
+            message.textContent = "Your account could not be found. Please sign in again.";
+            return;
+        }
+
+        const user = users[userIndex];
+        const emailField = document.getElementById("profileEmail");
+        const emailChangeButton = document.getElementById("changeEmailButton");
+        const emailChangeActive = !!(emailChangeButton && emailChangeButton.getAttribute("aria-expanded") === "true");
+        const emailIsChanging = newEmail !== normalizeEmail(user.email);
+        const emailChangePassword = document.getElementById("emailChangePassword");
+
+        if (emailIsChanging && (!emailField || emailField.readOnly || !emailChangeActive)) {
+            message.textContent = "Choose Change email before editing your email address.";
+            return;
+        }
+
+        if (emailIsChanging && (!emailChangePassword || !emailChangePassword.value || emailChangePassword.value !== user.password)) {
+            message.textContent = "For your security, enter your current password to confirm this email change.";
+            if (emailChangePassword) emailChangePassword.focus();
+            return;
+        }
+
+        const emailAlreadyUsed = users.some(function (account, index) {
+            return index !== userIndex && normalizeEmail(account.email) === newEmail;
+        });
+
+        if (emailAlreadyUsed) {
+            message.textContent = "That email address is already connected to another TECHFORGE account.";
+            document.getElementById("profileEmail").focus();
+            return;
+        }
+
+        const previousEmail = normalizeEmail(user.email);
+        user.name = newName;
+        user.email = newEmail;
+
+        if (newPassword) {
+            user.password = newPassword;
+        }
+
+        if (!imageFile) {
+            saveUsers(users);
+            if (previousEmail !== newEmail) setCurrentUserEmail(newEmail);
+            finishProfileSave(message);
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function () {
+            try {
+                user.profilePicture = String(reader.result || "");
+                saveUsers(users);
+                if (previousEmail !== newEmail) setCurrentUserEmail(newEmail);
+                finishProfileSave(message);
+            } catch (error) {
+                console.error("TECHFORGE profile image save error:", error);
+                message.textContent = error.message || "Your profile could not be saved.";
+            }
+        };
+
+        reader.onerror = function () {
+            message.textContent = "The profile picture could not be loaded.";
+        };
+
+        reader.readAsDataURL(imageFile);
+    } catch (error) {
+        console.error("TECHFORGE profile save error:", error);
+        message.textContent = error.message || "Your profile could not be saved.";
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Page events and accessibility
+   -------------------------------------------------------------------------- */
+
+document.addEventListener("click", function handlePasswordVisibility(event) {
+    const toggle = event.target.closest("[data-password-target]");
+    if (!toggle) return;
+
+    const input = document.getElementById(toggle.dataset.passwordTarget);
+    if (!input) return;
+
+    const shouldShow = input.type === "password";
+    input.type = shouldShow ? "text" : "password";
+    toggle.textContent = shouldShow ? "Hide" : "Show";
+    toggle.setAttribute("aria-pressed", String(shouldShow));
+    const passwordDescriptions = {
+        emailChangePassword: "current password",
+        profilePassword: "new password",
+        profileConfirmPassword: "confirmed password"
+    };
+    toggle.setAttribute("aria-label", (shouldShow ? "Hide " : "Show ") +
+        (passwordDescriptions[input.id] || "password"));
+});
+
+window.addEventListener("storage", function handleAccountStorageChange(event) {
+    if (event.key === null || event.key === USERS_STORAGE_KEY || event.key === CURRENT_USER_STORAGE_KEY) {
+        updateAccountUI();
+    }
+});
+
+window.addEventListener("pageshow", updateAccountUI);
+
+document.addEventListener("keydown", function handleModalKeyboard(event) {
+    if (!activeModal) {
+        return;
+    }
+
+    if (event.key === "Escape") {
+        event.preventDefault();
+        closeActiveModal();
+        return;
+    }
+
+    if (event.key !== "Tab") {
+        return;
+    }
+
+    const focusable = Array.from(activeModal.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(function isVisible(element) {
+        return element.getClientRects().length > 0;
+    });
+
+    if (focusable.length === 0) {
+        event.preventDefault();
+        activeModal.querySelector(".account-modal")?.focus();
+        return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+    }
+});
+
+document.querySelectorAll(".modal-overlay").forEach(function bindModalBackdrop(modal) {
+    modal.addEventListener("click", function closeOnBackdrop(event) {
+        if (event.target === modal) {
+            closeModal(modal.id);
+        }
+    });
+});
+
+const profilePictureInput = document.getElementById("profilePicture");
+if (profilePictureInput) {
+    profilePictureInput.addEventListener("change", function previewSelectedProfilePicture() {
+        const file = profilePictureInput.files && profilePictureInput.files[0];
+        const fileName = document.getElementById("profilePictureHelp");
+        if (fileName) fileName.textContent = file ? file.name : "No file selected";
+        if (!file || !file.type.startsWith("image/") || file.size > MAX_PROFILE_IMAGE_BYTES) return;
+
+        const reader = new FileReader();
+        reader.onload = function () {
+            const preview = document.getElementById("profilePreviewAvatar");
+            if (!preview || typeof reader.result !== "string") return;
+            const image = document.createElement("img");
+            image.src = reader.result;
+            image.alt = "Selected profile picture preview";
+            preview.replaceChildren(image);
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+const accountThemePreference = document.getElementById("accountThemePreference");
+if (accountThemePreference) {
+    accountThemePreference.addEventListener("change", function applyAccountThemePreference() {
+        if (typeof window.TECHFORGE_SET_THEME === "function") {
+            window.TECHFORGE_SET_THEME(accountThemePreference.value);
+        }
+    });
+}
+
+const footerYear = document.getElementById("footerYear");
+if (footerYear) {
+    footerYear.textContent = String(new Date().getFullYear());
+}
+
+updateAccountUI();
+
+
+</script>
+
+<script id="techforge-midterm-account-logout-portal-restore">
+
+
+(function () {
+    "use strict";
+    function restoreAccountPortalAfterLogout() {
+        try {
+            if (sessionStorage.getItem("techforgeShowLoginAfterLogout") !== "1") return;
+            sessionStorage.removeItem("techforgeShowLoginAfterLogout");
+            if (getCurrentUserData()) return;
+            openLogin();
+        } catch (error) {
+            console.warn("TECHFORGE could not restore the account portal:", error);
+        }
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", restoreAccountPortalAfterLogout, { once: true });
+    } else {
+        restoreAccountPortalAfterLogout();
+    }
+})();
+
+
+</script>
+
+</body>
+
+</html>

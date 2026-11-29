@@ -1,0 +1,3498 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Ultimate General Knowledge Quiz</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+
+    body {
+        font-family: Arial;
+        margin: 0;
+        background: #070B14;
+        color: #FFFFFF;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #0D1422;
+        border: 1px solid #00E5FF;
+    }
+
+    .intro-text {
+        text-align: center;
+        color: #8893A5;
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #00E5FF;
+    }
+
+    #start label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+        color: #FFFFFF;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px 5px;
+        cursor: pointer;
+        border: none;
+        background: #00E5FF;
+        color: #070B14;
+    }
+
+    button:hover {
+        background: #FFFFFF;
+        color: #070B14;
+    }
+
+    .timer {
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        margin: 20px;
+        color: #00E5FF;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th,
+    td {
+        border: 1px solid #8893A5;
+        padding: 10px;
+        text-align: left;
+    }
+
+    th {
+        background: #070B14;
+        color: #00E5FF;
+    }
+
+    td {
+        color: #FFFFFF;
+    }
+
+    input {
+        width: 95%;
+        padding: 8px;
+        box-sizing: border-box;
+        background: #070B14;
+        color: #FFFFFF;
+        border: 1px solid #8893A5;
+    }
+
+    input:focus {
+        outline: none;
+        border: 1px solid #00E5FF;
+    }
+
+    .correct {
+        color: #00E5FF;
+        font-weight: bold;
+    }
+
+    .wrong {
+        color: #FF4D4D;
+        font-weight: bold;
+    }
+
+    .answer-row {
+        background: #0D1422;
+    }
+
+    #quiz {
+        display: none;
+    }
+
+    #result {
+        display: none;
+    }
+
+    #printBtn {
+        display: none;
+    }
+
+    #status {
+        font-size: 20px;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+
+    .pass {
+        color: #00E5FF;
+    }
+
+    .fail {
+        color: #FF4D4D;
+    }
+
+    #printModal {
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 999;
+    }
+
+    .modal-box {
+        background: #0D1422;
+        color: #FFFFFF;
+        width: 90%;
+        max-width: 400px;
+        margin: 15% auto;
+        padding: 20px;
+        text-align: center;
+        border: 1px solid #00E5FF;
+    }
+
+    .modal-box button {
+        margin: 5px;
+    }
+
+    @media (max-width: 600px) {
+
+        .container {
+            margin: 20px 10px;
+            padding: 10px;
+        }
+
+        table {
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 7px;
+        }
+
+        input {
+            width: 90%;
+        }
+
+    }
+
+    @media print {
+
+        body {
+            background: white;
+            color: black;
+            margin: 20px;
+        }
+
+        header {
+            display: none !important;
+        }
+
+        .container {
+            max-width: none;
+            margin: 0;
+            background: white;
+            color: black;
+            border: none;
+            padding: 0;
+        }
+
+        .intro-text {
+            color: black;
+        }
+
+        h1 {
+            color: black;
+        }
+
+        #start,
+        #quiz,
+        #printBtn,
+        #printModal,
+        button {
+            display: none !important;
+        }
+
+        #result {
+            display: block !important;
+        }
+
+        #score {
+            color: black;
+        }
+
+        #status {
+            color: black;
+        }
+
+        .pass {
+            color: black;
+        }
+
+        .fail {
+            color: black;
+        }
+
+        h3 {
+            color: black;
+        }
+
+        table {
+            background: white;
+        }
+
+        th {
+            background: white;
+            color: black;
+            border: 1px solid black;
+        }
+
+        td {
+            color: black;
+            border: 1px solid black;
+        }
+
+        .correct {
+            color: black;
+        }
+
+        .wrong {
+            color: black;
+        }
+
+    }
+
+    </style>
+
+
+<style id="techlife-tf-shared-navigation-override">
+
+    /* Shared TECHFORGE header: keep this aligned with index.html and about.html. */
+    header.tf-header {
+        display: block;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        color: var(--cg-text);
+        background: rgba(7, 11, 20, 0.88);
+        border-bottom: 1px solid rgba(0, 229, 255, 0.13);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        line-height: 1.5;
+        overflow: visible;
+        animation: cg-header-enter 0.55s ease both;
+    }
+
+    header.tf-header,
+    header.tf-header *,
+    header.tf-header *::before,
+    header.tf-header *::after {
+        box-sizing: border-box;
+    }
+
+    header.tf-header .tf-header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        width: 100%;
+        max-width: 1500px;
+        min-height: 76px;
+        margin: 0 auto;
+        padding: 0 30px;
+    }
+
+    header.tf-header .tf-logo {
+        display: inline-block;
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        color: #ffffff !important;
+        background: transparent;
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: clamp(20px, 1.65vw, 25px);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+        text-decoration: none;
+        text-transform: none;
+        white-space: nowrap;
+    }
+
+    header.tf-header .tf-logo span {
+        color: #00E5FF;
+    }
+
+    header.tf-header .tf-header-right {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: clamp(14px, 1.6vw, 28px);
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    header.tf-header #mainNav.tf-nav {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: clamp(10px, 1.28vw, 21px);
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    header.tf-header #mainNav.tf-nav > a {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+        min-height: 76px;
+        margin: 0;
+        padding: 0 0 2px;
+        border: 0;
+        border-radius: 0;
+        color: #9AA9BD;
+        background: transparent;
+        box-shadow: none;
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: clamp(9px, 0.68vw, 11px);
+        font-weight: 750;
+        line-height: 1.2;
+        letter-spacing: 0.45px;
+        text-decoration: none;
+        text-transform: none;
+        white-space: nowrap;
+        transition: color 0.22s ease;
+    }
+
+    header.tf-header #mainNav.tf-nav > a::after {
+        position: absolute;
+        right: 0;
+        bottom: 18px;
+        left: 0;
+        width: auto;
+        height: 2px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        content: "";
+        background: #00E5FF;
+        opacity: 1;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.24s ease;
+    }
+
+    header.tf-header #mainNav.tf-nav > a:hover,
+    header.tf-header #mainNav.tf-nav > a:focus-visible,
+    header.tf-header #mainNav.tf-nav > a.active {
+        color: #00E5FF;
+    }
+
+    header.tf-header #mainNav.tf-nav > a.active::after {
+        transform: scaleX(1);
+    }
+
+    header.tf-header #mainNav.tf-nav > a:not(.active)::after {
+        transform: scaleX(0) !important;
+    }
+
+    header.tf-header .tf-account-link {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 9px;
+        max-width: 190px;
+        min-height: 42px;
+        margin: 0;
+        padding: 5px 12px 5px 5px;
+        border: 1px solid rgba(0, 229, 255, 0.23);
+        border-radius: 999px;
+        color: #ffffff !important;
+        background: rgba(8, 18, 32, 0.55);
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 1.3;
+        letter-spacing: 0;
+        text-decoration: none;
+        text-transform: none;
+        white-space: nowrap;
+        transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+    }
+
+    header.tf-header .tf-account-link:hover {
+        border-color: rgba(0, 229, 255, 0.72);
+        background: rgba(0, 229, 255, 0.06);
+        transform: translateY(-1px);
+    }
+
+    header.tf-header .tf-nav-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        color: #06111E;
+        background: #00E5FF;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    /* Keep the closed-navigation avatar visually identical to the account photo. */
+    header.tf-header .tf-nav-avatar > img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        border-radius: inherit;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    header.tf-header #navAccountText {
+        display: inline;
+        overflow: hidden;
+        max-width: 128px;
+        margin: 0;
+        padding: 0;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    header.tf-header .tf-theme-toggle {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 38px;
+        margin: 0;
+        padding: 0 11px;
+        border: 1px solid rgba(0, 229, 255, 0.38);
+        border-radius: 999px;
+        color: #ECFAFF;
+        background: rgba(5, 15, 30, 0.78);
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-size: 10px;
+        font-weight: 750;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+    }
+
+    header.tf-header .tf-theme-toggle:hover {
+        border-color: rgba(0, 229, 255, 0.9);
+        color: #00E5FF;
+        background: rgba(0, 229, 255, 0.09);
+        box-shadow: 0 0 16px rgba(0, 229, 255, 0.09);
+        transform: translateY(-1px);
+    }
+
+    header.tf-header .tf-theme-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 19px;
+        height: 19px;
+        color: #00E5FF;
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    header.tf-header .tf-theme-label {
+        display: inline-block;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle {
+        display: none;
+        appearance: none;
+        -webkit-appearance: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid rgba(0, 229, 255, 0.35);
+        border-radius: 12px;
+        color: #00E5FF;
+        background: rgba(0, 229, 255, 0.07);
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle > span {
+        display: block;
+        width: 19px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transform-origin: center;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle[aria-expanded="true"] > span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    header.tf-header .tf-mobile-nav-toggle[aria-expanded="true"] > span:nth-child(2) {
+        opacity: 0;
+    }
+
+    header.tf-header .tf-mobile-nav-toggle[aria-expanded="true"] > span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    @media (max-width: 1180px) and (min-width: 1025px) {
+        header.tf-header .tf-header-inner {
+            gap: 16px;
+            padding-inline: 22px;
+        }
+
+        header.tf-header .tf-header-right {
+            gap: 14px;
+        }
+
+        header.tf-header #mainNav.tf-nav {
+            gap: 11px;
+        }
+
+        header.tf-header #mainNav.tf-nav > a {
+            font-size: 9px;
+            letter-spacing: 0.25px;
+        }
+
+        header.tf-header .tf-account-link {
+            gap: 7px;
+            padding-right: 9px;
+            font-size: 11px;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        header.tf-header {
+            overflow: visible;
+        }
+
+        body.tf-techlife-quiz header.tf-header .tf-header-inner {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) max-content 44px !important;
+            grid-template-areas: "brand theme toggle" "menu menu menu" !important;
+            align-items: center;
+            justify-content: initial;
+            gap: 10px 12px;
+            width: 100%;
+            min-width: 0;
+            min-height: 0;
+            padding: 12px 18px;
+        }
+
+        header.tf-header .tf-logo {
+            grid-area: brand;
+            justify-self: start;
+            min-width: 0;
+            max-width: 100%;
+            font-size: clamp(19px, 4.8vw, 23px);
+            line-height: 1.15;
+        }
+
+        header.tf-header .tf-mobile-nav-toggle {
+            display: flex !important;
+            grid-area: toggle;
+            justify-self: end;
+            flex: 0 0 44px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header.tf-header .tf-header-right {
+            display: none !important;
+            grid-area: menu;
+            flex: none;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: 12px;
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header.tf-header.is-mobile-nav-open .tf-header-right {
+            display: flex !important;
+            animation: tf-color-nav-in 0.16s ease-out both;
+        }
+
+        header.tf-header #mainNav.tf-nav {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            justify-content: flex-start !important;
+            flex-wrap: nowrap !important;
+            gap: 0 !important;
+            width: 100% !important;
+            min-width: 0;
+            max-height: calc(100vh - 170px);
+            max-height: calc(100dvh - 170px);
+            margin: 0;
+            padding: 7px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            border-radius: 14px;
+            background: rgba(11, 19, 33, 0.98);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        header.tf-header #mainNav.tf-nav > a {
+            display: flex !important;
+            position: relative;
+            align-items: center;
+            justify-content: flex-start;
+            flex: 0 0 auto;
+            width: 100%;
+            min-width: 0;
+            min-height: 44px;
+            margin: 0;
+            padding: 10px 13px 12px;
+            border: 0;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.25;
+            letter-spacing: 0.55px;
+            text-align: left;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            background: transparent;
+        }
+
+        header.tf-header #mainNav.tf-nav > a:hover,
+        header.tf-header #mainNav.tf-nav > a:focus-visible,
+        header.tf-header #mainNav.tf-nav > a.active {
+            color: #00E5FF;
+            background: rgba(0, 229, 255, 0.055);
+        }
+
+        header.tf-header #mainNav.tf-nav > a::after {
+            right: auto !important;
+            bottom: 4px !important;
+            left: 13px !important;
+            width: 30px !important;
+            transform-origin: left center;
+        }
+
+        header.tf-header #mainNav.tf-nav > a:not(.active)::after {
+            transform: scaleX(0) !important;
+        }
+
+        header.tf-header #mainNav.tf-nav > a.active::after {
+            transform: scaleX(1) !important;
+        }
+
+        header.tf-header .tf-account-link {
+            align-self: flex-start;
+            flex: 0 0 auto;
+            max-width: 100%;
+            min-height: 42px;
+            margin: 0 !important;
+            padding: 5px 13px 5px 5px;
+            font-size: 12px;
+        }
+
+        header.tf-header #navAccountText {
+            max-width: 150px;
+        }
+
+        header.tf-header .tf-theme-toggle {
+            grid-area: theme;
+            justify-self: center;
+            order: initial;
+            min-height: 42px;
+            margin: 0;
+            padding: 0 9px;
+            gap: 5px;
+            font-size: 10px;
+        }
+    }
+
+    @media (max-width: 420px) {
+        body.tf-techlife-quiz header.tf-header .tf-header-inner {
+            padding: 10px 12px;
+            gap: 9px 8px;
+        }
+
+        header.tf-header .tf-logo {
+            font-size: clamp(17px, 5.4vw, 20px);
+            letter-spacing: -0.6px;
+        }
+
+        header.tf-header .tf-theme-label {
+            display: none;
+        }
+
+        header.tf-header .tf-theme-toggle {
+            width: 40px;
+            min-height: 40px;
+            padding: 0;
+        }
+
+        header.tf-header .tf-theme-icon {
+            width: 16px;
+            height: 16px;
+            font-size: 17px;
+        }
+
+        header.tf-header .tf-mobile-nav-toggle {
+            width: 42px;
+            height: 42px;
+            flex-basis: 42px;
+        }
+    }
+
+    @keyframes tf-color-nav-in {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    html.tf-light-theme body.tf-techlife-quiz header.tf-header,
+    body.tf-techlife-quiz.light-theme header.tf-header {
+        background: rgba(248, 251, 255, 0.95);
+        border-bottom-color: rgba(0, 102, 145, 0.2);
+        box-shadow: 0 8px 26px rgba(18, 48, 76, 0.08);
+    }
+
+    html.tf-light-theme body.tf-techlife-quiz header.tf-header .tf-logo,
+    body.tf-techlife-quiz.light-theme header.tf-header .tf-logo {
+        color: #17314A !important;
+    }
+
+    html.tf-light-theme body.tf-techlife-quiz header.tf-header .tf-logo span,
+    body.tf-techlife-quiz.light-theme header.tf-header .tf-logo span {
+        color: #007F9F;
+    }
+
+    html.tf-light-theme body.tf-techlife-quiz header.tf-header #mainNav.tf-nav > a,
+    body.tf-techlife-quiz.light-theme header.tf-header #mainNav.tf-nav > a {
+        color: #526A82;
+    }
+
+    html.tf-light-theme body.tf-techlife-quiz header.tf-header #mainNav.tf-nav > a:hover,
+    html.tf-light-theme body.tf-techlife-quiz header.tf-header #mainNav.tf-nav > a:focus-visible,
+    html.tf-light-theme body.tf-techlife-quiz header.tf-header #mainNav.tf-nav > a.active,
+    body.tf-techlife-quiz.light-theme header.tf-header #mainNav.tf-nav > a:hover,
+    body.tf-techlife-quiz.light-theme header.tf-header #mainNav.tf-nav > a:focus-visible,
+    body.tf-techlife-quiz.light-theme header.tf-header #mainNav.tf-nav > a.active {
+        color: #007F9F;
+    }
+
+    html.tf-light-theme body.tf-techlife-quiz header.tf-header .tf-account-link,
+    body.tf-techlife-quiz.light-theme header.tf-header .tf-account-link {
+        color: #203B53 !important;
+        border-color: rgba(0, 104, 145, 0.24);
+        background: rgba(255, 255, 255, 0.9);
+    }
+
+    html.tf-light-theme body.tf-techlife-quiz header.tf-header .tf-theme-toggle,
+    body.tf-techlife-quiz.light-theme header.tf-header .tf-theme-toggle {
+        color: #203B53;
+        border-color: rgba(0, 104, 145, 0.3);
+        background: #FFFFFF;
+    }
+
+    html.tf-light-theme body.tf-techlife-quiz header.tf-header .tf-theme-icon,
+    body.tf-techlife-quiz.light-theme header.tf-header .tf-theme-icon {
+        color: #007F9F;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        header.tf-header,
+        header.tf-header *,
+        header.tf-header *::before,
+        header.tf-header *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+
+</style>
+<style id="techlife-tf-color-difficulty-and-account">
+
+        /* Difficulty controls */
+        .cg-difficulty-picker {
+            margin: 0 auto 16px;
+            padding: 12px;
+            border: 1px solid rgba(0, 176, 255, 0.22);
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(0, 132, 255, 0.075), rgba(1, 9, 21, 0.42));
+        }
+
+        .cg-difficulty-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .cg-difficulty-title {
+            color: var(--cg-cyan);
+            font-size: 9px;
+            font-weight: 850;
+            letter-spacing: 1.25px;
+        }
+
+        .cg-difficulty-description {
+            color: var(--cg-muted);
+            font-size: 10px;
+            line-height: 1.5;
+            text-align: right;
+        }
+
+        .cg-difficulty-options {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .cg-difficulty-button {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 4px;
+            min-width: 0;
+            min-height: 52px;
+            padding: 9px 11px;
+            border: 1px solid rgba(0, 176, 255, 0.23);
+            border-radius: 7px;
+            color: var(--cg-text);
+            background: rgba(2, 11, 24, 0.52);
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .cg-difficulty-button strong {
+            font-size: 9px;
+            font-weight: 850;
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+
+        .cg-difficulty-button small {
+            color: var(--cg-soft);
+            font-size: 9px;
+            line-height: 1.35;
+        }
+
+        .cg-difficulty-button:hover {
+            border-color: rgba(0, 220, 255, 0.68);
+            transform: translateY(-1px);
+        }
+
+        .cg-difficulty-button.is-active,
+        .cg-difficulty-button[aria-pressed="true"] {
+            border-color: var(--cg-cyan);
+            background: linear-gradient(135deg, rgba(0, 220, 255, 0.16), rgba(0, 110, 255, 0.10));
+            box-shadow: inset 0 0 0 1px rgba(0, 220, 255, 0.08), 0 0 17px rgba(0, 220, 255, 0.07);
+        }
+
+        .cg-difficulty-button.is-active small,
+        .cg-difficulty-button[aria-pressed="true"] small {
+            color: var(--cg-muted);
+        }
+
+        /* Account dialog inherits the shared TECHFORGE account components. */
+        body.tf-techlife-quiz .account-modal {
+            border-radius: 10px;
+            color: #f4f9ff;
+        }
+
+        body.tf-techlife-quiz .account-modal .small-title {
+            color: var(--cg-cyan);
+            letter-spacing: 1.8px;
+        }
+
+        body.tf-techlife-quiz .account-modal .button {
+            border-radius: 5px;
+        }
+
+        body.tf-techlife-quiz .modal-overlay {
+            z-index: 6000;
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+        }
+
+        html.tf-light-theme body.tf-techlife-quiz .account-modal,
+        body.tf-techlife-quiz.light-theme .account-modal {
+            color: #193149;
+            background: #ffffff;
+            border-color: #007f9f;
+        }
+
+        html.tf-light-theme body.tf-techlife-quiz .account-modal .form-group label,
+        body.tf-techlife-quiz.light-theme .account-modal .form-group label {
+            color: #193149;
+        }
+
+        html.tf-light-theme body.tf-techlife-quiz .account-modal .form-group input,
+        body.tf-techlife-quiz.light-theme .account-modal .form-group input {
+            color: #193149;
+            background: #f4f8fc;
+            border-color: rgba(0, 127, 159, 0.25);
+        }
+
+        html.tf-light-theme body.tf-techlife-quiz .account-modal h2,
+        body.tf-techlife-quiz.light-theme .account-modal h2 {
+            color: #193149;
+        }
+
+        html.tf-light-theme body.tf-techlife-quiz .account-modal > p:not(.small-title),
+        html.tf-light-theme body.tf-techlife-quiz .account-modal .account-details span,
+        html.tf-light-theme body.tf-techlife-quiz .account-modal .auth-switch,
+        body.tf-techlife-quiz.light-theme .account-modal > p:not(.small-title),
+        body.tf-techlife-quiz.light-theme .account-modal .account-details span,
+        body.tf-techlife-quiz.light-theme .account-modal .auth-switch {
+            color: #5b7086;
+        }
+
+        html.tf-light-theme body.tf-techlife-quiz .account-modal .form-error,
+        body.tf-techlife-quiz.light-theme .account-modal .form-error {
+            color: #007f9f;
+        }
+
+        html.tf-light-theme body.tf-techlife-quiz .account-modal .modal-close,
+        body.tf-techlife-quiz.light-theme .account-modal .modal-close {
+            color: #5a7086;
+        }
+
+        html.tf-light-theme body.tf-techlife-quiz .account-modal .modal-close:hover,
+        body.tf-techlife-quiz.light-theme .account-modal .modal-close:hover {
+            color: #007f9f;
+        }
+
+        html.tf-light-theme body.tf-techlife-quiz .cg-difficulty-picker,
+        body.tf-techlife-quiz.light-theme .cg-difficulty-picker {
+            border-color: rgba(0, 127, 159, 0.22);
+            background: linear-gradient(135deg, rgba(0, 160, 190, 0.065), rgba(255, 255, 255, 0.55));
+        }
+
+        html.tf-light-theme body.tf-techlife-quiz .cg-difficulty-button,
+        body.tf-techlife-quiz.light-theme .cg-difficulty-button {
+            color: #193149;
+            background: rgba(255, 255, 255, 0.75);
+            border-color: rgba(0, 127, 159, 0.2);
+        }
+
+        html.tf-light-theme body.tf-techlife-quiz .cg-difficulty-button small,
+        body.tf-techlife-quiz.light-theme .cg-difficulty-button small {
+            color: #617b92;
+        }
+
+        html.tf-light-theme body.tf-techlife-quiz .cg-difficulty-button.is-active,
+        html.tf-light-theme body.tf-techlife-quiz .cg-difficulty-button[aria-pressed="true"],
+        body.tf-techlife-quiz.light-theme .cg-difficulty-button.is-active,
+        body.tf-techlife-quiz.light-theme .cg-difficulty-button[aria-pressed="true"] {
+            border-color: #007f9f;
+            background: rgba(0, 166, 195, 0.09);
+        }
+
+        @media (max-width: 560px) {
+            .cg-difficulty-picker {
+                padding: 10px;
+                margin-bottom: 12px;
+            }
+
+            .cg-difficulty-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 3px;
+            }
+
+            .cg-difficulty-description {
+                text-align: left;
+            }
+
+            .cg-difficulty-options {
+                gap: 6px;
+            }
+
+            .cg-difficulty-button {
+                min-height: 48px;
+                padding: 8px;
+            }
+
+            .cg-difficulty-button strong {
+                font-size: 8px;
+            }
+
+            .cg-difficulty-button small {
+                font-size: 8px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .cg-difficulty-button {
+                padding: 7px 6px;
+            }
+
+            .cg-difficulty-button strong {
+                letter-spacing: 0.5px;
+            }
+        }
+    
+</style>
+<style id="techlife-techforge-color-account-redesign">
+
+/* Account overlay: isolated from the homepage and shared authentication dialogs. */
+  body.tf-techlife-quiz.tf-modal-open { overflow: hidden !important; }
+  body.tf-techlife-quiz .tf-account-overlay {
+    position: fixed !important;
+    z-index: 3000 !important;
+    inset: 0 !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 18px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    background: rgba(1, 7, 17, .84) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  body.tf-techlife-quiz .tf-account-shell {
+    position: relative !important;
+    isolation: isolate;
+    display: flex !important;
+    flex-direction: column;
+    width: min(1480px, calc(100vw - 36px)) !important;
+    max-width: 1480px !important;
+    max-height: min(940px, calc(100vh - 36px)) !important;
+    max-height: min(940px, calc(100dvh - 36px)) !important;
+    min-height: 0;
+    margin: auto !important;
+    padding: clamp(30px, 3.6vw, 54px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 210, 255, .48) rgba(2, 12, 25, .35);
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #F2F7FF !important;
+    background-color: #06101D !important;
+    background-image: linear-gradient(112deg, rgba(2, 10, 22, .12), rgba(2, 10, 22, .25)), url("../images/bgacc.png") !important;
+    background-position: center !important;
+    background-size: cover !important;
+    box-shadow: 0 28px 100px rgba(0, 0, 0, .58) !important;
+    font-family: "Outfit", "Segoe UI", Arial, sans-serif !important;
+  }
+  body.tf-techlife-quiz .tf-account-frame {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    border: 0;
+    background: url("../images/borderacc.png") center / 100% 100% no-repeat;
+    mix-blend-mode: screen;
+    opacity: .98;
+    pointer-events: none;
+  }
+  body.tf-techlife-quiz .tf-account-header {
+    position: relative;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    min-height: clamp(66px, 8vh, 88px);
+    padding: 0 clamp(8px, 1.6vw, 24px) 10px;
+  }
+  body.tf-techlife-quiz .tf-account-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    color: #F7FBFF;
+    font-size: clamp(18px, 1.7vw, 26px);
+    font-weight: 850;
+    letter-spacing: -.7px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  body.tf-techlife-quiz .tf-account-brand > span:last-child > span { color: #00E5FF; }
+  body.tf-techlife-quiz .tf-account-brand-mark {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    clip-path: polygon(0 0, 100% 0, 72% 35%, 48% 35%, 48% 100%, 25% 72%, 25% 35%, 0 35%);
+    color: #04111F;
+    background: linear-gradient(145deg, #32F2FF, #008BFF);
+    font-size: 0;
+  }
+  body.tf-techlife-quiz .tf-account-close {
+    position: absolute !important;
+    z-index: 9 !important;
+    top: 2.4% !important;
+    right: 2.1% !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 54px !important;
+    height: 54px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #00E5FF !important;
+    background: rgba(2, 12, 25, .96) !important;
+    box-shadow: 0 0 18px rgba(0, 220, 255, .16) !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 35px !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    opacity: 1;
+  }
+  body.tf-techlife-quiz .tf-account-close:hover { color: #FFFFFF !important; background: rgba(0, 151, 201, .95) !important; }
+  body.tf-techlife-quiz .tf-account-close:focus-visible {
+    outline: 2px solid #00E5FF !important;
+    outline-offset: 3px !important;
+  }
+  body.tf-techlife-quiz .tf-account-layout {
+    position: relative;
+    z-index: 6;
+    display: grid;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    align-items: stretch;
+    gap: clamp(18px, 2.2vw, 32px);
+    min-width: 0;
+    flex: 1 0 auto;
+    padding-top: 8px;
+  }
+  body.tf-techlife-quiz .tf-account-summary,
+  body.tf-techlife-quiz .tf-account-editor { min-width: 0; }
+  body.tf-techlife-quiz .tf-account-summary { display: flex; flex-direction: column; gap: 18px; }
+  body.tf-techlife-quiz .tf-account-profile-card,
+  body.tf-techlife-quiz .tf-account-overview,
+  body.tf-techlife-quiz .tf-account-local-note,
+  body.tf-techlife-quiz .tf-account-photo-panel,
+  body.tf-techlife-quiz .tf-account-fields,
+  body.tf-techlife-quiz .tf-account-preferences {
+    border: 1px solid rgba(0, 208, 255, .38);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(2, 15, 31, .91), rgba(3, 13, 27, .78));
+    box-shadow: inset 0 1px 0 rgba(101, 222, 255, .06), 0 12px 30px rgba(0, 0, 0, .20);
+  }
+  body.tf-techlife-quiz .tf-account-profile-card {
+    display: grid;
+    grid-template-columns: clamp(112px, 15vw, 190px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(16px, 2.4vw, 38px);
+    min-height: clamp(220px, 28vh, 285px);
+    padding: clamp(20px, 2.5vw, 34px);
+    background-image: linear-gradient(140deg, rgba(0, 151, 255, .10), transparent 44%, rgba(0, 221, 255, .06));
+  }
+  body.tf-techlife-quiz .tf-account-avatar {
+    display: grid;
+    place-items: center;
+    width: clamp(112px, 14vw, 176px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 4px solid #00DDF7;
+    border-radius: 50%;
+    color: #00E5FF;
+    background: radial-gradient(circle at 50% 36%, rgba(0, 229, 255, .13), #020A16 70%);
+    box-shadow: 0 0 0 7px rgba(0, 229, 255, .055), 0 0 26px rgba(0, 214, 255, .20);
+    font-size: clamp(48px, 5.5vw, 78px);
+    font-weight: 800;
+    line-height: 1;
+  }
+  body.tf-techlife-quiz .tf-account-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  body.tf-techlife-quiz .tf-account-identity { min-width: 0; }
+  body.tf-techlife-quiz .tf-account-name {
+    margin: 0 0 12px !important;
+    overflow-wrap: anywhere;
+    color: #F6FAFF !important;
+    font-size: clamp(23px, 2.45vw, 36px) !important;
+    font-weight: 800 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.8px;
+  }
+  body.tf-techlife-quiz .tf-account-email {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 15px !important;
+    color: #A9BED8 !important;
+    font-size: clamp(12px, 1.15vw, 17px) !important;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  body.tf-techlife-quiz .tf-account-mail-icon { color: #A9CBEA; font-size: 22px; }
+  body.tf-techlife-quiz .tf-account-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border: 1px solid rgba(0, 220, 174, .34);
+    border-radius: 999px;
+    color: #14E5B5;
+    background: rgba(0, 181, 139, .09);
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+  body.tf-techlife-quiz .tf-account-status > span { width: 9px; height: 9px; border-radius: 50%; background: #00E5A8; box-shadow: 0 0 12px rgba(0, 229, 168, .75); }
+  body.tf-techlife-quiz .tf-account-overview { padding: 20px 22px 18px; }
+  body.tf-techlife-quiz .tf-account-section-title,
+  body.tf-techlife-quiz .tf-account-preferences-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 20px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(0, 205, 255, .22);
+    color: #F2F7FF;
+    font-size: clamp(16px, 1.45vw, 21px);
+    font-weight: 750;
+  }
+  body.tf-techlife-quiz .tf-account-title-icon { color: #00E5FF; font-size: 27px; line-height: 1; }
+  body.tf-techlife-quiz .tf-account-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.tf-techlife-quiz .tf-account-stat { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 4px 9px 2px; text-align: center; }
+  body.tf-techlife-quiz .tf-account-stat + .tf-account-stat { border-left: 1px solid rgba(0, 194, 255, .34); }
+  body.tf-techlife-quiz .tf-account-stat-icon { color: #00E5FF; font-size: 29px; line-height: 1.15; }
+  body.tf-techlife-quiz .tf-account-stat-label { color: #AFC3DC; font-size: 11px; }
+  body.tf-techlife-quiz .tf-account-stat strong { color: #F5F9FF; font-size: clamp(12px, 1vw, 15px); font-weight: 750; overflow-wrap: anywhere; }
+  body.tf-techlife-quiz .tf-account-local-note {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 92px;
+    padding: 18px 22px;
+    background: linear-gradient(110deg, rgba(0, 96, 174, .24), rgba(2, 16, 34, .86));
+  }
+  body.tf-techlife-quiz .tf-account-local-icon { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border: 1px solid rgba(0, 229, 255, .48); border-radius: 10px; color: #041522; background: linear-gradient(145deg, #36F0FF, #00A9E8); box-shadow: 0 0 18px rgba(0, 210, 255, .20); font-size: 18px; font-weight: 900; }
+  body.tf-techlife-quiz .tf-account-local-note strong,
+  body.tf-techlife-quiz .tf-account-local-note span { display: block; }
+  body.tf-techlife-quiz .tf-account-local-note strong { margin-bottom: 4px; color: #F4F8FF; font-size: 13px; }
+  body.tf-techlife-quiz .tf-account-local-note div > span { color: #B0C5DE; font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
+  body.tf-techlife-quiz .tf-account-logout { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; padding: 7px 3px; border: 0; color: #A9BCD3; background: transparent; font: 700 11px "Outfit", sans-serif; letter-spacing: .5px; cursor: pointer; }
+  body.tf-techlife-quiz .tf-account-logout:hover { color: #00E5FF; }
+  body.tf-techlife-quiz .tf-account-logout[hidden] { display: none !important; }
+  body.tf-techlife-quiz .tf-account-logout span { color: #00E5FF; font-size: 20px; }
+  body.tf-techlife-quiz .tf-account-editor { display: flex; flex-direction: column; gap: 14px; }
+  body.tf-techlife-quiz .tf-account-editor-heading { display: flex; align-items: flex-start; gap: 18px; margin: 0 0 2px; padding: 0 4px 6px; }
+  body.tf-techlife-quiz .tf-account-heading-rule { flex: 0 0 7px; width: 7px; height: 66px; border-radius: 5px; background: linear-gradient(180deg, #19F0FF, #008DFF); box-shadow: 0 0 18px rgba(0, 220, 255, .40); }
+  body.tf-techlife-quiz .tf-account-kicker { margin: 0 0 5px !important; color: #00DDF7 !important; font-size: 9px !important; font-weight: 800; letter-spacing: 2px; }
+  body.tf-techlife-quiz .tf-account-editor-heading h1 { margin: 0 0 4px !important; color: #F5F8FF !important; font-size: clamp(25px, 2.35vw, 34px) !important; font-weight: 800 !important; line-height: 1.1 !important; letter-spacing: -.7px; }
+  body.tf-techlife-quiz .tf-account-editor-heading p:last-child { margin: 0 !important; color: #B4C7DF !important; font-size: 12px !important; line-height: 1.5; }
+  body.tf-techlife-quiz .tf-account-form { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  body.tf-techlife-quiz .tf-account-form-main { display: grid; grid-template-columns: minmax(155px, .72fr) minmax(0, 1.28fr); gap: 14px; min-width: 0; }
+  body.tf-techlife-quiz .tf-account-photo-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 17px 12px; text-align: center; }
+  body.tf-techlife-quiz .tf-account-avatar-preview { width: clamp(102px, 11vw, 144px); margin: 0 auto 17px; font-size: 54px; }
+  body.tf-techlife-quiz .tf-account-photo-title { margin: 0 0 3px !important; color: #DCEBFA !important; font-size: 13px !important; }
+  body.tf-techlife-quiz .tf-account-photo-hint { margin: 0 0 14px !important; color: #9FB6D0 !important; font-size: 10px !important; }
+  body.tf-techlife-quiz .tf-account-file-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 1px solid #00CFF3; border-radius: 9px; color: #F3FAFF; background: linear-gradient(135deg, rgba(0, 183, 255, .22), rgba(0, 67, 122, .34)); font-size: 11px; font-weight: 750; cursor: pointer; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+  body.tf-techlife-quiz .tf-account-file-button:hover { border-color: #52F4FF; background: rgba(0, 203, 255, .18); transform: translateY(-1px); }
+  body.tf-techlife-quiz .tf-account-file-input { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+  body.tf-techlife-quiz .tf-account-file-input:focus-visible + .tf-account-file-button { outline: 2px solid #00E5FF; outline-offset: 4px; }
+  body.tf-techlife-quiz .tf-account-file-name { display: block; max-width: 100%; margin-top: 8px; overflow-wrap: anywhere; color: #91A9C4; font-size: 9px; }
+  body.tf-techlife-quiz .tf-account-fields { display: grid; align-content: center; gap: 12px; padding: 16px; }
+  body.tf-techlife-quiz .tf-account-field { min-width: 0; }
+  body.tf-techlife-quiz .tf-account-field label { display: block; margin: 0 0 6px; color: #E6F0FC; font-size: 11px; font-weight: 550; letter-spacing: .1px; }
+  body.tf-techlife-quiz .tf-account-input-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 43px; padding: 0 12px; border: 1px solid rgba(74, 155, 213, .48); border-radius: 10px; background: rgba(1, 10, 23, .78); transition: border-color .18s ease, box-shadow .18s ease; }
+  body.tf-techlife-quiz .tf-account-input-wrap:focus-within { border-color: #00DDF7; box-shadow: 0 0 0 3px rgba(0, 221, 247, .10); }
+  body.tf-techlife-quiz .tf-account-input-wrap > span { flex: 0 0 18px; color: #00DDF7; font-size: 17px; text-align: center; }
+  body.tf-techlife-quiz .tf-account-input-wrap input { width: 100%; min-width: 0; min-height: 40px; margin: 0 !important; padding: 7px 0 !important; border: 0 !important; outline: 0 !important; color: #F3F8FF !important; background: transparent !important; box-shadow: none !important; font: 12px "Outfit", "Segoe UI", Arial, sans-serif !important; }
+  body.tf-techlife-quiz .tf-account-input-wrap input::placeholder { color: #91A8C2 !important; opacity: 1; }
+  body.tf-techlife-quiz .tf-account-input-wrap input[readonly] { color: #AFC4DF !important; cursor: not-allowed; }
+  body.tf-techlife-quiz .tf-account-preferences { padding: 15px 19px 12px; }
+  body.tf-techlife-quiz .tf-account-preferences-title { margin-bottom: 10px; padding-bottom: 0; border: 0; font-size: 14px; }
+  body.tf-techlife-quiz .tf-account-preferences-title > span { color: #00E5FF; font-size: 21px; }
+  body.tf-techlife-quiz .tf-account-preference-row { display: grid; grid-template-columns: minmax(125px, .72fr) minmax(0, 1fr); align-items: center; gap: 10px 16px; padding: 5px 0; }
+  body.tf-techlife-quiz .tf-account-preference-row > label,
+  body.tf-techlife-quiz .tf-account-preference-label { display: flex; align-items: center; gap: 10px; color: #D7E6F7; font-size: 11px; }
+  body.tf-techlife-quiz .tf-account-preference-row > label > span,
+  body.tf-techlife-quiz .tf-account-preference-label > span { color: #9AB5D5; font-size: 17px; }
+  body.tf-techlife-quiz .tf-account-preference-row select { width: 100%; min-width: 0; min-height: 40px; padding: 0 12px; border: 1px solid rgba(74, 155, 213, .48); border-radius: 9px; color: #F2F7FF; background: rgba(1, 10, 23, .8); font: 12px "Outfit", sans-serif; }
+  body.tf-techlife-quiz .tf-account-privacy-row { grid-template-columns: minmax(125px, .72fr) auto; }
+  body.tf-techlife-quiz .tf-account-local-tag { justify-self: start; padding: 5px 8px; border: 1px solid rgba(0, 207, 243, .3); border-radius: 999px; color: #00DDF7; font-size: 8px; font-weight: 800; letter-spacing: .8px; }
+  body.tf-techlife-quiz .tf-account-privacy-row small { grid-column: 2; color: #91A9C4; font-size: 9px; line-height: 1.4; }
+  body.tf-techlife-quiz .tf-account-message { min-height: 16px; margin: 0 2px !important; color: #70F2C8 !important; font-size: 11px !important; line-height: 1.45; }
+  body.tf-techlife-quiz .tf-account-message:empty { display: none; }
+  body.tf-techlife-quiz .tf-account-form-actions { display: grid; grid-template-columns: 1fr .9fr; gap: 13px; }
+  body.tf-techlife-quiz .tf-account-primary,
+  body.tf-techlife-quiz .tf-account-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 11px 17px; border: 1px solid #00DDF7; border-radius: 9px; font: 750 12px "Outfit", "Segoe UI", Arial, sans-serif; letter-spacing: .2px; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease; }
+  body.tf-techlife-quiz .tf-account-primary { color: #04111E; background: linear-gradient(100deg, #16E8F5, #00B9F4); box-shadow: 0 8px 22px rgba(0, 197, 255, .18); }
+  body.tf-techlife-quiz .tf-account-primary:hover { box-shadow: 0 10px 28px rgba(0, 197, 255, .30); transform: translateY(-2px); }
+  body.tf-techlife-quiz .tf-account-secondary { color: #F0F7FF; background: rgba(1, 10, 23, .7); }
+  body.tf-techlife-quiz .tf-account-secondary:hover { color: #00E5FF; background: rgba(0, 208, 255, .08); border-color: #52F4FF; }
+  body.tf-techlife-quiz .tf-account-guest { padding: 20px; border: 1px solid rgba(0, 207, 243, .3); border-radius: 14px; background: rgba(2, 15, 31, .82); }
+  body.tf-techlife-quiz .tf-account-guest[hidden],
+  body.tf-techlife-quiz .tf-account-guest-editor[hidden] { display: none !important; }
+  body.tf-techlife-quiz .tf-account-guest-title { margin: 0 0 8px !important; color: #F5FAFF !important; font-size: 19px !important; font-weight: 800; }
+  body.tf-techlife-quiz .tf-account-guest > p:not(.tf-account-guest-title) { margin: 0 0 18px !important; color: #AFC3DC !important; font-size: 12px !important; line-height: 1.6; }
+  body.tf-techlife-quiz .tf-account-guest-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  body.tf-techlife-quiz .tf-account-guest-editor { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; min-height: 360px; padding: 28px; border: 1px solid rgba(0, 207, 243, .34); border-radius: 16px; background: rgba(2, 15, 31, .82); }
+  body.tf-techlife-quiz .tf-account-guest-editor-mark { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid #00DDF7; border-radius: 14px; color: #00E5FF; background: rgba(0, 221, 247, .08); font-size: 29px; font-weight: 850; }
+  body.tf-techlife-quiz .tf-account-guest-editor h2 { margin: 0 !important; color: #F2F7FF !important; font-size: 23px !important; }
+  body.tf-techlife-quiz .tf-account-guest-editor p { margin: 0 0 8px !important; color: #AFC3DC !important; font-size: 12px !important; line-height: 1.7; }
+  body.tf-techlife-quiz .tf-account-summary.is-guest .tf-account-overview,
+  body.tf-techlife-quiz .tf-account-summary.is-guest .tf-account-local-note,
+  body.tf-techlife-quiz .tf-account-summary.is-guest .tf-account-logout { display: none !important; }
+  body.tf-techlife-quiz .tf-account-summary.is-guest .tf-account-profile-card { min-height: 210px; }
+  body.tf-techlife-quiz .tf-account-editor.is-guest .tf-account-form { display: none !important; }
+  body.tf-techlife-quiz .tf-account-editor.is-guest .tf-account-guest-editor { display: flex !important; }
+  body.tf-techlife-quiz .tf-account-summary.is-authenticated .tf-account-guest { display: none !important; }
+
+  /* Light theme remains readable while preserving the branded cyan frame. */
+  html.tf-light-theme body.tf-techlife-quiz .tf-account-overlay,
+  body.tf-techlife-quiz.light-theme .tf-account-overlay { background: rgba(12, 29, 48, .58) !important; }
+  html.tf-light-theme body.tf-techlife-quiz .tf-account-shell,
+  body.tf-techlife-quiz.light-theme .tf-account-shell { color: #F2F7FF !important; }
+
+  @media (max-width: 1120px) {
+    body.tf-techlife-quiz .tf-account-shell { width: min(900px, calc(100vw - 28px)) !important; max-height: calc(100dvh - 28px) !important; padding: 28px !important; }
+    body.tf-techlife-quiz .tf-account-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    body.tf-techlife-quiz .tf-account-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 13px; }
+    body.tf-techlife-quiz .tf-account-profile-card { grid-column: 1 / -1; min-height: 170px; grid-template-columns: 125px minmax(0, 1fr); }
+    body.tf-techlife-quiz .tf-account-avatar { width: 116px; }
+    body.tf-techlife-quiz .tf-account-overview { padding: 16px; }
+    body.tf-techlife-quiz .tf-account-local-note { min-height: 100%; }
+    body.tf-techlife-quiz .tf-account-logout { grid-column: 1 / -1; }
+    body.tf-techlife-quiz .tf-account-editor { gap: 12px; }
+  }
+  @media (max-width: 680px) {
+    body.tf-techlife-quiz .tf-account-overlay { align-items: flex-start !important; padding: 7px !important; }
+    body.tf-techlife-quiz .tf-account-shell { width: calc(100vw - 14px) !important; max-height: calc(100dvh - 14px) !important; padding: 22px 14px 18px !important; }
+    body.tf-techlife-quiz .tf-account-header { min-height: 56px; padding: 0 6px 8px; }
+    body.tf-techlife-quiz .tf-account-brand { gap: 9px; font-size: 18px; }
+    body.tf-techlife-quiz .tf-account-brand-mark { width: 34px; height: 34px; }
+    body.tf-techlife-quiz .tf-account-close { top: 2% !important; right: 2% !important; width: 42px !important; height: 42px !important; }
+    body.tf-techlife-quiz .tf-account-layout { padding-top: 6px; }
+    body.tf-techlife-quiz .tf-account-summary { grid-template-columns: 1fr; }
+    body.tf-techlife-quiz .tf-account-profile-card { grid-column: auto; grid-template-columns: 92px minmax(0, 1fr); min-height: 132px; gap: 14px; padding: 15px; }
+    body.tf-techlife-quiz .tf-account-avatar { width: 88px; border-width: 3px; font-size: 38px; }
+    body.tf-techlife-quiz .tf-account-name { font-size: 22px !important; }
+    body.tf-techlife-quiz .tf-account-email { font-size: 11px !important; }
+    body.tf-techlife-quiz .tf-account-status { padding: 6px 10px; font-size: 10px; }
+    body.tf-techlife-quiz .tf-account-overview { padding: 14px 12px; }
+    body.tf-techlife-quiz .tf-account-section-title { margin-bottom: 13px; font-size: 15px; }
+    body.tf-techlife-quiz .tf-account-stat { padding-inline: 4px; }
+    body.tf-techlife-quiz .tf-account-stat-icon { font-size: 23px; }
+    body.tf-techlife-quiz .tf-account-stat-label { font-size: 9px; }
+    body.tf-techlife-quiz .tf-account-stat strong { font-size: 11px; }
+    body.tf-techlife-quiz .tf-account-local-note { min-height: 74px; padding: 13px; }
+    body.tf-techlife-quiz .tf-account-editor-heading { gap: 12px; }
+    body.tf-techlife-quiz .tf-account-heading-rule { height: 56px; }
+    body.tf-techlife-quiz .tf-account-editor-heading h1 { font-size: 26px !important; }
+    body.tf-techlife-quiz .tf-account-form-main { grid-template-columns: 1fr; }
+    body.tf-techlife-quiz .tf-account-photo-panel { display: grid; grid-template-columns: 82px minmax(0, 1fr); justify-items: start; justify-content: start; text-align: left; gap: 3px 13px; padding: 13px; }
+    body.tf-techlife-quiz .tf-account-avatar-preview { grid-row: 1 / span 4; width: 76px; margin: 0; font-size: 32px; }
+    body.tf-techlife-quiz .tf-account-photo-title { align-self: end; }
+    body.tf-techlife-quiz .tf-account-photo-hint { margin-bottom: 3px !important; }
+    body.tf-techlife-quiz .tf-account-file-button { min-height: 36px; padding-inline: 12px; }
+    body.tf-techlife-quiz .tf-account-file-name { margin-top: 1px; }
+    body.tf-techlife-quiz .tf-account-fields { padding: 13px; gap: 10px; }
+    body.tf-techlife-quiz .tf-account-preferences { padding: 13px; }
+    body.tf-techlife-quiz .tf-account-preference-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    body.tf-techlife-quiz .tf-account-privacy-row { grid-template-columns: minmax(0, 1fr) auto; }
+    body.tf-techlife-quiz .tf-account-privacy-row small { grid-column: 1 / -1; }
+    body.tf-techlife-quiz .tf-account-form-actions { grid-template-columns: 1fr 1fr; gap: 8px; }
+    body.tf-techlife-quiz .tf-account-primary, body.tf-techlife-quiz .tf-account-secondary { min-height: 44px; padding-inline: 10px; font-size: 11px; }
+  }
+  @media (max-width: 380px) {
+    body.tf-techlife-quiz .tf-account-form-actions { grid-template-columns: 1fr; }
+    body.tf-techlife-quiz .tf-account-photo-panel { grid-template-columns: 68px minmax(0, 1fr); }
+    body.tf-techlife-quiz .tf-account-avatar-preview { width: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.tf-techlife-quiz .tf-account-primary,
+    body.tf-techlife-quiz .tf-account-secondary,
+    body.tf-techlife-quiz .tf-account-file-button { transition: none !important; }
+  }
+
+  body.tf-techlife-quiz .tf-account-overlay.is-open { animation: tfAccountBackdropIn .22s ease-out both; }
+  body.tf-techlife-quiz .tf-account-overlay.is-open .tf-account-shell { animation: tfAccountPanelIn .32s cubic-bezier(.2,.75,.25,1) both; }
+  @keyframes tfAccountBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes tfAccountPanelIn { from { opacity: 0; transform: translateY(12px) scale(.992); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  body.tf-techlife-quiz .tf-account-input-wrap .tf-password-toggle {
+    flex: 0 0 auto;
+    min-width: 42px;
+    padding: 6px 7px;
+    border: 1px solid rgba(0, 205, 245, .24);
+    border-radius: 7px;
+    color: #8FDFF0;
+    background: rgba(0, 150, 190, .08);
+    font: 700 10px "Outfit", "Segoe UI", Arial, sans-serif;
+    letter-spacing: .35px;
+    cursor: pointer;
+    transition: color .18s ease, border-color .18s ease, background .18s ease;
+  }
+  body.tf-techlife-quiz .tf-account-input-wrap .tf-password-toggle:hover,
+  body.tf-techlife-quiz .tf-account-input-wrap .tf-password-toggle:focus-visible {
+    color: #FFFFFF;
+    border-color: #00DDF7;
+    background: rgba(0, 190, 225, .16);
+    outline: none;
+  }
+  body.tf-techlife-quiz .tf-account-local-note { align-items: flex-start; }
+  body.tf-techlife-quiz .tf-account-local-note div { min-width: 0; }
+  body.tf-techlife-quiz .tf-account-local-note strong { letter-spacing: .1px; }
+  @media (prefers-reduced-motion: reduce) {
+    body.tf-techlife-quiz .tf-account-shell *,
+    body.tf-techlife-quiz .tf-account-overlay * { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+
+</style>
+<style id="techlife-techforge-account-email-confirmation-fix">
+
+body.tf-techlife-quiz .tf-account-email-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; min-width: 0; }
+  body.tf-techlife-quiz .tf-account-email-action { min-height: 39px; padding: 0 12px; border: 1px solid rgba(0,207,243,.42); border-radius: 9px; color: #9FEFFF; background: rgba(0,171,220,.075); font: 700 10px "Outfit", "Segoe UI", Arial, sans-serif; white-space: nowrap; cursor: pointer; transition: background .18s ease,border-color .18s ease,color .18s ease; }
+  body.tf-techlife-quiz .tf-account-email-action:hover, body.tf-techlife-quiz .tf-account-email-action:focus-visible { border-color: #52F4FF; color: #FFFFFF; background: rgba(0,207,243,.15); }
+  body.tf-techlife-quiz .tf-account-email-help, body.tf-techlife-quiz .tf-account-email-verification > small { display: block; margin-top: 6px; color: #8FA9C4; font-size: 9px; line-height: 1.45; }
+  body.tf-techlife-quiz .tf-account-email-verification { display: grid; gap: 6px; margin-top: 10px; padding: 10px; border: 1px solid rgba(0,207,243,.20); border-radius: 9px; background: rgba(0,123,170,.055); }
+  body.tf-techlife-quiz .tf-account-email-verification[hidden] { display: none !important; }
+  body.tf-techlife-quiz .tf-account-email-verification > label { margin: 0; color: #DCEBFA; font-size: 10px; font-weight: 700; }
+  body.tf-techlife-quiz .tf-account-email-field .tf-account-input-wrap input[readonly] { color: #AFC4DF !important; cursor: default; }
+  @media (max-width: 520px) {
+    body.tf-techlife-quiz .tf-account-email-row { grid-template-columns: minmax(0,1fr); }
+    body.tf-techlife-quiz .tf-account-email-action { justify-self: start; min-height: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) { body.tf-techlife-quiz .tf-account-email-action { transition: none !important; } }
+
+</style>
+
+<style id="techlife-quiz-theme-adaptation">
+    :root {
+        --cg-text: #f4f9ff;
+        --cg-muted: #a9bdd6;
+        --cg-soft: #7289a8;
+        --cg-cyan: #00dcff;
+        --cg-border: rgba(0, 201, 255, 0.27);
+        --cg-panel: rgba(7, 19, 38, 0.93);
+    }
+    body.tf-techlife-quiz {
+        min-height: 100vh;
+        background: #070B14;
+        color: #FFFFFF;
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+    }
+    body.tf-techlife-quiz .container {
+        border-radius: 12px;
+        box-shadow: 0 18px 55px rgba(0,0,0,.28);
+    }
+    body.tf-techlife-quiz .container h1 { color: #00E5FF; }
+    body.tf-techlife-quiz .container input {
+        max-width: 100%;
+        border-radius: 7px;
+    }
+    body.tf-techlife-quiz .container button {
+        border-radius: 7px;
+        font-family: "Outfit", "Segoe UI", Arial, sans-serif;
+        font-weight: 800;
+    }
+    html.tf-light-theme body.tf-techlife-quiz,
+    body.tf-techlife-quiz.light-theme {
+        background: #eef4fb;
+        color: #193149;
+    }
+    html.tf-light-theme body.tf-techlife-quiz::before,
+    body.tf-techlife-quiz.light-theme::before {
+        background: radial-gradient(ellipse at 50% 8%, rgba(0, 157, 195, .09), transparent 52%), #eef4fb;
+    }
+    html.tf-light-theme body.tf-techlife-quiz .container,
+    body.tf-techlife-quiz.light-theme .container {
+        color: #193149;
+        background: #ffffff;
+        border-color: rgba(0, 127, 159, .4);
+        box-shadow: 0 18px 55px rgba(26,63,93,.12);
+    }
+    html.tf-light-theme body.tf-techlife-quiz .intro-text,
+    body.tf-techlife-quiz.light-theme .intro-text { color: #60758a; }
+    html.tf-light-theme body.tf-techlife-quiz h1,
+    body.tf-techlife-quiz.light-theme h1 { color: #007f9f; }
+    html.tf-light-theme body.tf-techlife-quiz #start label,
+    body.tf-techlife-quiz.light-theme #start label { color: #29445e; }
+    html.tf-light-theme body.tf-techlife-quiz input,
+    body.tf-techlife-quiz.light-theme input {
+        color: #193149;
+        background: #f7fbff;
+        border-color: rgba(39,83,117,.3);
+    }
+    html.tf-light-theme body.tf-techlife-quiz table th,
+    body.tf-techlife-quiz.light-theme table th {
+        color: #007f9f;
+        background: #eaf4fb;
+        border-color: #a9bdcf;
+    }
+    html.tf-light-theme body.tf-techlife-quiz table td,
+    body.tf-techlife-quiz.light-theme table td {
+        color: #193149;
+        border-color: #a9bdcf;
+    }
+    html.tf-light-theme body.tf-techlife-quiz .answer-row,
+    body.tf-techlife-quiz.light-theme .answer-row { background: #f6faff; }
+    html.tf-light-theme body.tf-techlife-quiz .timer,
+    body.tf-techlife-quiz.light-theme .timer { color: #007f9f; }
+    html.tf-light-theme body.tf-techlife-quiz .modal-box,
+    body.tf-techlife-quiz.light-theme .modal-box {
+        color: #193149;
+        background: #ffffff;
+        border-color: #0083a2;
+    }
+    html.tf-light-theme body.tf-techlife-quiz .modal-box h3,
+    body.tf-techlife-quiz.light-theme .modal-box h3 { color: #193149; }
+    @media (max-width: 960px) {
+        body.tf-techlife-quiz .tf-header-inner { gap: 10px 12px; }
+    }
+</style>
+
+</head>
+
+
+<body class="tf-techlife-quiz">
+
+
+<header class="tf-header" id="pageTop" role="banner">
+<div class="tf-header-inner">
+<a aria-label="TECHFORGE home" class="tf-logo" href="../index.html">
+                TECH<span>FORGE</span>
+</a>
+<button aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation" class="tf-mobile-nav-toggle" id="mobileNavToggle" type="button">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<div class="tf-header-right">
+<nav aria-label="Main navigation" class="tf-nav" id="mainNav">
+<a href="../index.html">HOME</a>
+<a href="../about.html#about">ABOUT</a>
+<a href="../about.html#education">EDUCATION</a>
+<a href="../about.html#projects">PROJECTS</a>
+<a href="../about.html#skills">SKILLS</a>
+<a href="../about.html#contact">CONTACT</a>
+<a aria-current="page" class="active" href="../games.html">GAMES</a>
+</nav>
+<a aria-label="Open TECHFORGE account" class="tf-account-link" href="#accountModal" onclick="openAccount(); return false;">
+<span aria-hidden="true" class="tf-nav-avatar" id="navAvatar">TF</span>
+<span id="navAccountText">ACCOUNT</span>
+</a>
+</div>
+<button aria-label="Switch to light mode" aria-pressed="false" class="tf-theme-toggle" id="themeToggle" title="Switch to light mode" type="button">
+<span aria-hidden="true" class="tf-theme-icon" id="themeIcon">☼</span>
+<span class="tf-theme-label" id="themeLabel">Light mode</span>
+</button>
+</div>
+</header>
+
+
+<div class="container">
+
+    <p class="intro-text">
+        Be sure to answer honestly. The truth may hurt, but the score won’t lie. :p
+    </p>
+
+    <h1>
+        Ultimate General Knowledge Quiz
+    </h1>
+
+
+    <div id="start">
+
+        <p>
+            Answer all 10 questions.
+            No pressure but, you have 3 minutes. Try not to panic.
+        </p>
+
+        <label for="studentName">
+            Student Name:
+        </label>
+
+        <input
+            type="text"
+            id="studentName"
+            placeholder="Enter your name"
+        >
+
+
+        <label for="courseSection">
+            Course/Section:
+        </label>
+
+        <input
+            type="text"
+            id="courseSection"
+            placeholder="Enter your course/section"
+        >
+
+
+        <label for="quizDate">
+            Date:
+        </label>
+
+        <input
+            type="date"
+            id="quizDate"
+        >
+
+
+        <button onclick="startQuiz()">
+            Start Quiz
+        </button>
+
+    </div>
+
+
+    <div id="quiz">
+
+        <div class="timer">
+
+            Time:
+            <span id="time">
+                3:00
+            </span>
+
+        </div>
+
+
+        <table>
+
+            <tr>
+
+                <th>
+                    No.
+                </th>
+
+                <th>
+                    Question
+                </th>
+
+                <th>
+                    Your Answer
+                </th>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    1
+                </td>
+
+                <td>
+                    What did the chicken use to cross the road?
+                </td>
+
+                <td>
+                    <input type="text" id="q1">
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    2
+                </td>
+
+                <td>
+                    What AI did Tony Stark first create in the Iron Man movie?
+                </td>
+
+                <td>
+                    <input type="text" id="q2">
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    3
+                </td>
+
+                <td>
+                    What keyword do many employees want to hear?
+                </td>
+
+                <td>
+                    <input type="text" id="q3">
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    4
+                </td>
+
+                <td>
+                    What did Loki say before he died while saving the multiverse?
+                </td>
+
+                <td>
+                    <input type="text" id="q4">
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    5
+                </td>
+
+                <td>
+                    What did Tony Stark add to his final suit?
+                </td>
+
+                <td>
+                    <input type="text" id="q5">
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    6
+                </td>
+
+                <td>
+                    What did Steam Support do to the hackers and scammers?
+                </td>
+
+                <td>
+                    <input type="text" id="q6">
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    7
+                </td>
+
+                <td>
+                    What is the largest ocean in the world?
+                </td>
+
+                <td>
+                    <input type="text" id="q7">
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    8
+                </td>
+
+                <td>
+                    What is the capital city of Japan?
+                </td>
+
+                <td>
+                    <input type="text" id="q8">
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    9
+                </td>
+
+                <td>
+                    What is the tallest mountain in the world?
+                </td>
+
+                <td>
+                    <input type="text" id="q9">
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    10
+                </td>
+
+                <td>
+                    What is the largest continent in the world?
+                </td>
+
+                <td>
+                    <input type="text" id="q10">
+                </td>
+
+            </tr>
+
+        </table>
+
+
+        <button onclick="checkAnswers()">
+            Done
+        </button>
+
+    </div>
+
+
+    <div id="result">
+
+        <h2 id="score"></h2>
+
+        <h2 id="status"></h2>
+
+
+        <h3>
+            Answer Correction
+        </h3>
+
+
+        <table id="correctionTable">
+
+            <tr>
+
+                <th>
+                    No.
+                </th>
+
+                <th>
+                    Your Answer
+                </th>
+
+                <th>
+                    Result
+                </th>
+
+                <th>
+                    Correct Answer
+                </th>
+
+            </tr>
+
+        </table>
+
+
+        <button
+            id="printBtn"
+            onclick="openPrintModal()"
+        >
+            Print Result
+        </button>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- Shared TECHFORGE account system -->
+<div aria-hidden="true" class="modal-overlay tf-account-overlay" id="accountModal">
+<section aria-describedby="accountModalDescription" aria-labelledby="accountModalTitle" aria-modal="true" class="account-modal tf-account-shell" role="dialog" tabindex="-1">
+<div aria-hidden="true" class="tf-account-frame"></div>
+<header class="tf-account-header">
+<div aria-label="TECHFORGE" class="tf-account-brand">
+<span aria-hidden="true" class="tf-account-brand-mark">F</span>
+<span>TECH<span>FORGE</span></span>
+</div>
+<button aria-label="Close account dialog" class="modal-close tf-account-close" onclick="closeAccount()" title="Close account" type="button">×</button>
+</header>
+<div class="tf-account-layout">
+<section aria-label="Account overview" class="tf-account-summary">
+<div class="tf-account-profile-card">
+<div aria-label="Account profile picture" class="tf-account-avatar" id="accountAvatar">TF</div>
+<div class="tf-account-identity">
+<h2 class="tf-account-name" id="accountName">ACCOUNT</h2>
+<p class="tf-account-email"><span aria-hidden="true" class="tf-account-mail-icon">✉</span><span id="accountEmail">Not logged in</span></p>
+<span class="tf-account-status" id="accountStatus"><span aria-hidden="true"></span> Guest</span>
+</div>
+</div>
+<div class="tf-account-overview" id="accountOverview">
+<div class="tf-account-section-title"><span aria-hidden="true" class="tf-account-title-icon">▥</span>Account Overview</div>
+<div class="tf-account-stats">
+<div class="tf-account-stat">
+<span aria-hidden="true" class="tf-account-stat-icon">▦</span>
+<span class="tf-account-stat-label">Member Since</span>
+<strong id="accountMemberSince">—</strong>
+</div>
+<div class="tf-account-stat">
+<span aria-hidden="true" class="tf-account-stat-icon">▱</span>
+<span class="tf-account-stat-label">Projects</span>
+<strong id="accountProjectCount">—</strong>
+</div>
+<div class="tf-account-stat">
+<span aria-hidden="true" class="tf-account-stat-icon">◷</span>
+<span class="tf-account-stat-label">Last Login</span>
+<strong id="accountLastLogin">—</strong>
+</div>
+</div>
+</div>
+<div class="tf-account-local-note" id="accountLocalNote">
+<span aria-hidden="true" class="tf-account-local-icon">✓</span>
+<div><strong>Local account storage</strong><span>Your TECHFORGE demo profile is stored on this device and in this browser. It is not synced to a server.</span></div>
+</div>
+<button class="tf-account-logout" id="accountLogoutButton" onclick="logout()" type="button">
+<span aria-hidden="true">↪</span> Log Out
+        </button>
+<div class="tf-account-guest" hidden="" id="accountGuestPanel">
+<p class="tf-account-guest-title">Welcome to TECHFORGE</p>
+<p>Sign in to manage your profile, or create an account to get started.</p>
+<div class="tf-account-guest-actions">
+<button class="tf-account-primary" onclick="openLogin()" type="button">Sign In</button>
+<button class="tf-account-secondary" onclick="openRegister()" type="button">Create Account</button>
+</div>
+</div>
+</section>
+<section aria-labelledby="accountModalTitle" class="tf-account-editor">
+<div class="tf-account-editor-heading">
+<span aria-hidden="true" class="tf-account-heading-rule"></span>
+<div>
+<p class="tf-account-kicker">YOUR PERSONAL SPACE</p>
+<h1 id="accountModalTitle">Edit Profile</h1>
+<p id="accountModalDescription">Update your personal information and profile.</p>
+</div>
+</div>
+<form class="tf-account-form" id="accountProfileForm" onsubmit="saveProfile(event)">
+<div class="tf-account-form-main">
+<div class="tf-account-photo-panel">
+<div aria-label="Profile picture preview" class="tf-account-avatar tf-account-avatar-preview" id="profilePreviewAvatar">TF</div>
+<p class="tf-account-photo-title">Change Photo</p>
+<p class="tf-account-photo-hint">JPG, PNG or WebP · Max 1 MB</p>
+<input accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="profilePictureHelp" class="tf-account-file-input" id="profilePicture" type="file"/>
+<label class="tf-account-file-button" for="profilePicture">
+<span aria-hidden="true">▣</span> Choose File
+              </label>
+<span class="tf-account-file-name" id="profilePictureHelp">No file selected</span>
+</div>
+<div class="tf-account-fields">
+<div class="tf-account-field">
+<label for="profileName">Display Name</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">♙</span><input autocomplete="name" id="profileName" maxlength="30" required="" type="text"/></div>
+</div>
+<div class="tf-account-field tf-account-email-field">
+<label for="profileEmail">Email Address</label>
+<div class="tf-account-email-row">
+<div class="tf-account-input-wrap"><span aria-hidden="true">✉</span><input aria-describedby="profileEmailHelp" autocomplete="email" id="profileEmail" maxlength="254" readonly="" required="" type="email"/></div>
+<button aria-controls="emailChangeVerification" aria-expanded="false" class="tf-account-email-action" id="changeEmailButton" onclick="toggleEmailChange()" type="button">Change email</button>
+</div>
+<small class="tf-account-email-help" id="profileEmailHelp">Your email is locked until you choose to change it.</small>
+<div class="tf-account-email-verification" hidden="" id="emailChangeVerification">
+<label for="emailChangePassword">Confirm it's you</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">▣</span><input autocomplete="current-password" id="emailChangePassword" placeholder="Enter your current password" type="password"/><button aria-label="Show current password" aria-pressed="false" class="tf-password-toggle" data-password-target="emailChangePassword" type="button">Show</button></div>
+<small>Enter your current password to authorize this email change.</small>
+</div>
+</div>
+<div class="tf-account-field">
+<label for="profilePassword">New Password</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">▣</span><input autocomplete="new-password" id="profilePassword" minlength="6" placeholder="Leave blank to keep current" type="password"/><button aria-label="Show new password" aria-pressed="false" class="tf-password-toggle" data-password-target="profilePassword" type="button">Show</button></div>
+</div>
+<div class="tf-account-field">
+<label for="profileConfirmPassword">Confirm New Password</label>
+<div class="tf-account-input-wrap"><span aria-hidden="true">▣</span><input autocomplete="new-password" id="profileConfirmPassword" minlength="6" placeholder="Confirm new password" type="password"/><button aria-label="Show confirmed password" aria-pressed="false" class="tf-password-toggle" data-password-target="profileConfirmPassword" type="button">Show</button></div>
+</div>
+</div>
+</div>
+<div class="tf-account-preferences">
+<div class="tf-account-preferences-title"><span aria-hidden="true">⚙</span> Profile Settings</div>
+<div class="tf-account-preference-row">
+<label for="accountThemePreference"><span aria-hidden="true">◐</span> Theme Preference</label>
+<select id="accountThemePreference" name="accountThemePreference">
+<option value="dark">Dark Mode</option>
+<option value="light">Light Mode</option>
+</select>
+</div>
+<div class="tf-account-preference-row tf-account-privacy-row">
+<span class="tf-account-preference-label"><span aria-hidden="true">♧</span> Account Storage</span>
+<span class="tf-account-local-tag">LOCAL BROWSER</span>
+<small>This is a local demonstration account, not a cloud account.</small>
+</div>
+</div>
+<p aria-live="polite" class="tf-account-message" id="profileMessage" role="status"></p>
+<div class="tf-account-form-actions">
+<button class="tf-account-primary tf-account-save" type="submit"><span aria-hidden="true">▣</span> Save Changes</button>
+<button class="tf-account-secondary tf-account-cancel" onclick="closeAccount()" type="button"><span aria-hidden="true">×</span> Cancel</button>
+</div>
+</form>
+<div class="tf-account-guest-editor" hidden="" id="accountGuestEditor">
+<div aria-hidden="true" class="tf-account-guest-editor-mark">F</div>
+<h2>Sign in to edit your profile</h2>
+<p>Your profile details and account settings will appear here after you sign in.</p>
+<button class="tf-account-primary" onclick="openLogin()" type="button">Continue to Login</button>
+</div>
+</section>
+</div>
+</section>
+</div>
+
+<div aria-hidden="true" class="modal-overlay" id="loginModal">
+<div aria-labelledby="loginModalTitle" aria-modal="true" class="account-modal" role="dialog" tabindex="-1">
+<button aria-label="Close login dialog" class="modal-close" onclick="closeLogin()" type="button">×</button>
+<p class="small-title">ACCOUNT LOGIN</p>
+<h2 id="loginModalTitle">WELCOME <span>BACK</span></h2>
+<form class="auth-form" onsubmit="login(event)">
+<div class="form-group">
+<label for="loginEmail">EMAIL</label>
+<input autocomplete="email" id="loginEmail" placeholder="Enter your email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="loginPassword">PASSWORD</label>
+<input autocomplete="current-password" id="loginPassword" placeholder="Enter your password" required="" type="password"/>
+</div>
+<p aria-live="polite" class="form-error" id="loginMessage" role="status"></p>
+<button class="button" type="submit">LOGIN</button>
+</form>
+<p class="auth-switch">
+
+            Don't have an account?
+
+            <button onclick="switchToRegister()" type="button">REGISTER</button>
+</p>
+</div>
+</div>
+
+<div aria-hidden="true" class="modal-overlay" id="registerModal">
+<div aria-labelledby="registerModalTitle" aria-modal="true" class="account-modal" role="dialog" tabindex="-1">
+<button aria-label="Close registration dialog" class="modal-close" onclick="closeRegister()" type="button">×</button>
+<p class="small-title">CREATE ACCOUNT</p>
+<h2 id="registerModalTitle">JOIN <span>TECHFORGE</span></h2>
+<form class="auth-form" onsubmit="register(event)">
+<div class="form-group">
+<label for="registerName">DISPLAY NAME</label>
+<input autocomplete="name" id="registerName" maxlength="30" placeholder="Enter your name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="registerEmail">EMAIL</label>
+<input autocomplete="email" id="registerEmail" placeholder="Enter your email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="registerPassword">PASSWORD</label>
+<input autocomplete="new-password" id="registerPassword" minlength="6" placeholder="Create a password" required="" type="password"/>
+</div>
+<div class="form-group">
+<label for="registerConfirm">CONFIRM PASSWORD</label>
+<input autocomplete="new-password" id="registerConfirm" minlength="6" placeholder="Confirm your password" required="" type="password"/>
+</div>
+<p aria-live="polite" class="form-error" id="registerMessage" role="status"></p>
+<button class="button" type="submit">CREATE ACCOUNT</button>
+</form>
+<p class="auth-switch">
+
+            Already have an account?
+
+            <button onclick="switchToLogin()" type="button">LOGIN</button>
+</p>
+</div>
+</div>
+
+<div id="printModal">
+
+    <div class="modal-box">
+
+        <h3>
+            Print Result
+        </h3>
+
+        <p>
+            Do you really want to print the quiz result?
+        </p>
+
+
+        <button onclick="printResult()">
+            Print
+        </button>
+
+
+        <button onclick="closePrintModal()">
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+
+
+<script id="techforge-quiz-theme-and-navigation">
+/* =========================================================
+           1. THEME TOGGLE
+        ========================================================= */
+
+        (function () {
+            "use strict";
+
+            var root = document.documentElement;
+            var body = document.body;
+            var themeButton = document.getElementById("themeToggle");
+            var themeIcon = document.getElementById("themeIcon");
+            var themeLabel = document.getElementById("themeLabel");
+            var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+            function safeGetTheme() {
+                try {
+                    return localStorage.getItem("techforgeTheme") === "light" ? "light" : "dark";
+                } catch (error) {
+                    return "dark";
+                }
+            }
+
+            function safeSaveTheme(theme) {
+                try {
+                    localStorage.setItem("techforgeTheme", theme);
+                } catch (error) {
+                    // The page still works when browser storage is unavailable.
+                }
+            }
+
+            function applyTheme(theme, savePreference) {
+                var isLight = theme === "light";
+
+                root.classList.toggle("tf-light-theme", isLight);
+                root.setAttribute("data-tf-theme", isLight ? "light" : "dark");
+                body.classList.toggle("light-theme", isLight);
+
+                if (themeButton) {
+                    themeButton.setAttribute("aria-pressed", String(isLight));
+                    themeButton.setAttribute(
+                        "aria-label",
+                        isLight ? "Switch to dark theme" : "Switch to light theme"
+                    );
+                    themeButton.setAttribute(
+                        "title",
+                        isLight ? "Switch to dark theme" : "Switch to light theme"
+                    );
+                }
+
+                if (themeIcon) {
+                    themeIcon.textContent = isLight ? "☾" : "☼";
+                }
+
+                if (themeLabel) {
+                    themeLabel.textContent = isLight ? "Dark mode" : "Light mode";
+                }
+
+                if (themeMeta) {
+                    themeMeta.setAttribute("content", isLight ? "#eef4fb" : "#050b18");
+                }
+
+                if (savePreference) {
+                    safeSaveTheme(isLight ? "light" : "dark");
+                }
+            }
+
+            // Shared account settings call this hook to keep the page theme in sync.
+            window.TECHFORGE_SET_THEME = function (theme) {
+                applyTheme(theme, true);
+            };
+
+            applyTheme(safeGetTheme(), false);
+
+            if (themeButton) {
+                themeButton.addEventListener("click", function () {
+                    var nextTheme = root.classList.contains("tf-light-theme") ? "dark" : "light";
+                    applyTheme(nextTheme, true);
+                });
+            }
+
+            window.addEventListener("storage", function (event) {
+                if (event.key === "techforgeTheme") {
+                    applyTheme(event.newValue === "light" ? "light" : "dark", false);
+                }
+            });
+        })();
+
+        /* =========================================================
+           2. SHARED RESPONSIVE TECHFORGE NAVIGATION
+        ========================================================= */
+
+        (function () {
+            "use strict";
+
+            var header = document.querySelector(".tf-header");
+            var menuButton = document.getElementById("mobileNavToggle");
+            var navigation = document.getElementById("mainNav");
+            var mobileLayout = window.matchMedia("(max-width: 1024px)");
+
+            if (!header || !menuButton || !navigation) {
+                return;
+            }
+
+            function setMenuOpen(open) {
+                var shouldOpen = Boolean(open && mobileLayout.matches);
+
+                header.classList.toggle("is-mobile-nav-open", shouldOpen);
+                menuButton.setAttribute("aria-expanded", String(shouldOpen));
+                menuButton.setAttribute(
+                    "aria-label",
+                    shouldOpen ? "Close navigation" : "Open navigation"
+                );
+            }
+
+            menuButton.addEventListener("click", function () {
+                setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+            });
+
+            navigation.querySelectorAll("a").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    setMenuOpen(false);
+                });
+            });
+
+            var accountLink = header.querySelector(".tf-account-link");
+
+            if (accountLink) {
+                accountLink.addEventListener("click", function () {
+                    setMenuOpen(false);
+                });
+            }
+
+            document.addEventListener("click", function (event) {
+                if (
+                    mobileLayout.matches &&
+                    header.classList.contains("is-mobile-nav-open") &&
+                    !header.contains(event.target)
+                ) {
+                    setMenuOpen(false);
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    setMenuOpen(false);
+                }
+            });
+
+            function handleBreakpointChange(event) {
+                if (!event.matches) {
+                    setMenuOpen(false);
+                }
+            }
+
+            if (typeof mobileLayout.addEventListener === "function") {
+                mobileLayout.addEventListener("change", handleBreakpointChange);
+            } else if (typeof mobileLayout.addListener === "function") {
+                mobileLayout.addListener(handleBreakpointChange);
+            }
+
+            setMenuOpen(false);
+        })();
+</script>
+
+<script id="techforge-quiz-account-controller">
+
+"use strict";
+
+/* --------------------------------------------------------------------------
+   TECHFORGE account data
+   Uses the existing storage keys and user object format for compatibility.
+   -------------------------------------------------------------------------- */
+
+const USERS_STORAGE_KEY = "techforgeUsers";
+const CURRENT_USER_STORAGE_KEY = "techforgeCurrentUser";
+const MAX_PROFILE_IMAGE_BYTES = 1024 * 1024;
+
+function normalizeEmail(value) {
+    return String(value || "").trim().toLowerCase();
+}
+
+function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function getUsers() {
+    let storedValue;
+
+    try {
+        storedValue = localStorage.getItem(USERS_STORAGE_KEY);
+    } catch (error) {
+        throw new Error("Browser storage is unavailable. Enable local storage and try again.");
+    }
+
+    if (!storedValue) {
+        return [];
+    }
+
+    let users;
+
+    try {
+        users = JSON.parse(storedValue);
+    } catch (error) {
+        throw new Error("Saved account data could not be read. Your existing data was left untouched.");
+    }
+
+    if (!Array.isArray(users)) {
+        throw new Error("Saved account data has an unexpected format. Your existing data was left untouched.");
+    }
+
+    const hasInvalidRecord = users.some(function (user) {
+        return !user || typeof user !== "object" || Array.isArray(user);
+    });
+
+    if (hasInvalidRecord) {
+        throw new Error("Saved account data contains an invalid record. Your existing data was left untouched.");
+    }
+
+    return users;
+}
+
+function saveUsers(users) {
+    try {
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+    } catch (error) {
+        throw new Error("Account data could not be saved. Check available browser storage space.");
+    }
+}
+
+function getCurrentUserEmail() {
+    try {
+        return normalizeEmail(localStorage.getItem(CURRENT_USER_STORAGE_KEY));
+    } catch (error) {
+        throw new Error("The current browser session could not be read.");
+    }
+}
+
+function setCurrentUserEmail(email) {
+    try {
+        localStorage.setItem(CURRENT_USER_STORAGE_KEY, normalizeEmail(email));
+    } catch (error) {
+        throw new Error("Your account was saved, but this browser could not start the session.");
+    }
+}
+
+function getCurrentUserData() {
+    const email = getCurrentUserEmail();
+
+    if (!email) {
+        return null;
+    }
+
+    return getUsers().find(function (user) {
+        return normalizeEmail(user.email) === email;
+    }) || null;
+}
+
+function getInitials(name) {
+    const words = String(name || "").trim().split(/\s+/).filter(Boolean);
+    const initials = words.map(function (word) {
+        return Array.from(word)[0] || "";
+    }).join("");
+
+    return initials.slice(0, 2).toUpperCase() || "TF";
+}
+
+function setAvatar(element, user) {
+    if (!element) {
+        return;
+    }
+
+    element.replaceChildren();
+
+    if (user && typeof user.profilePicture === "string" && user.profilePicture.startsWith("data:image/")) {
+        const image = document.createElement("img");
+        image.src = user.profilePicture;
+        image.alt = "Profile picture";
+        image.addEventListener("error", function () {
+            element.textContent = getInitials(user.name);
+        }, { once: true });
+        element.appendChild(image);
+        return;
+    }
+
+    element.textContent = user ? getInitials(user.name) : "TF";
+}
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = value;
+    }
+}
+
+function formatAccountDate(value) {
+    if (!value) return "—";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "—";
+    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }).format(date);
+}
+
+function formatLastLogin(value) {
+    if (!value) return "Current session";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "Current session";
+    const age = Date.now() - date.getTime();
+    if (age >= 0 && age < 5 * 60 * 1000) return "Just now";
+    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(date);
+}
+
+function showLoggedOutAccountState() {
+    setText("welcomeMessage", "");
+    setText("accountName", "TECHFORGE VISITOR");
+    setText("accountEmail", "Sign in to view your account");
+    setText("accountEmailDetail", "-");
+    setText("accountMemberSince", "—");
+    setText("accountProjectCount", "—");
+    setText("accountLastLogin", "—");
+    setText("navAccountText", "ACCOUNT");
+    setText("accountStatus", "Guest");
+    setAvatar(document.getElementById("accountAvatar"), null);
+    setAvatar(document.getElementById("profilePreviewAvatar"), null);
+    setAvatar(document.getElementById("navAvatar"), null);
+
+    const summary = document.querySelector(".tf-account-summary");
+    const editor = document.querySelector(".tf-account-editor");
+    const guestPanel = document.getElementById("accountGuestPanel");
+    const guestEditor = document.getElementById("accountGuestEditor");
+    const logoutButton = document.getElementById("accountLogoutButton");
+    if (summary) summary.classList.add("is-guest");
+    if (summary) summary.classList.remove("is-authenticated");
+    if (editor) editor.classList.add("is-guest");
+    if (guestPanel) guestPanel.hidden = false;
+    if (guestEditor) guestEditor.hidden = false;
+    if (logoutButton) logoutButton.hidden = true;
+}
+
+function updateAccountUI() {
+    let user = null;
+
+    try {
+        user = getCurrentUserData();
+    } catch (error) {
+        console.error("TECHFORGE account state could not be refreshed:", error);
+    }
+
+    if (!user) {
+        showLoggedOutAccountState();
+        return;
+    }
+
+    setText("welcomeMessage", "WELCOME BACK, " + String(user.name || "USER").toUpperCase());
+    setText("accountName", user.name || "ACCOUNT");
+    setText("accountEmail", user.email || "");
+    setText("accountEmailDetail", user.email || "-");
+    setText("accountMemberSince", formatAccountDate(user.createdAt));
+    setText("accountProjectCount", Number.isFinite(Number(user.projectCount)) ? String(Number(user.projectCount)) : "—");
+    setText("accountLastLogin", formatLastLogin(user.lastLoginAt));
+    setText("navAccountText", user.name || "ACCOUNT");
+    const status = document.getElementById("accountStatus");
+    if (status) {
+        status.replaceChildren();
+        const dot = document.createElement("span");
+        dot.setAttribute("aria-hidden", "true");
+        status.append(dot, document.createTextNode("Active Member"));
+    }
+    setAvatar(document.getElementById("accountAvatar"), user);
+    setAvatar(document.getElementById("profilePreviewAvatar"), user);
+    setAvatar(document.getElementById("navAvatar"), user);
+
+    const summary = document.querySelector(".tf-account-summary");
+    const editor = document.querySelector(".tf-account-editor");
+    const guestPanel = document.getElementById("accountGuestPanel");
+    const guestEditor = document.getElementById("accountGuestEditor");
+    const logoutButton = document.getElementById("accountLogoutButton");
+    if (summary) summary.classList.add("is-authenticated");
+    if (summary) summary.classList.remove("is-guest");
+    if (editor) editor.classList.remove("is-guest");
+    if (guestPanel) guestPanel.hidden = true;
+    if (guestEditor) guestEditor.hidden = true;
+    if (logoutButton) logoutButton.hidden = false;
+}
+
+function showFormMessage(id, message) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = message;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Modal controller: consistent focus handling and keyboard support
+   -------------------------------------------------------------------------- */
+
+const modalIds = ["accountModal", "loginModal", "registerModal"];
+let activeModal = null;
+let modalReturnFocus = null;
+let modalScrollY = 0;
+
+function getModalElement(id) {
+    return document.getElementById(id);
+}
+
+function openModal(id, focusSelector) {
+    const nextModal = getModalElement(id);
+
+    if (!nextModal) {
+        return;
+    }
+
+    if (!activeModal) {
+        modalReturnFocus = document.activeElement;
+        modalScrollY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.classList.add("tf-modal-open");
+        document.body.style.position = "fixed";
+        document.body.style.top = "-" + modalScrollY + "px";
+        document.body.style.left = "0";
+        document.body.style.right = "0";
+        document.body.style.width = "100%";
+    }
+
+    if (activeModal && activeModal !== nextModal) {
+        activeModal.style.display = "none";
+        activeModal.setAttribute("aria-hidden", "true");
+    }
+
+    activeModal = nextModal;
+    document.body.classList.add("tf-modal-open");
+    activeModal.style.display = "flex";
+    activeModal.classList.remove("is-open");
+    void activeModal.offsetWidth;
+    activeModal.classList.add("is-open");
+    activeModal.setAttribute("aria-hidden", "false");
+
+    const dialog = activeModal.querySelector(".account-modal");
+    const focusTarget = (focusSelector && activeModal.querySelector(focusSelector)) ||
+        activeModal.querySelector(".modal-close") || dialog;
+
+    window.requestAnimationFrame(function focusOpenedModal() {
+        if (!activeModal || activeModal !== nextModal || !focusTarget) {
+            return;
+        }
+
+        try {
+            focusTarget.focus({ preventScroll: true });
+        } catch (error) {
+            focusTarget.focus();
+        }
+    });
+}
+
+function closeModal(id, restoreFocus) {
+    const modal = getModalElement(id);
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.remove("is-open");
+    modal.style.display = "none";
+    modal.setAttribute("aria-hidden", "true");
+
+    if (activeModal !== modal) {
+        return;
+    }
+
+    activeModal = null;
+    document.body.classList.remove("tf-modal-open");
+    document.documentElement.classList.remove("tf-modal-open");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    window.scrollTo(0, modalScrollY);
+
+    if (restoreFocus !== false && modalReturnFocus && modalReturnFocus.isConnected) {
+        try {
+            modalReturnFocus.focus({ preventScroll: true });
+        } catch (error) {
+            modalReturnFocus.focus();
+        }
+    }
+
+    modalReturnFocus = null;
+}
+
+function closeActiveModal() {
+    if (activeModal) {
+        closeModal(activeModal.id);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Registration, login, and logout
+   -------------------------------------------------------------------------- */
+
+function register(event) {
+    event.preventDefault();
+    showFormMessage("registerMessage", "");
+
+    const name = document.getElementById("registerName").value.trim();
+    const email = normalizeEmail(document.getElementById("registerEmail").value);
+    const password = document.getElementById("registerPassword").value;
+    const confirmPassword = document.getElementById("registerConfirm").value;
+    const messageId = "registerMessage";
+
+    if (name.length < 2) {
+        showFormMessage(messageId, "Display name must contain at least 2 characters.");
+        return;
+    }
+
+    if (!isValidEmail(email)) {
+        showFormMessage(messageId, "Enter a valid email address.");
+        return;
+    }
+
+    if (password.length < 6) {
+        showFormMessage(messageId, "Password must contain at least 6 characters.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showFormMessage(messageId, "Passwords do not match.");
+        return;
+    }
+
+    try {
+        const users = getUsers();
+        const accountExists = users.some(function (user) {
+            return normalizeEmail(user.email) === email;
+        });
+
+        if (accountExists) {
+            showFormMessage(messageId, "An account with this email already exists.");
+            return;
+        }
+
+        users.push({
+            id: Date.now(),
+            name: name,
+            email: email,
+            password: password,
+            profilePicture: "",
+            createdAt: new Date().toISOString(),
+            lastLoginAt: new Date().toISOString()
+        });
+
+        saveUsers(users);
+
+        try {
+            setCurrentUserEmail(email);
+        } catch (error) {
+            showFormMessage(messageId, error.message);
+            updateAccountUI();
+            return;
+        }
+
+        event.target.reset();
+        try { sessionStorage.removeItem("techforgeShowLoginAfterLogout"); } catch (storageError) {}
+        updateAccountUI();
+        closeAuthenticationDialogsAfterSuccess();
+    } catch (error) {
+        console.error("TECHFORGE registration error:", error);
+        showFormMessage(messageId, error.message || "Your account could not be created.");
+    }
+}
+
+function login(event) {
+    event.preventDefault();
+    showFormMessage("loginMessage", "");
+
+    const email = normalizeEmail(document.getElementById("loginEmail").value);
+    const password = document.getElementById("loginPassword").value;
+
+    if (!isValidEmail(email) || !password) {
+        showFormMessage("loginMessage", "Enter a valid email address and password.");
+        return;
+    }
+
+    try {
+        const users = getUsers();
+        const user = users.find(function (account) {
+            return normalizeEmail(account.email) === email && account.password === password;
+        });
+
+        if (!user) {
+            showFormMessage("loginMessage", "Incorrect email or password.");
+            return;
+        }
+
+        user.lastLoginAt = new Date().toISOString();
+        saveUsers(users);
+        setCurrentUserEmail(user.email);
+        event.target.reset();
+        try { sessionStorage.removeItem("techforgeShowLoginAfterLogout"); } catch (storageError) {}
+        updateAccountUI();
+        closeAuthenticationDialogsAfterSuccess();
+    } catch (error) {
+        console.error("TECHFORGE login error:", error);
+        showFormMessage("loginMessage", error.message || "Your account could not be accessed.");
+    }
+}
+
+function closeAuthenticationDialogsAfterSuccess() {
+    ["loginModal", "registerModal"].forEach(function (id) {
+        const modal = getModalElement(id);
+        if (!modal) return;
+        if (activeModal === modal) {
+            closeModal(id, false);
+        } else {
+            modal.classList.remove("is-open");
+            modal.style.display = "none";
+            modal.setAttribute("aria-hidden", "true");
+        }
+    });
+    try { sessionStorage.removeItem("techforgeShowLoginAfterLogout"); } catch (error) {}
+}
+
+function logout() {
+    try {
+        localStorage.removeItem(CURRENT_USER_STORAGE_KEY);
+        sessionStorage.setItem("techforgeShowLoginAfterLogout", "1");
+    } catch (error) {
+        console.error("TECHFORGE logout error:", error);
+    }
+
+    window.location.reload();
+}
+
+/* --------------------------------------------------------------------------
+   Public modal actions — kept global for the existing inline button hooks
+   -------------------------------------------------------------------------- */
+
+function resetEmailChangeUI(savedEmail) {
+    const emailField = document.getElementById("profileEmail");
+    const passwordField = document.getElementById("emailChangePassword");
+    const verification = document.getElementById("emailChangeVerification");
+    const button = document.getElementById("changeEmailButton");
+    const help = document.getElementById("profileEmailHelp");
+
+    if (emailField) {
+        if (typeof savedEmail === "string") emailField.value = savedEmail;
+        emailField.readOnly = true;
+        emailField.dataset.originalEmail = normalizeEmail(emailField.value);
+    }
+    if (passwordField) { passwordField.value = ""; passwordField.type = "password"; }
+    if (verification) verification.hidden = true;
+    if (button) { button.textContent = "Change email"; button.setAttribute("aria-expanded", "false"); }
+    if (help) help.textContent = "Your email is locked until you choose to change it.";
+    document.querySelectorAll('[data-password-target="emailChangePassword"]').forEach(function (toggle) {
+        toggle.textContent = "Show";
+        toggle.setAttribute("aria-pressed", "false");
+        toggle.setAttribute("aria-label", "Show current password");
+    });
+}
+
+function toggleEmailChange() {
+    const emailField = document.getElementById("profileEmail");
+    const passwordField = document.getElementById("emailChangePassword");
+    const verification = document.getElementById("emailChangeVerification");
+    const button = document.getElementById("changeEmailButton");
+    const help = document.getElementById("profileEmailHelp");
+    if (!emailField || !verification || !button) return;
+
+    const opening = emailField.readOnly;
+    if (opening) {
+        emailField.readOnly = false;
+        verification.hidden = false;
+        button.textContent = "Cancel change";
+        button.setAttribute("aria-expanded", "true");
+        if (help) help.textContent = "Enter the new email address, then confirm with your current password.";
+        emailField.focus();
+    } else {
+        emailField.value = emailField.dataset.originalEmail || emailField.value;
+        resetEmailChangeUI(emailField.value);
+        if (help) help.textContent = "Email change cancelled. Your saved address is unchanged.";
+    }
+}
+
+function populateAccountEditor() {
+    let user = null;
+    try { user = getCurrentUserData(); } catch (error) { console.error(error); }
+
+    if (!user) return;
+    const nameField = document.getElementById("profileName");
+    const emailField = document.getElementById("profileEmail");
+    const passwordField = document.getElementById("profilePassword");
+    const confirmField = document.getElementById("profileConfirmPassword");
+    const pictureField = document.getElementById("profilePicture");
+    const themeField = document.getElementById("accountThemePreference");
+    const fileName = document.getElementById("profilePictureHelp");
+
+    if (nameField) nameField.value = user.name || "";
+    if (emailField) emailField.value = user.email || "";
+    resetEmailChangeUI(user.email || "");
+    if (passwordField) passwordField.value = "";
+    if (confirmField) confirmField.value = "";
+    document.querySelectorAll(".tf-password-toggle").forEach(function (button) {
+        button.textContent = "Show";
+        button.setAttribute("aria-pressed", "false");
+    });
+    if (passwordField) passwordField.type = "password";
+    if (confirmField) confirmField.type = "password";
+    if (pictureField) pictureField.value = "";
+    if (fileName) fileName.textContent = "No file selected";
+    if (themeField) themeField.value = document.documentElement.classList.contains("tf-light-theme") ? "light" : "dark";
+    showFormMessage("profileMessage", "");
+    setAvatar(document.getElementById("profilePreviewAvatar"), user);
+}
+
+function openAccount() {
+    if (typeof game !== "undefined" && game.mode === "playing") {
+        pauseGame();
+    }
+    updateAccountUI();
+    populateAccountEditor();
+    openModal("accountModal");
+}
+
+function closeAccount() {
+    closeModal("accountModal");
+}
+
+function openLogin() {
+    openModal("loginModal", "#loginEmail");
+}
+
+function closeLogin() {
+    closeModal("loginModal");
+}
+
+function openRegister() {
+    openModal("registerModal", "#registerName");
+}
+
+function closeRegister() {
+    closeModal("registerModal");
+}
+
+function switchToRegister() {
+    openRegister();
+}
+
+function switchToLogin() {
+    openLogin();
+}
+
+function openProfileSettings() {
+    let user = null;
+    try { user = getCurrentUserData(); }
+    catch (error) { console.error("TECHFORGE profile access error:", error); }
+
+    if (!user) {
+        openLogin();
+        return;
+    }
+
+    if (!activeModal || activeModal.id !== "accountModal") {
+        openAccount();
+    } else {
+        populateAccountEditor();
+    }
+
+    const nameField = document.getElementById("profileName");
+    if (nameField) {
+        window.requestAnimationFrame(function () {
+            nameField.focus({ preventScroll: true });
+            nameField.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+    }
+}
+
+function closeProfileSettings() {
+    closeAccount();
+}
+
+/* --------------------------------------------------------------------------
+   Profile updates
+   -------------------------------------------------------------------------- */
+
+function finishProfileSave(messageElement) {
+    updateAccountUI();
+    messageElement.textContent = "Your profile changes have been saved.";
+
+    const password = document.getElementById("profilePassword");
+    const confirmPassword = document.getElementById("profileConfirmPassword");
+    const picture = document.getElementById("profilePicture");
+    const fileName = document.getElementById("profilePictureHelp");
+    if (password) password.value = "";
+    if (confirmPassword) confirmPassword.value = "";
+    if (picture) picture.value = "";
+    if (fileName) fileName.textContent = "No file selected";
+    const savedUser = getCurrentUserData();
+    resetEmailChangeUI(savedUser ? savedUser.email : "");
+}
+
+function saveProfile(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("profileMessage");
+    message.textContent = "";
+
+    const newName = document.getElementById("profileName").value.trim();
+    const newEmail = normalizeEmail(document.getElementById("profileEmail").value);
+    const newPassword = document.getElementById("profilePassword").value;
+    const confirmPassword = document.getElementById("profileConfirmPassword").value;
+    const imageFile = document.getElementById("profilePicture").files[0];
+
+    if (newName.length < 2) {
+        message.textContent = "Display name must contain at least 2 characters.";
+        return;
+    }
+
+    if (!isValidEmail(newEmail)) {
+        message.textContent = "Enter a valid email address.";
+        document.getElementById("profileEmail").focus();
+        return;
+    }
+
+    if (newPassword && newPassword.length < 6) {
+        message.textContent = "New password must contain at least 6 characters.";
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        message.textContent = "New passwords do not match.";
+        return;
+    }
+
+    if (imageFile && !imageFile.type.startsWith("image/")) {
+        message.textContent = "Choose a valid image file.";
+        return;
+    }
+
+    if (imageFile && imageFile.size > MAX_PROFILE_IMAGE_BYTES) {
+        message.textContent = "Choose an image smaller than 1 MB to protect browser storage space.";
+        return;
+    }
+
+    try {
+        const currentEmail = getCurrentUserEmail();
+        const users = getUsers();
+        const userIndex = users.findIndex(function (user) {
+            return normalizeEmail(user.email) === currentEmail;
+        });
+
+        if (userIndex < 0) {
+            message.textContent = "Your account could not be found. Please sign in again.";
+            return;
+        }
+
+        const user = users[userIndex];
+        const emailField = document.getElementById("profileEmail");
+        const emailChangeButton = document.getElementById("changeEmailButton");
+        const emailChangeActive = !!(emailChangeButton && emailChangeButton.getAttribute("aria-expanded") === "true");
+        const emailIsChanging = newEmail !== normalizeEmail(user.email);
+        const emailChangePassword = document.getElementById("emailChangePassword");
+
+        if (emailIsChanging && (!emailField || emailField.readOnly || !emailChangeActive)) {
+            message.textContent = "Choose Change email before editing your email address.";
+            return;
+        }
+
+        if (emailIsChanging && (!emailChangePassword || !emailChangePassword.value || emailChangePassword.value !== user.password)) {
+            message.textContent = "For your security, enter your current password to confirm this email change.";
+            if (emailChangePassword) emailChangePassword.focus();
+            return;
+        }
+
+        const emailAlreadyUsed = users.some(function (account, index) {
+            return index !== userIndex && normalizeEmail(account.email) === newEmail;
+        });
+
+        if (emailAlreadyUsed) {
+            message.textContent = "That email address is already connected to another TECHFORGE account.";
+            document.getElementById("profileEmail").focus();
+            return;
+        }
+
+        const previousEmail = normalizeEmail(user.email);
+        user.name = newName;
+        user.email = newEmail;
+
+        if (newPassword) {
+            user.password = newPassword;
+        }
+
+        if (!imageFile) {
+            saveUsers(users);
+            if (previousEmail !== newEmail) setCurrentUserEmail(newEmail);
+            finishProfileSave(message);
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function () {
+            try {
+                user.profilePicture = String(reader.result || "");
+                saveUsers(users);
+                if (previousEmail !== newEmail) setCurrentUserEmail(newEmail);
+                finishProfileSave(message);
+            } catch (error) {
+                console.error("TECHFORGE profile image save error:", error);
+                message.textContent = error.message || "Your profile could not be saved.";
+            }
+        };
+
+        reader.onerror = function () {
+            message.textContent = "The profile picture could not be loaded.";
+        };
+
+        reader.readAsDataURL(imageFile);
+    } catch (error) {
+        console.error("TECHFORGE profile save error:", error);
+        message.textContent = error.message || "Your profile could not be saved.";
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Page events and accessibility
+   -------------------------------------------------------------------------- */
+
+document.addEventListener("click", function handlePasswordVisibility(event) {
+    const toggle = event.target.closest("[data-password-target]");
+    if (!toggle) return;
+
+    const input = document.getElementById(toggle.dataset.passwordTarget);
+    if (!input) return;
+
+    const shouldShow = input.type === "password";
+    input.type = shouldShow ? "text" : "password";
+    toggle.textContent = shouldShow ? "Hide" : "Show";
+    toggle.setAttribute("aria-pressed", String(shouldShow));
+    const passwordDescriptions = {
+        emailChangePassword: "current password",
+        profilePassword: "new password",
+        profileConfirmPassword: "confirmed password"
+    };
+    toggle.setAttribute("aria-label", (shouldShow ? "Hide " : "Show ") +
+        (passwordDescriptions[input.id] || "password"));
+});
+
+window.addEventListener("storage", function handleAccountStorageChange(event) {
+    if (event.key === null || event.key === USERS_STORAGE_KEY || event.key === CURRENT_USER_STORAGE_KEY) {
+        updateAccountUI();
+    }
+});
+
+window.addEventListener("pageshow", updateAccountUI);
+
+document.addEventListener("keydown", function handleModalKeyboard(event) {
+    if (!activeModal) {
+        return;
+    }
+
+    if (event.key === "Escape") {
+        event.preventDefault();
+        closeActiveModal();
+        return;
+    }
+
+    if (event.key !== "Tab") {
+        return;
+    }
+
+    const focusable = Array.from(activeModal.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(function isVisible(element) {
+        return element.getClientRects().length > 0;
+    });
+
+    if (focusable.length === 0) {
+        event.preventDefault();
+        activeModal.querySelector(".account-modal")?.focus();
+        return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+    }
+});
+
+document.querySelectorAll(".modal-overlay").forEach(function bindModalBackdrop(modal) {
+    modal.addEventListener("click", function closeOnBackdrop(event) {
+        if (event.target === modal) {
+            closeModal(modal.id);
+        }
+    });
+});
+
+const profilePictureInput = document.getElementById("profilePicture");
+if (profilePictureInput) {
+    profilePictureInput.addEventListener("change", function previewSelectedProfilePicture() {
+        const file = profilePictureInput.files && profilePictureInput.files[0];
+        const fileName = document.getElementById("profilePictureHelp");
+        if (fileName) fileName.textContent = file ? file.name : "No file selected";
+        if (!file || !file.type.startsWith("image/") || file.size > MAX_PROFILE_IMAGE_BYTES) return;
+
+        const reader = new FileReader();
+        reader.onload = function () {
+            const preview = document.getElementById("profilePreviewAvatar");
+            if (!preview || typeof reader.result !== "string") return;
+            const image = document.createElement("img");
+            image.src = reader.result;
+            image.alt = "Selected profile picture preview";
+            preview.replaceChildren(image);
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+const accountThemePreference = document.getElementById("accountThemePreference");
+if (accountThemePreference) {
+    accountThemePreference.addEventListener("change", function applyAccountThemePreference() {
+        if (typeof window.TECHFORGE_SET_THEME === "function") {
+            window.TECHFORGE_SET_THEME(accountThemePreference.value);
+        }
+    });
+}
+
+const footerYear = document.getElementById("footerYear");
+if (footerYear) {
+    footerYear.textContent = String(new Date().getFullYear());
+}
+
+updateAccountUI();
+
+</script>
+
+<script id="techforge-quiz-account-logout-portal-restore">
+
+(function () {
+    "use strict";
+    function restoreAccountPortalAfterLogout() {
+        try {
+            if (sessionStorage.getItem("techforgeShowLoginAfterLogout") !== "1") return;
+            sessionStorage.removeItem("techforgeShowLoginAfterLogout");
+            if (getCurrentUserData()) return;
+            openLogin();
+        } catch (error) {
+            console.warn("TECHFORGE could not restore the account portal:", error);
+        }
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", restoreAccountPortalAfterLogout, { once: true });
+    } else {
+        restoreAccountPortalAfterLogout();
+    }
+})();
+
+</script>
+
+<script id="techlife-quiz-engine">
+let time = 180;
+
+let timer;
+
+let submitted = false;
+
+
+let answers = [
+
+    "to get to the other side",
+
+    "jarvis",
+
+    "bonus",
+
+    "for all time. always",
+
+    "nanotechnology",
+
+    "banned them",
+
+    "pacific ocean",
+
+    "tokyo",
+
+    "mount everest",
+
+    "asia"
+
+];
+
+
+function startQuiz() {
+
+    document.getElementById("start").style.display =
+        "none";
+
+    document.getElementById("quiz").style.display =
+        "block";
+
+    time = 180;
+
+
+    timer = setInterval(function() {
+
+        time--;
+
+
+        let minutes =
+            Math.floor(time / 60);
+
+
+        let seconds =
+            time % 60;
+
+
+        if (seconds < 10) {
+
+            seconds =
+                "0" + seconds;
+
+        }
+
+
+        document.getElementById("time").textContent =
+            minutes + ":" + seconds;
+
+
+        if (time <= 0) {
+
+            clearInterval(timer);
+
+            checkAnswers();
+
+        }
+
+    }, 1000);
+
+}
+
+
+function checkAnswers() {
+
+    if (submitted) {
+
+        return;
+
+    }
+
+
+    submitted = true;
+
+    clearInterval(timer);
+
+
+    let score = 0;
+
+
+    let table =
+        document.getElementById(
+            "correctionTable"
+        );
+
+
+    for (let i = 0; i < 10; i++) {
+
+        let input =
+            document.getElementById(
+                "q" + (i + 1)
+            );
+
+
+        let userAnswer =
+            input.value
+                .trim()
+                .toLowerCase();
+
+
+        let correctAnswer =
+            answers[i];
+
+
+        let row =
+            table.insertRow();
+
+
+        let no =
+            row.insertCell(0);
+
+
+        let yourAnswer =
+            row.insertCell(1);
+
+
+        let result =
+            row.insertCell(2);
+
+
+        let correct =
+            row.insertCell(3);
+
+
+        no.textContent =
+            i + 1;
+
+
+        yourAnswer.textContent =
+            input.value || "No Answer";
+
+
+        correct.textContent =
+            correctAnswer;
+
+
+        if (
+            userAnswer ===
+            correctAnswer
+        ) {
+
+            score++;
+
+
+            result.className = "correct";
+            result.textContent = "Correct";
+
+        }
+
+        else {
+
+            result.className = "wrong";
+            result.textContent = "Wrong";
+
+        }
+
+
+        input.disabled = true;
+
+    }
+
+
+    document.getElementById("score").textContent =
+        "Your Score: " +
+        score +
+        " / 10 - " +
+        document.getElementById(
+            "studentName"
+        ).value;
+
+
+    if (score >= 6) {
+
+        document.getElementById("status").textContent =
+            "PASS 😮";
+
+        document.getElementById("status").className =
+            "pass";
+
+    }
+
+    else {
+
+        document.getElementById("status").textContent =
+            "FAIL 😛";
+
+        document.getElementById("status").className =
+            "fail";
+
+    }
+
+
+    document.getElementById("quiz").style.display =
+        "none";
+
+
+    document.getElementById("result").style.display =
+        "block";
+
+
+    document.getElementById("printBtn").style.display =
+        "inline-block";
+
+}
+
+
+function openPrintModal() {
+
+    document.getElementById("printModal").style.display =
+        "block";
+
+}
+
+
+function closePrintModal() {
+
+    document.getElementById("printModal").style.display =
+        "none";
+
+}
+
+
+function printResult() {
+
+    document.getElementById("printModal").style.display =
+        "none";
+
+    window.print();
+
+}
+</script>
+
+
+</body>
+
+</html>
