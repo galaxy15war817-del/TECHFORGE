@@ -1425,3 +1425,26 @@ footer span {
     }
 }
 
+/* TECHFORGE MOBILE NAVIGATION FIX */
+@media (max-width: 1024px) {
+    html body header.tf-header #mainNav.tf-nav {
+        position: static !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        inset: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    html body header.tf-header .tf-header-right {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+}
